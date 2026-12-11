@@ -1,0 +1,77 @@
+{
+  "id": "ui_roleta_premium_001",
+  "version": "1.0.0",
+  "status": "prototype_local",
+  "entry": "index.html",
+  "script": "roleta.js",
+  "pointer": "assets/seletor.svg",
+  "slots": 12,
+  "demo_cost": 300,
+  "demo_balance": 12750,
+  "demo_probability_per_slot": 0.08333333333333333,
+  "allow_duplicates_demo": true,
+  "rewards": [
+    {
+      "id": "asas_celestiais",
+      "icon": "assets/asas_celestiais.png",
+      "inventory_mapping": null
+    },
+    {
+      "id": "bau_epico",
+      "icon": "assets/bau_epico.png",
+      "inventory_mapping": null
+    },
+    {
+      "id": "cristais",
+      "icon": "assets/cristais.png",
+      "inventory_mapping": null
+    },
+    {
+      "id": "ticket",
+      "icon": "assets/ticket.png",
+      "inventory_mapping": null
+    },
+    {
+      "id": "pocao",
+      "icon": "assets/pocao.png",
+      "inventory_mapping": null
+    },
+    {
+      "id": "ouro",
+      "icon": "assets/ouro.png",
+      "inventory_mapping": null
+    },
+    {
+      "id": "fragmentos",
+      "icon": "assets/fragmentos.png",
+      "inventory_mapping": null
+    },
+    {
+      "id": "gema",
+      "icon": "assets/gema.png",
+      "inventory_mapping": null
+    },
+    {
+      "id": "skin",
+      "icon": "assets/skin.png",
+      "inventory_mapping": null
+    },
+    {
+      "id": "essencia",
+      "icon": "assets/essencia.png",
+      "inventory_mapping": null
+    },
+    {
+      "id": "anel",
+      "icon": "assets/anel.png",
+      "inventory_mapping": null
+    },
+    {
+      "id": "arma",
+      "icon": "assets/arma.png",
+      "inventory_mapping": null
+    }
+  ],
+  "reference": "referencia_aprovada.png",
+  "notes": "Ícones recortados da referência visual para protótipo; ponteiro SVG independente redesenhado. Nenhuma integração real implementada."
+}
