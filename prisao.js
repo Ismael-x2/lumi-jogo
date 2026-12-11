@@ -117,6 +117,23 @@
   $('drAut').onclick = () => { document.body.classList.remove('menu-open'); abrirPainel(); };
 
   // ---------- conexão
+  function perfilLocal() {
+    let p = {}; try { p = JSON.parse(localStorage.getItem('lumi.perfil.v1') || '{}'); } catch (e) {}
+    const nome = String(p.nome || ($('mTag') && $('mTag').textContent) || 'Jogador').trim().slice(0, 24) || 'Jogador';
+    return { nome, user: String(p.user || '').replace(/^@/, '').toLowerCase() };
+  }
+  // chamado pelo Perfil ao salvar: o servidor garante que o @usuário é único
+  window.LUMI_PERFIL = async usuario => { if (!sb) return null; return await rpc('lumi_perfil', { p_usuario: usuario }); };
+  let ultimoSync = '';
+  window.LUMI_SINCRONIZAR = (recado, visual) => {
+    if (!sb || !eu) return; const k = JSON.stringify([recado || '', visual || []]); if (k === ultimoSync) return; ultimoSync = k;
+    rpc('lumi_salvar_perfil', { p_recado: recado || '', p_visual: visual || [] }).catch(e => { ultimoSync = ''; console.warn('[perfil]', e.message); });
+  };
+  window.LUMI_SALVAR_PERFIL = async (nome, user) => {
+    if (!sb) return null;
+    const r = await rpc('lumi_entrar', { p_nome: nome, p_usuario: user });
+    return r.usuario;
+  };
   async function iniciar() {
     if (!window.supabase) { $('drAut').hidden = true; return; }
     sb = window.supabase.createClient(SUPA_URL, SUPA_KEY, { auth: { persistSession: true, storageKey: 'lumi-auth' } });
@@ -126,12 +143,15 @@
         const r = await sb.auth.signInAnonymously();
         if (r.error) throw new Error('Login anônimo desativado no Supabase.');
       }
-      const nome = (window.PF && PF.nome) || ($('mTag') && $('mTag').textContent) || 'Jogador';
-      eu = await rpc('lumi_entrar', { p_nome: nome.trim().slice(0, 24) });
+      const loc = perfilLocal();
+      try { eu = await rpc('lumi_entrar', { p_nome: loc.nome, p_usuario: loc.user }); }
+      catch (e) { eu = await rpc('lumi_entrar', { p_nome: loc.nome }); setTimeout(() => alert(e.message + ' Escolha outro no Perfil.'), 800); }
+      if (eu.usuario) window.dispatchEvent(new CustomEvent('lumi:usuario', { detail: eu.usuario }));
       const p = await rpc('lumi_painel');
       $('drAut').hidden = p.eu.nivel < 1;
       $('drAutCargo').textContent = p.eu.nome_cargo;
       window.LUMI_EU = { id: eu.user_id, cargo: p.eu };
+      window.dispatchEvent(new Event('lumi:conectado'));
       await atualizar();
       poll = setInterval(atualizar, 20000);
       document.addEventListener('visibilitychange', () => { if (!document.hidden) atualizar(); });

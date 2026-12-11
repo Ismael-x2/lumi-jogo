@@ -124,6 +124,8 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px}
 body[data-page=mundo] .tab-handle{display:none}
 body:not([data-page=mundo]) .wrap>header{padding-left:50px}
 .tab-handle::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--acc);box-shadow:0 -8px 0 var(--acc),0 8px 0 var(--acc)}
+.dr-busca input{width:100%;box-sizing:border-box;font:16px Rubik,sans-serif;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);margin:0 0 6px}
+.pf-ic[hidden],.pf-mais[hidden],.pf-icr .pf-ic[hidden]{display:none}
 .dr-perfil{min-height:68px!important;margin:0 0 8px;padding:6px 10px!important;border-color:var(--line)!important;background:var(--accbg)!important}
 .dr-foto{width:52px;height:52px;flex:none;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 35%,#ffffff22,#0000 70%),var(--acc);border:2px solid var(--acc);display:block}
 .drawer .dr-foto svg{width:100%;height:100%;display:block;stroke:none;fill:initial}
@@ -139,7 +141,7 @@ body[data-page=perfil] .tab-handle{display:none}
 .pf-head{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:-120px auto 0;max-width:1100px;padding:0 max(4vw,14px)}
 .pf-id{min-width:0;flex:1}.pf-id h1{font:700 clamp(30px,8.6vw,46px)/1.05 Rubik,system-ui,sans-serif;margin:0;letter-spacing:-.02em;overflow-wrap:anywhere}
 .pf-user{color:var(--mute);font-size:16px;margin:6px 0 14px}
-.pf-nm{display:flex;align-items:center;gap:8px;min-width:0}.pf-nm h1{min-width:0}.pf-ver{flex:none;width:clamp(22px,6vw,30px);height:auto;display:block}
+.pf-nm{display:flex;align-items:center;gap:8px;min-width:0}.pf-nm h1{min-width:0}.pf-ver[hidden]{display:none}.pf-ver{flex:none;width:clamp(22px,6vw,30px);height:auto;display:block}
 .pf-stats{display:flex;gap:clamp(14px,6vw,40px)}.pf-stats div{min-width:0}.pf-stats strong{display:block;font-size:21px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}.pf-stats span{color:var(--mute);font-size:15px}
 .pf-av{position:relative;flex:none;width:clamp(110px,30vw,150px);margin-bottom:4px}
 .pf-foto{aspect-ratio:1;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 35%,#fff3,#0000 70%),var(--acc);border:3px solid var(--bg)}.pf-foto svg{width:100%;height:100%;display:block}
@@ -343,7 +345,8 @@ body:has(#pg-mundo:not([hidden])) #toast{display:none}
 <div class="shade" id="shade"></div>
 <button class="music" id="music" aria-pressed="false" aria-label="Música"><svg class="on" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg></button>
 <nav class="drawer" id="drawer" aria-label="Menu principal" aria-hidden="true">
- <button class="dr-perfil" id="drPerfil" data-go="perfil" aria-label="Abrir perfil do personagem"><span class="dr-foto" id="drFoto" aria-hidden="true"></span><span><strong id="drNome">Konai</strong><small>Ver perfil</small></span></button>
+ <button class="dr-perfil" id="drPerfil" data-go="perfil" aria-label="Abrir perfil do personagem"><span class="dr-foto" id="drFoto" aria-hidden="true"></span><span><strong id="drNome">Jogador</strong><small>Ver perfil</small></span></button>
+ <form id="drBusca" class="dr-busca" role="search"><input id="drBuscaIn" placeholder="Buscar @jogador" autocomplete="off" autocapitalize="none" aria-label="Buscar perfil por @usuário"></form>
  <button data-go="mundo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><ellipse cx="12" cy="12" rx="11" ry="3.5" transform="rotate(-20 12 12)"/></svg>Planetas</button>
  <button data-go="menu"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Menu</button>
  <button data-go="roupas"><svg viewBox="0 0 24 24"><path d="M8 3l-5 3 2 5 3-1v11h8V10l3 1 2-5-5-3a4 4 0 0 1-8 0z"/></svg>Roupas</button>
@@ -361,15 +364,16 @@ body:has(#pg-mundo:not([hidden])) #toast{display:none}
 </div>
 <div class="page pf" id="pg-perfil" hidden>
  <div class="pf-ban" id="pfBan"><div class="pf-media" id="pfMedia"></div><div class="pf-fade" aria-hidden="true"></div>
+  <button class="pf-ic l" id="pfVoltar" hidden aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   <button class="pf-ic l" id="pfEdit" aria-label="Editar perfil"><svg viewBox="0 0 24 24"><path d="M4 20h16M14.5 5.5l4 4L9 19H5v-4z"/></svg></button>
-  <div class="pf-icr"><button class="pf-ic" id="pfBanBtn" aria-label="Adicionar banner"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg></button>
+  <div class="pf-icr"><button class="pf-ic" id="pfCompart" aria-label="Compartilhar perfil"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button><button class="pf-ic" id="pfBanBtn" aria-label="Adicionar banner"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg></button>
    <button class="pf-ic" data-go="roupas" aria-label="Trocar roupa"><svg viewBox="0 0 24 24"><path d="M8 3l-5 3 2 5 3-1v11h8V10l3 1 2-5-5-3a4 4 0 0 1-8 0z"/></svg></button>
    <button class="pf-ic" id="pfMenu" aria-label="Abrir menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
   <input type="file" id="pfFile" accept="image/*,video/*" hidden>
  </div>
  <div class="pf-head">
-  <div class="pf-id"><div class="pf-nm"><h1 id="pfNome">Konai</h1><svg class="pf-ver" viewBox="0 0 24 24" role="img" aria-label="Verificado"><title>Verificado</title><polygon points="12,0.5 14.54,2.53 17.75,2.04 18.93,5.07 21.96,6.25 21.47,9.46 23.5,12 21.47,14.54 21.96,17.75 18.93,18.93 17.75,21.96 14.54,21.47 12,23.5 9.46,21.47 6.25,21.96 5.07,18.93 2.04,17.75 2.53,14.54 0.5,12 2.53,9.46 2.04,6.25 5.07,5.07 6.25,2.04 9.46,2.53" fill="#5ab8f0" stroke="#5ab8f0" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.4 12.4l3.1 3.1 6.2-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pf-user" id="pfUser">@konai</div>
-   <div class="pf-stats"><div><strong id="pfPecas">0</strong><span>Peças</span></div><div><strong id="pfPlaneta">—</strong><span>Planeta</span></div><div><strong id="pfVisual">—</strong><span>Visual</span></div></div></div>
+  <div class="pf-id"><div class="pf-nm"><h1 id="pfNome">Jogador</h1><svg class="pf-ver" id="pfVer" hidden viewBox="0 0 24 24" role="img" aria-label="Verificado"><title>Verificado</title><polygon points="12,0.5 14.54,2.53 17.75,2.04 18.93,5.07 21.96,6.25 21.47,9.46 23.5,12 21.47,14.54 21.96,17.75 18.93,18.93 17.75,21.96 14.54,21.47 12,23.5 9.46,21.47 6.25,21.96 5.07,18.93 2.04,17.75 2.53,14.54 0.5,12 2.53,9.46 2.04,6.25 5.07,5.07 6.25,2.04 9.46,2.53" fill="#5ab8f0" stroke="#5ab8f0" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.4 12.4l3.1 3.1 6.2-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pf-user" id="pfUser">@konai</div>
+   <div class="pf-stats"><div><strong id="pfPecas">0</strong><span>Peças</span></div><div><strong id="pfPlaneta">—</strong><span id="pfPlanetaLbl">Planeta</span></div><div><strong id="pfVisual">—</strong><span>Visual</span></div></div></div>
   <div class="pf-av"><button class="pf-bal" id="pfBal" aria-label="Editar recado"><span id="pfRecado">Café ou chá?</span></button>
    <div class="pf-foto" id="pfFoto"></div><button class="pf-mais" data-go="roupas" aria-label="Trocar roupa">+</button></div>
  </div>
@@ -404,7 +408,7 @@ body:has(#pg-mundo:not([hidden])) #toast{display:none}
  <div class="mbeam" id="mBeam" aria-hidden="true"></div>
  <div class="mland" id="mLand" aria-hidden="true"></div>
  <div class="mprop" id="mCama" hidden><img id="mCamaImg" alt="Cama Bimbo do Amor" src="assets/cama_bimbo_amor/cama_bimbo_amor_base_001_800.webp" draggable="false"><img id="mCamaLado" class="mlado" alt="" hidden draggable="false" src="assets/cama_bimbo_amor/cama_bimbo_amor_2_ocupantes_001_800.webp"></div>
- <div class="mstage" id="mStage"><div class="mshadow" id="mShadow"></div><div class="mhero" id="mHero"></div><div class="mtag" id="mTag">Konai</div><div class="mfala" id="mFala" aria-hidden="true"></div><div class="mdig" id="mDig" aria-hidden="true"><i></i><i></i><i></i></div></div>
+ <div class="mstage" id="mStage"><div class="mshadow" id="mShadow"></div><div class="mhero" id="mHero"></div><div class="mtag" id="mTag">Jogador</div><div class="mfala" id="mFala" aria-hidden="true"></div><div class="mdig" id="mDig" aria-hidden="true"><i></i><i></i><i></i></div></div>
  <div class="mdust" id="mDust" aria-hidden="true"></div>
  <canvas class="mwarp" id="mWarp" aria-hidden="true"></canvas>
  <div class="mflash" id="mFlash" aria-hidden="true"></div>
@@ -790,12 +794,12 @@ mApply();
 // ---------- navegação: Menu, Roupas (Armário), Loteria, VAULT
 let page='mundo';
 function go(p,push=true){
- menu(false);
+ menu(false);let alvo=null;if(typeof p==='string'&&p.startsWith('perfil/')){alvo=decodeURIComponent(p.slice(7)).replace(/^@/,'').toLowerCase()||null;p='perfil'}
  if(p==='vault'){page='vault';openVault();markNav();return}
  trying=null;$('vault').hidden=true;page=['menu','loteria','roupas','perfil'].includes(p)?p:'mundo';
- if(page==='perfil')perfil();
+ if(page==='perfil')perfil(alvo);
  for(const id of ['menu','roupas','loteria','mundo','perfil'])$('pg-'+id).hidden=id!==page;
- const h=page==='mundo'?'':'#'+page;
+ const h=page==='mundo'?'':'#'+page+(page==='perfil'&&alvo?'/'+encodeURIComponent(alvo):'');
  if(window.MUNDO)MUNDO.show(page==='mundo');
  if(push&&location.hash!==h)history.replaceState(null,'',h||location.pathname+location.search);
  if(page==='roupas'){goTo(cur,false)}
@@ -810,7 +814,7 @@ const DW=()=>$('drawer').offsetWidth;
 const nome=()=>PF.nome;
 function fotoHeroi(){const f=window.__arm?__arm.heroi():'';return f.replace('viewBox="0 0 1128 1394"','viewBox="299 90 500 500"').replace('preserveAspectRatio="xMidYMid meet"','preserveAspectRatio="xMidYMid slice"')}
 // perfil: nome, usuário e recado no aparelho (localStorage); banner (imagem ou vídeo) no IndexedDB
-const PF_KEY='lumi.perfil.v1';let PF={nome:'Konai',user:'konai',recado:'Café ou chá?'};
+const PF_KEY='lumi.perfil.v1';let PF={nome:'Jogador',user:'',recado:''};
 try{Object.assign(PF,JSON.parse(localStorage.getItem(PF_KEY)||'{}'))}catch(e){}
 function pfSalvarLocal(){try{localStorage.setItem(PF_KEY,JSON.stringify(PF))}catch(e){}}
 function pfAplicarNome(){const t=document.getElementById('mTag');if(t)t.textContent=PF.nome;const d=document.getElementById('drNome');if(d)d.textContent=PF.nome}
@@ -831,13 +835,37 @@ $('pfFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f
 $('pfMenu').onclick=()=>menu(true);
 function pfEditar(){$('pfInNome').value=PF.nome;$('pfInUser').value=PF.user;$('pfInRec').value=PF.recado;$('pfDlg').showModal()}
 $('pfEdit').onclick=pfEditar;$('pfBal').onclick=()=>{pfEditar();setTimeout(()=>$('pfInRec').focus(),50)};
-$('pfDlg').addEventListener('close',()=>{if($('pfDlg').returnValue!=='ok')return;PF.nome=$('pfInNome').value.trim()||'Konai';PF.user=$('pfInUser').value.trim().replace(/^@/,'')||'konai';PF.recado=$('pfInRec').value.trim();pfSalvarLocal();pfAplicarNome();perfil()});
-function perfil(){const sv=SAVED&&Array.isArray(SAVED.worn)?SAVED.worn.filter(id=>BY[id]):[];
+$('pfDlg').addEventListener('close',()=>{if($('pfDlg').returnValue!=='ok')return;const antes=PF.user;PF.nome=$('pfInNome').value.trim()||'Jogador';PF.user=$('pfInUser').value.trim().replace(/^@/,'').toLowerCase();PF.recado=$('pfInRec').value.trim();pfSalvarLocal();pfAplicarNome();perfil();
+ if(window.LUMI_SALVAR_PERFIL)LUMI_SALVAR_PERFIL(PF.nome,PF.user).then(u=>{if(u&&u!==PF.user){PF.user=u;pfSalvarLocal();perfil()}}).catch(e=>{PF.user=antes;pfSalvarLocal();perfil();alert(e.message)})});
+addEventListener('lumi:usuario',e=>{if(e.detail&&PF.user!==e.detail){PF.user=e.detail;pfSalvarLocal();if(page==='perfil')perfil()}});
+// perfil: o próprio (dados locais + sincroniza com o servidor) ou o de outro jogador (#perfil/<usuario>, só leitura)
+let PF_VISTO=null;
+function pfModo(alheio){for(const id of ['pfEdit','pfBanBtn','pfMenu'])$(id).hidden=alheio;for(const b of document.querySelectorAll('.pf-mais,.pf-icr [data-go=roupas]'))b.hidden=alheio;$('pfBal').disabled=alheio;$('pfCompart').hidden=alheio;$('pfVoltar').hidden=!alheio}
+function pfItens(ids){return ids.length?ids.map(id=>`<li>${esc(BY[id].name||id)}</li>`).join(''):'<li>Nada equipado (base)</li>'}
+function pfVisual(ids){const sk=SKINS.find(k=>{const l=k.itemIds||k.items||[];return ids.length&&l.length&&l.every(i=>ids.includes(i))});return ids.length?(sk?sk.name:'Próprio'):'Base'}
+async function perfil(alvo){
+ if(alvo&&alvo!==PF.user){PF_VISTO=alvo;pfModo(true);$('pfMedia').innerHTML='';$('pfNome').textContent='Carregando…';$('pfUser').textContent='@'+alvo;$('pfVer').toggleAttribute('hidden',true);$('pfBal').hidden=true;$('pfFig').innerHTML='';$('pfFoto').innerHTML='';$('pfItens').innerHTML='';
+  let d=null;try{d=window.LUMI_PERFIL?await LUMI_PERFIL(alvo):null}catch(e){}
+  if(PF_VISTO!==alvo)return;
+  if(!d){$('pfNome').textContent='Perfil não encontrado';$('pfPecas').textContent='—';$('pfPlaneta').textContent='—';$('pfVisual').textContent='—';return}
+  const ids=(Array.isArray(d.visual)?d.visual:[]).filter(id=>BY[id]);
+  $('pfNome').textContent=d.nome;$('pfUser').textContent='@'+d.usuario;$('pfVer').toggleAttribute('hidden',!d.verificado);
+  $('pfRecado').textContent=d.recado||'';$('pfBal').hidden=!d.recado;
+  $('pfFig').innerHTML=__arm.figura(ids,d.nome);$('pfFoto').innerHTML=__arm.figura(ids,d.nome).replace('viewBox="0 0 1128 1394"','viewBox="299 90 500 500"').replace('preserveAspectRatio="xMidYMid meet"','preserveAspectRatio="xMidYMid slice"');
+  $('pfPecas').textContent=ids.length;$('pfPlaneta').textContent=d.cargo;$('pfPlanetaLbl').textContent='Cargo';$('pfVisual').textContent=pfVisual(ids);$('pfItens').innerHTML=pfItens(ids);return}
+ PF_VISTO=null;pfModo(false);$('pfPlanetaLbl').textContent='Planeta';
+ const sv=SAVED&&Array.isArray(SAVED.worn)?SAVED.worn.filter(id=>BY[id]):[];
  $('pfFig').innerHTML=window.__arm?__arm.heroi():'';$('pfFoto').innerHTML=fotoHeroi();
- $('pfNome').textContent=PF.nome;$('pfUser').textContent='@'+PF.user;$('pfRecado').textContent=PF.recado;$('pfBal').hidden=!PF.recado;
+ $('pfNome').textContent=PF.nome;$('pfUser').textContent=PF.user?'@'+PF.user:'Sem @usuário';$('pfRecado').textContent=PF.recado;$('pfBal').hidden=!PF.recado;
+ $('pfVer').toggleAttribute('hidden',!(window.LUMI_EU&&LUMI_EU.cargo&&LUMI_EU.cargo.cargo==='dono'));
  $('pfPlaneta').textContent=($('mName')?.textContent||'—').trim();$('pfPecas').textContent=sv.length;
- const sk=SKINS.find(k=>{const l=k.itemIds||k.items||[];return sv.length&&l.length&&l.every(i=>sv.includes(i))});$('pfVisual').textContent=sv.length?(sk?sk.name:'Próprio'):'Base';
- $('pfItens').innerHTML=sv.length?sv.map(id=>`<li>${esc(BY[id].name||id)}</li>`).join(''):'<li>Nada equipado (base)</li>';banMostrar()}
+ $('pfVisual').textContent=pfVisual(sv);$('pfItens').innerHTML=pfItens(sv);banMostrar();
+ if(window.LUMI_SINCRONIZAR)LUMI_SINCRONIZAR(PF.recado,sv)}
+$('pfCompart').onclick=async()=>{if(!PF.user){alert('Escolha um @usuário no lápis primeiro.');return}const u=location.origin+location.pathname+'#perfil/'+encodeURIComponent(PF.user);
+ try{if(navigator.share)await navigator.share({title:PF.nome+' no Lumi',url:u});else{await navigator.clipboard.writeText(u);alert('Link copiado: '+u)}}catch(e){}};
+$('pfVoltar').onclick=()=>history.length>1?history.back():go('mundo');
+$('drBusca').addEventListener('submit',e=>{e.preventDefault();const v=$('drBuscaIn').value.trim().replace(/^@/,'').toLowerCase();if(v){$('drBuscaIn').value='';go('perfil/'+v)}});
+addEventListener('lumi:conectado',()=>{if(page==='perfil')perfil(PF_VISTO)});
 function menu(open){if(open){$('drFoto').innerHTML=fotoHeroi();$('drNome').textContent=nome()}document.body.classList.toggle('menu-open',open);$('drawer').style.transform='';$('shade').style.opacity='';
  $('drawer').setAttribute('aria-hidden',!open);$('handle').setAttribute('aria-expanded',open);if(open)($('drawer').querySelector('[aria-current]')||$('drawer').querySelector('button')).focus({preventScroll:true})}
 $('handle').onclick=()=>menu(true);$('shade').onclick=()=>menu(false);
@@ -872,7 +900,8 @@ $('vtry').onclick=()=>{if(trying){trying=null;renderVault();return}
 // tela Planetas: desenha o personagem com a aparência salva (sem visual salvo, o personagem base)
 window.__arm={abrirLoja(skinId){const j=Math.max(0,COLS.findIndex(c=>c.id===skinId));go('roupas');openVault();vgo(j,false);requestAnimationFrame(()=>scrollTo(0,0))},heroi(){const sv=SAVED&&Array.isArray(SAVED.worn)?SAVED:null;
  const set=sv?normalize(new Set(sv.worn.filter(id=>BY[id]))):new Set();
- return withPoses(sv?sv.poses:{},()=>figure(set,'Seu personagem'))}};
+ return withPoses(sv?sv.poses:{},()=>figure(set,'Seu personagem'))},
+ figura(ids,nome){const set=normalize(new Set((ids||[]).filter(id=>BY[id])));return figure(set,'Personagem de '+(nome||'jogador'))}};
 window.__vest={get worn(){return [...worn]},get cur(){return cur},go:goTo,
  // prêmio da Loteria: veste o traje no visual atual; só vira aparência de nascimento depois de Salvar roupa
  equipSkin(skinId){const k=SKINS.find(x=>x.id===skinId);if(!k)return false;go('roupas');
