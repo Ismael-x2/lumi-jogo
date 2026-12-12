@@ -169,6 +169,13 @@ body[data-page=perfil] .tab-handle{display:none}
 .gm-lista li.on{background:var(--accbg);outline:1.5px solid var(--acc)}.gm-lista .gm-ico{width:40px;height:40px}.gm-lista .gm-txt{width:34px;height:34px;font-size:11px}.gm-lista small,.gm-hist small{display:block;color:var(--mute);font-size:12px}
 .gm-rar{font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:700}.gm-nota{color:var(--mute);font-size:13px;margin:6px 0}.gm-ok{color:#2fbf71;min-height:1em;margin:6px 0 0}
 .pf-niv{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:3px 10px 3px 4px;border-radius:999px;background:var(--accbg);font-size:14px;font-weight:600}.pf-niv img{width:24px;height:24px}.pf-niv .gm-txt{width:22px;height:22px;font-size:9px}.pf-niv[hidden]{display:none}
+.pf-aut{max-width:1100px;margin:16px auto 0;padding:16px max(4vw,14px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
+.pf-aut[hidden]{display:none}.pf-aut h3{font:700 clamp(24px,7vw,32px)/1.1 Rubik,system-ui,sans-serif;margin:0 0 10px}
+.pf-aut-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}.pf-aut-chips span{padding:5px 12px;border-radius:999px;background:var(--accbg);color:var(--mute);font-size:14px}
+.pf-aut-row{display:flex;justify-content:center;flex-wrap:wrap;padding:0 6px}.pf-aut-row>*{width:clamp(34px,10vw,46px);height:clamp(34px,10vw,46px);margin:0 -4px;filter:drop-shadow(0 2px 3px #0004)}
+.pf-aut-row img{object-fit:contain}.pf-aut-row .gm-txt{width:clamp(30px,8.5vw,40px);height:clamp(30px,8.5vw,40px);margin:2px -2px;font-size:11px;border:2px solid #fff6}
+.pf-aut-prox{margin:16px auto 0;max-width:460px;padding:14px 16px;border:2px solid #f2b136;border-radius:18px;background:color-mix(in srgb,#f2b136 12%,var(--card));font-weight:700;font-size:17px;line-height:1.5}
+.pf-aut-prox img,.pf-aut-prox .gm-txt{width:32px;height:32px;vertical-align:middle;margin:0 2px}.pf-aut-prox .gm-txt{display:inline-grid;font-size:10px}.pf-aut-prox[hidden]{display:none}
 .perfil{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:start}@media(max-width:600px){.perfil{grid-template-columns:1fr}}
 .perfil-fig{aspect-ratio:1128/1394;max-height:58vh;margin:0 auto;width:100%;border-radius:18px;background:radial-gradient(ellipse at 50% 85%,var(--accbg),#0000 70%)}.perfil-fig svg{width:100%;height:100%;display:block}
 .perfil h2{font-family:"Russo One",Rubik,sans-serif;font-weight:400;font-size:28px;margin:4px 0}.perfil dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0}.perfil dt{color:var(--mute)}.perfil dd{margin:0;font-weight:500}
@@ -387,6 +394,11 @@ body:has(#pg-mundo:not([hidden])) #toast{display:none}
   <div class="pf-av"><button class="pf-bal" id="pfBal" aria-label="Editar recado"><span id="pfRecado">Café ou chá?</span></button>
    <div class="pf-foto" id="pfFoto"></div><button class="pf-mais" data-go="roupas" aria-label="Trocar roupa">+</button></div>
  </div>
+ <section class="pf-aut" id="pfAut" hidden aria-label="Autoridade">
+  <h3 id="pfAutTit"></h3><div class="pf-aut-chips" id="pfAutChips"></div>
+  <div class="pf-aut-row" id="pfAutRow"></div>
+  <div class="pf-aut-prox" id="pfAutProx" hidden></div>
+ </section>
  <div class="wrap pf-body"><div class="perfil-fig" id="pfFig"></div><strong>Vestindo</strong><ul id="pfItens"></ul></div>
  <dialog class="pf-dlg" id="pfDlg"><form method="dialog" id="pfForm"><h2>Editar perfil</h2>
   <label>Nome<input id="pfInNome" maxlength="24" required></label>
@@ -860,6 +872,11 @@ addEventListener('lumi:usuario',e=>{if(e.detail&&PF.user!==e.detail){PF.user=e.d
 // perfil: o próprio (dados locais + sincroniza com o servidor) ou o de outro jogador (#perfil/<usuario>, só leitura)
 let PF_VISTO=null;
 function gmIcone(n,px){if(!n)return '';return n.gema?`<img src="assets/gemas/128/${esc(n.gema)}" alt="" width="${px}" height="${px}">`:`<span class="gm-txt" style="background:${esc(n.cor||'#ccc')}">${esc(n.nome.slice(0,2).toUpperCase())}</span>`}
+function pfAutoridade(titulo,ordem,prox){const box=$('pfAut'),L=window.LUMI_NIVEIS||[];if(!titulo&&!ordem){box.hidden=true;return}box.hidden=false;
+ $('pfAutTit').textContent=titulo||'Jogador';const total=L.length,feitos=L.filter(n=>n.ordem<=(ordem||0));
+ const atual=feitos[feitos.length-1];$('pfAutChips').innerHTML=(atual?`<span>${esc(atual.nome)}</span>`:'')+(total?`<span>${feitos.length} de ${total} pedras</span>`:'');
+ $('pfAutRow').innerHTML=feitos.map(n=>gmIcone({nome:n.nome,gema:n.gema_arquivo,cor:n.cor},46).replace('<img','<img title="'+esc(n.nome)+'"')).join('');
+ const px=$('pfAutProx');if(prox&&prox.id){const n=L.find(x=>x.id===prox.id);px.hidden=false;px.innerHTML=`Para ganhar ${n?gmIcone({nome:n.nome,gema:n.gema_arquivo,cor:n.cor},32):''} ${esc(prox.nome)} você precisa de <span style="color:#f2b136">${prox.faltam_pontos} pontos</span>`}else px.hidden=true}
 function pfNivel(n){const el=$('pfNiv');if(!n){el.hidden=true;return}el.hidden=false;el.innerHTML=gmIcone(n,24)+'<span>'+esc(n.nome)+'</span>';el.title='Nível '+n.nome+(n.raridade?' · '+n.raridade:'')}
 function pfModo(alheio){for(const id of ['pfEdit','pfBanBtn','pfMenu'])$(id).hidden=alheio;for(const b of document.querySelectorAll('.pf-mais,.pf-icr [data-go=roupas]'))b.hidden=alheio;$('pfBal').disabled=alheio;$('pfCompart').hidden=alheio;$('pfVoltar').hidden=!alheio}
 function pfItens(ids){return ids.length?ids.map(id=>`<li>${esc(BY[id].name||id)}</li>`).join(''):'<li>Nada equipado (base)</li>'}
@@ -873,12 +890,12 @@ async function perfil(alvo){
   $('pfNome').textContent=d.nome;$('pfUser').textContent='@'+d.usuario;$('pfVer').toggleAttribute('hidden',!d.verificado);
   $('pfRecado').textContent=d.recado||'';$('pfBal').hidden=!d.recado;
   $('pfFig').innerHTML=__arm.figura(ids,d.nome);$('pfFoto').innerHTML=__arm.figura(ids,d.nome).replace('viewBox="0 0 1128 1394"','viewBox="299 90 500 500"').replace('preserveAspectRatio="xMidYMid meet"','preserveAspectRatio="xMidYMid slice"');
-  pfNivel(d.nivel);$('pfPecas').textContent=ids.length;$('pfPlaneta').textContent=d.cargo;$('pfPlanetaLbl').textContent='Cargo';$('pfVisual').textContent=pfVisual(ids);$('pfItens').innerHTML=pfItens(ids);return}
+  pfNivel(null);pfAutoridade(d.cargo,d.nivel&&d.nivel.ordem,null);$('pfPecas').textContent=ids.length;$('pfPlaneta').textContent=d.cargo;$('pfPlanetaLbl').textContent='Cargo';$('pfVisual').textContent=pfVisual(ids);$('pfItens').innerHTML=pfItens(ids);return}
  PF_VISTO=null;pfModo(false);$('pfPlanetaLbl').textContent='Planeta';
  const sv=SAVED&&Array.isArray(SAVED.worn)?SAVED.worn.filter(id=>BY[id]):[];
  $('pfFig').innerHTML=window.__arm?__arm.heroi():'';$('pfFoto').innerHTML=fotoHeroi();
  $('pfNome').textContent=PF.nome;$('pfUser').textContent=PF.user?'@'+PF.user:'Sem @usuário';$('pfRecado').textContent=PF.recado;$('pfBal').hidden=!PF.recado;
- $('pfVer').toggleAttribute('hidden',!(window.LUMI_EU&&LUMI_EU.cargo&&LUMI_EU.cargo.dono));pfNivel(window.LUMI_NIVEL||null);
+ $('pfVer').toggleAttribute('hidden',!(window.LUMI_EU&&LUMI_EU.cargo&&LUMI_EU.cargo.dono));pfNivel(null);{const A=window.LUMI_AUT,L=window.LUMI_NIVEIS||[];pfAutoridade(A&&A.titulo,A&&(L.find(n=>n.id===A.nivelId)||{}).ordem,A&&A.proximo)}
  $('pfPlaneta').textContent=($('mName')?.textContent||'—').trim();$('pfPecas').textContent=sv.length;
  $('pfVisual').textContent=pfVisual(sv);$('pfItens').innerHTML=pfItens(sv);banMostrar();
  if(window.LUMI_SINCRONIZAR)LUMI_SINCRONIZAR(PF.recado,sv)}
@@ -887,6 +904,7 @@ $('pfCompart').onclick=async()=>{if(!PF.user){alert('Escolha um @usuário no lá
 $('pfVoltar').onclick=()=>history.length>1?history.back():go('mundo');
 $('drBusca').addEventListener('submit',e=>{e.preventDefault();const v=$('drBuscaIn').value.trim().replace(/^@/,'').toLowerCase();if(v){$('drBuscaIn').value='';go('perfil/'+v)}});
 addEventListener('lumi:perfil',e=>{const d=e.detail||{};PF.nome=d.nome||PF.nome;PF.user=d.usuario||'';PF.recado=d.recado||'';pfSalvarLocal();pfAplicarNome();if(page==='perfil')perfil(PF_VISTO)});
+addEventListener('lumi:autoridade',()=>{if(page==='perfil')perfil(PF_VISTO)});
 addEventListener('lumi:conectado',()=>{if(page==='perfil')perfil(PF_VISTO)});
 function menu(open){if(open){$('drFoto').innerHTML=fotoHeroi();$('drNome').textContent=nome()}document.body.classList.toggle('menu-open',open);$('drawer').style.transform='';$('shade').style.opacity='';
  $('drawer').setAttribute('aria-hidden',!open);$('handle').setAttribute('aria-expanded',open);if(open)($('drawer').querySelector('[aria-current]')||$('drawer').querySelector('button')).focus({preventScroll:true})}

@@ -105,6 +105,8 @@
     const niv = a.niveis || [], at = niv.find(n => n.id === a.nivel) || null, px = a.proximo;
     const N = n => n && { nome: n.nome, gema: n.gema_arquivo, cor: n.cor, raridade: n.raridade };
     window.LUMI_NIVEL = N(at);
+    window.LUMI_NIVEIS = niv; window.LUMI_AUT = { titulo: a.autoridade.titulo, nivelId: a.nivel, proximo: px, pontos: a.pontos };
+    window.dispatchEvent(new Event('lumi:autoridade'));
     const alvo = px ? niv.find(n => n.id === px.id) : null;
     const base = at ? at.pontos_min : 0, topo = alvo ? alvo.pontos_min : base || 1;
     const pct = alvo ? Math.min(100, 100 * (a.pontos - base) / Math.max(1, topo - base)) : 100;
