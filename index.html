@@ -909,14 +909,15 @@ addEventListener('lumi:usuario',e=>{if(e.detail&&PF.user!==e.detail){PF.user=e.d
 // perfil: o próprio (dados locais + sincroniza com o servidor) ou o de outro jogador (#perfil/<usuario>, só leitura)
 let PF_VISTO=null;
 function gmIcone(n,px){if(!n)return '';return n.gema?`<img src="assets/gemas/128/${esc(n.gema)}" alt="" width="${px}" height="${px}">`:`<span class="gm-txt" style="background:${esc(n.cor||'#ccc')}">${esc(n.nome.slice(0,2).toUpperCase())}</span>`}
-function pfAutoridade(titulo,ordem,prox){const box=$('pfAut'),L=window.LUMI_NIVEIS||[];if(!titulo&&!ordem){box.hidden=true;return}box.hidden=false;
- $('pfAutTit').textContent=titulo||'Jogador';const total=L.length,feitos=L.filter(n=>n.ordem<=(ordem||0));
- const atual=feitos[feitos.length-1];$('pfAutChips').innerHTML=(atual?`<span>${esc(atual.nome)}</span>`:'')+(total?`<span>${feitos.length} de ${total} pedras</span>`:'');
- $('pfAutRow').innerHTML=feitos.map(n=>gmIcone({nome:n.nome,gema:n.gema_arquivo,cor:n.cor},46).replace('<img','<img title="'+esc(n.nome)+'"')).join('');
+const NOVATO_IMG='<img class="pf-novato" src="assets/autoridade/novato_estrela.svg" alt="Novato" title="Novato" width="46" height="46">';
+function pfAutoridade(titulo,ordem,prox){const box=$('pfAut'),L=window.LUMI_NIVEIS||[];box.hidden=false;
+ $('pfAutTit').textContent=titulo&&titulo!=='Jogador'?titulo:'Novato';const total=L.length,feitos=L.filter(n=>n.ordem<=(ordem||0));
+ const atual=feitos[feitos.length-1];$('pfAutChips').innerHTML=(atual?`<span>${esc(atual.nome)}</span>`:'<span>Novato</span>')+(total?`<span>${feitos.length} de ${total} pedras</span>`:'');
+ $('pfAutRow').innerHTML=NOVATO_IMG+feitos.map(n=>gmIcone({nome:n.nome,gema:n.gema_arquivo,cor:n.cor},46).replace('<img','<img title="'+esc(n.nome)+'"')).join('');
  const px=$('pfAutProx');if(prox&&prox.id){const n=L.find(x=>x.id===prox.id);px.hidden=false;px.innerHTML=`Para ganhar ${n?gmIcone({nome:n.nome,gema:n.gema_arquivo,cor:n.cor},32):''} ${esc(prox.nome)} você precisa de <span style="color:#f2b136">${prox.faltam_pontos} pontos</span>`}else px.hidden=true}
 // prévia na página de edição (sem servidor): autoridade máxima do Dono com as pedras do pacote gemas_game
 const GEMAS_PREVIA=[['ruby','Rubi'],['aquamarine','Água-marinha'],['sapphire','Safira'],['emerald','Esmeralda'],['amethyst','Ametista'],['topaz','Topázio'],['onyx','Ônix'],['diamond','Diamante']];
-function pfAutPrevia(){$('pfAut').hidden=false;$('pfAutTit').textContent='Dono';const n=GEMAS_PREVIA.length;$('pfAutChips').innerHTML=`<span>Diamante</span><span>${n} de ${n} pedras</span>`;$('pfAutRow').innerHTML=GEMAS_PREVIA.map(([f,nm])=>`<img src="assets/gemas/${f}.png" alt="" title="${nm}" width="46" height="46">`).join('');$('pfAutProx').hidden=true}
+function pfAutPrevia(){$('pfAut').hidden=false;$('pfAutTit').textContent='Dono';const n=GEMAS_PREVIA.length;$('pfAutChips').innerHTML=`<span>Diamante</span><span>${n} de ${n} pedras</span>`;$('pfAutRow').innerHTML=NOVATO_IMG+GEMAS_PREVIA.map(([f,nm])=>`<img src="assets/gemas/${f}.png" alt="" title="${nm}" width="46" height="46">`).join('');$('pfAutProx').hidden=true}
 function pfNivel(n){const el=$('pfNiv');if(!n){el.hidden=true;return}el.hidden=false;el.innerHTML=gmIcone(n,24)+'<span>'+esc(n.nome)+'</span>';el.title='Nível '+n.nome+(n.raridade?' · '+n.raridade:'')}
 function pfModo(alheio){for(const id of ['pfEdit','pfBanBtn','pfMenu'])$(id).hidden=alheio;for(const b of document.querySelectorAll('.pf-mais,.pf-icr [data-go=roupas]'))b.hidden=alheio;$('pfBal').disabled=alheio;$('pfCompart').hidden=alheio;$('pfVoltar').hidden=!alheio}
 function pfItens(ids){return ids.length?ids.map(id=>`<li>${esc(BY[id].name||id)}</li>`).join(''):'<li>Nada equipado (base)</li>'}
