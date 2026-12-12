@@ -134,28 +134,89 @@
     const r = await rpc('lumi_entrar', { p_nome: nome, p_usuario: user });
     return r.usuario;
   };
+  // ---------- login (e-mail + senha): uma conta por pessoa, a mesma em qualquer aparelho
+  const LG_CSS = `.lg{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 20%,#4b2b86,#120c1d 70%);font-family:Rubik,system-ui,sans-serif;color:#f3eefa}
+  .lg[hidden]{display:none}.lg-card{width:min(92vw,360px);background:#1f1830ee;border:1px solid #ffffff26;border-radius:20px;padding:20px;box-shadow:0 20px 60px #0009}
+  .lg h1{font:400 34px "Russo One",Rubik,sans-serif;margin:0 0 4px;text-align:center}.lg p{margin:0 0 14px;text-align:center;color:#c9bde0;font-size:14px}
+  .lg-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}.lg-tabs button{min-height:42px;border-radius:12px;border:1.5px solid #ffffff2e;background:transparent;color:inherit;font:600 15px Rubik,sans-serif;cursor:pointer}
+  .lg-tabs button[aria-pressed=true]{background:#a98bff;border-color:#a98bff;color:#140d1f}
+  .lg label{display:grid;gap:4px;margin:0 0 10px;font-size:13px;color:#c9bde0}.lg input{font:16px Rubik,sans-serif;padding:11px 12px;border-radius:12px;border:1.5px solid #ffffff2e;background:#120c1d;color:#fff}
+  .lg .lg-ok{width:100%;min-height:48px;border:0;border-radius:14px;background:#a98bff;color:#140d1f;font:700 16px Rubik,sans-serif;cursor:pointer;margin-top:4px}.lg .lg-ok:disabled{opacity:.6}
+  .lg-err{color:#ff8a8f;min-height:1.2em;font-size:14px;margin:8px 0 0;text-align:center}.lg [data-cad][hidden]{display:none}`;
+  function telaLogin() {
+    let t = $('lgTela'); if (t) return t;
+    const st = document.createElement('style'); st.textContent = LG_CSS; document.head.append(st);
+    t = document.createElement('div'); t.id = 'lgTela'; t.className = 'lg'; t.hidden = true; t.setAttribute('role', 'dialog'); t.setAttribute('aria-modal', 'true'); t.setAttribute('aria-label', 'Entrar no Lumi');
+    t.innerHTML = `<form class="lg-card" id="lgForm" novalidate><h1>Lumi</h1><p>Uma conta só, a mesma em qualquer celular.</p>
+      <div class="lg-tabs"><button type="button" id="lgTabE" aria-pressed="true">Entrar</button><button type="button" id="lgTabC" aria-pressed="false">Criar conta</button></div>
+      <label data-cad hidden>Nome no jogo<input id="lgNome" maxlength="24" autocomplete="nickname"></label>
+      <label data-cad hidden>@usuário (único)<input id="lgUser" maxlength="24" autocapitalize="none" autocomplete="username" placeholder="ex.: konai"></label>
+      <label>E-mail<input id="lgEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="none" required></label>
+      <label>Senha<input id="lgSenha" type="password" minlength="6" autocomplete="current-password" required></label>
+      <button class="lg-ok" id="lgOk">Entrar</button><p class="lg-err" id="lgErr" role="alert"></p></form>`;
+    document.body.append(t);
+    let cad = false;
+    const modo = c => { cad = c; $('lgTabE').setAttribute('aria-pressed', !c); $('lgTabC').setAttribute('aria-pressed', c); for (const el of t.querySelectorAll('[data-cad]')) el.hidden = !c; $('lgOk').textContent = c ? 'Criar conta' : 'Entrar'; $('lgSenha').autocomplete = c ? 'new-password' : 'current-password'; $('lgErr').textContent = ''; };
+    $('lgTabE').onclick = () => modo(false); $('lgTabC').onclick = () => modo(true);
+    $('lgForm').onsubmit = async e => {
+      e.preventDefault(); const ok = $('lgOk'), err = $('lgErr'); err.textContent = '';
+      const email = $('lgEmail').value.trim(), senha = $('lgSenha').value;
+      if (!email || senha.length < 6) { err.textContent = 'Informe e-mail e senha (mínimo 6 caracteres).'; return; }
+      ok.disabled = true;
+      try {
+        if (cad) {
+          const nome = $('lgNome').value.trim(), user = $('lgUser').value.trim().replace(/^@/, '').toLowerCase();
+          if (!nome) throw new Error('Escolha um nome no jogo.');
+          if (!/^[a-z0-9_.]{3,24}$/.test(user)) throw new Error('O @usuário precisa ter de 3 a 24 letras, números, _ ou ponto.');
+          const livre = await rpc('lumi_usuario_livre', { p_usuario: user });
+          if (!livre) throw new Error(`O @${user} já é de outro jogador.`);
+          const r = await sb.auth.signUp({ email, password: senha });
+          if (r.error) throw new Error(/registered/i.test(r.error.message) ? 'Esse e-mail já tem conta. Toque em Entrar.' : r.error.message);
+          if (!r.data.session) throw new Error('Conta criada, mas o servidor pede confirmação por e-mail. Confirme e depois toque em Entrar.');
+          novo = { nome, user };
+        } else {
+          const r = await sb.auth.signInWithPassword({ email, password: senha });
+          if (r.error) throw new Error(/invalid/i.test(r.error.message) ? 'E-mail ou senha errados.' : r.error.message);
+        }
+        t.hidden = true; await conectar();
+      } catch (x) { err.textContent = x.message; } finally { ok.disabled = false; }
+    };
+    return t;
+  }
+  let novo = null;
+
+  async function conectar() {
+    let d = await rpc('lumi_eu');
+    if (!d) {
+      const { data: { user } } = await sb.auth.getUser();
+      const nome = (novo && novo.nome) || String(user && user.email || 'Jogador').split('@')[0].slice(0, 24);
+      try { await rpc('lumi_entrar', { p_nome: nome, p_usuario: novo && novo.user }); }
+      catch (e) { await rpc('lumi_entrar', { p_nome: nome }); setTimeout(() => alert(e.message + ' Escolha outro no Perfil.'), 600); }
+      novo = null; d = await rpc('lumi_eu');
+    }
+    eu = { user_id: d.user_id, usuario: d.usuario };
+    window.dispatchEvent(new CustomEvent('lumi:perfil', { detail: { nome: d.nome, usuario: d.usuario || '', recado: d.recado || '' } }));
+    const p = await rpc('lumi_painel');
+    $('drAut').hidden = p.eu.nivel < 1;
+    $('drAutCargo').textContent = p.eu.nome_cargo;
+    window.LUMI_EU = { id: d.user_id, cargo: p.eu };
+    window.dispatchEvent(new Event('lumi:conectado'));
+    if ($('drSair')) $('drSair').hidden = false;
+    await atualizar();
+    clearInterval(poll); poll = setInterval(atualizar, 20000);
+  }
+
   async function iniciar() {
     if (!window.supabase) { $('drAut').hidden = true; return; }
     sb = window.supabase.createClient(SUPA_URL, SUPA_KEY, { auth: { persistSession: true, storageKey: 'lumi-auth' } });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && eu) atualizar(); });
+    if ($('drSair')) $('drSair').onclick = async () => { await sb.auth.signOut(); location.reload(); };
     try {
-      let { data: { session } } = await sb.auth.getSession();
-      if (!session) {
-        const r = await sb.auth.signInAnonymously();
-        if (r.error) throw new Error('Login anônimo desativado no Supabase.');
-      }
-      const loc = perfilLocal();
-      try { eu = await rpc('lumi_entrar', { p_nome: loc.nome, p_usuario: loc.user }); }
-      catch (e) { eu = await rpc('lumi_entrar', { p_nome: loc.nome }); setTimeout(() => alert(e.message + ' Escolha outro no Perfil.'), 800); }
-      if (eu.usuario) window.dispatchEvent(new CustomEvent('lumi:usuario', { detail: eu.usuario }));
-      const p = await rpc('lumi_painel');
-      $('drAut').hidden = p.eu.nivel < 1;
-      $('drAutCargo').textContent = p.eu.nome_cargo;
-      window.LUMI_EU = { id: eu.user_id, cargo: p.eu };
-      window.dispatchEvent(new Event('lumi:conectado'));
-      await atualizar();
-      poll = setInterval(atualizar, 20000);
-      document.addEventListener('visibilitychange', () => { if (!document.hidden) atualizar(); });
-    } catch (e) { console.warn('[prisão] offline:', e.message); $('drAut').hidden = true; }
+      const { data: { session } } = await sb.auth.getSession();
+      if (session && session.user && session.user.is_anonymous) await sb.auth.signOut();
+      if (!session || session.user.is_anonymous) { telaLogin().hidden = false; return; }
+      await conectar();
+    } catch (e) { console.warn('[lumi] offline:', e.message); $('drAut').hidden = true; }
   }
   (document.readyState === 'loading' ? addEventListener('DOMContentLoaded', iniciar) : setTimeout(iniciar, 0));
 })();
