@@ -174,8 +174,8 @@ body[data-page=perfil] .tab-handle{display:none}
 .pf-aut[hidden]{display:none}.pf-aut h3{font:700 clamp(24px,7vw,32px)/1.1 Rubik,system-ui,sans-serif;margin:0 0 10px}
 .pf-teste{display:flex;gap:10px;align-items:center;justify-content:center;margin:-4px 0 12px;font-size:14px;color:var(--mute)}.pf-teste button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--acc);background:var(--card);color:var(--ink);font:700 20px/1 Rubik,sans-serif;cursor:pointer}.pf-teste b{min-width:28px;font-size:18px;color:var(--ink)}
 .pf-aut-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}.pf-aut-chips span{padding:5px 12px;border-radius:999px;background:var(--accbg);color:var(--mute);font-size:14px}
-.pf-aut-row{display:flex;justify-content:center;flex-wrap:wrap;padding:0 6px}.pf-aut-row>*{width:clamp(34px,10vw,46px);height:clamp(34px,10vw,46px);margin:0 -4px;filter:drop-shadow(0 2px 3px #0004)}
-.pf-aut-row img{object-fit:contain}.pf-aut-row .gm-txt{width:clamp(30px,8.5vw,40px);height:clamp(30px,8.5vw,40px);margin:2px -2px;font-size:11px;border:2px solid #fff6}
+.pf-aut-row{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 0;padding:0 6px}.pf-aut-row>*{width:clamp(34px,10vw,46px);height:clamp(34px,10vw,46px);margin:0 -3px;filter:drop-shadow(0 2px 3px #0004)}
+.pf-aut-row img{object-fit:contain}.pf-aut-row .gm-txt{width:clamp(30px,8.5vw,40px);height:clamp(30px,8.5vw,40px);margin:2px -1px;font-size:11px;border:2px solid #fff6}
 .pf-aut-prox{margin:16px auto 0;max-width:460px;padding:14px 16px;border:2px solid #f2b136;border-radius:18px;background:color-mix(in srgb,#f2b136 12%,var(--card));font-weight:700;font-size:17px;line-height:1.5}
 .pf-aut-prox img,.pf-aut-prox .gm-txt{width:32px;height:32px;vertical-align:middle;margin:0 2px}.pf-aut-prox .gm-txt{display:inline-grid;font-size:10px}.pf-aut-prox[hidden]{display:none}
 .gm-inv-box h3{margin:6px 0 8px;font-size:17px}.gm-inv{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-bottom:12px}
@@ -478,6 +478,7 @@ body:has(#pg-mundo:not([hidden])) #toast{display:none}
  <div class="mportal" id="mPortal" aria-hidden="true"></div>
  <div class="mbeam" id="mBeam" aria-hidden="true"></div>
  <div class="mland" id="mLand" aria-hidden="true"></div>
+ <div id="mCN" hidden></div>
  <div class="mprop" id="mCama" hidden><img id="mCamaImg" alt="Cama Bimbo do Amor" src="assets/cama_bimbo_amor/cama_bimbo_amor_base_001_800.webp" draggable="false"><img id="mCamaLado" class="mlado" alt="" hidden draggable="false" src="assets/cama_bimbo_amor/cama_bimbo_amor_2_ocupantes_001_800.webp"></div>
  <div class="mstage" id="mStage"><div class="mshadow" id="mShadow"></div><div class="mhero" id="mHero"></div><div class="mtag" id="mTag">Jogador</div><div class="mfala" id="mFala" aria-hidden="true"></div><div class="mdig" id="mDig" aria-hidden="true"><i></i><i></i><i></i></div></div>
  <div class="mdust" id="mDust" aria-hidden="true"></div>
@@ -1034,6 +1035,7 @@ load().then(()=>{
 <dialog class="gm-fx" id="gmFx" aria-label="Nova pedra"><div class="raios"></div><div style="position:relative;display:grid;justify-items:center"><img class="pedra" id="gmFxImg" alt=""><h2 id="gmFxTit"></h2><p id="gmFxSub"></p><p style="margin-top:14px;font-size:13px;opacity:.7">Toque para continuar</p></div></dialog>
 <link rel="stylesheet" href="nexus/nexus.css">
 <script src="nexus/nexus.js"></script>
+<script src="caca_niquel.js"></script>
 <script src="mundo.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <script src="prisao.js"></script>

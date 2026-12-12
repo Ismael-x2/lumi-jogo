@@ -16,6 +16,9 @@
   // props fixos no mundo: prop_cama_bimbo_amor_001 (3 estados alinhados; 'dois' entra quando houver multiplayer)
   const CAMA = { id: 'prop_cama_bimbo_amor_001', wx: 1.1, vazia: 'assets/cama_bimbo_amor/cama_bimbo_amor_base_001_800.webp', um: 'assets/cama_bimbo_amor/cama_bimbo_amor_1_ocupante_001_800.webp', dois: 'assets/cama_bimbo_amor/cama_bimbo_amor_2_ocupantes_001_800.webp' };
   // a cama aparece em todos os planetas, menos na Prisão
+  // prop_caca_niquel_cinza_001: caça-níquel em todos os planetas, menos na Prisão (lado oposto da cama)
+  const CACA_NIQUEL = { id: 'prop_caca_niquel_cinza_001', wx: -1.15 };
+  let cn = null;
   const PROPS = Object.fromEntries(PLANETAS.filter(p => p.id !== 'prisao').map(p => [p.id, [CAMA]]));
   const GY = 0.16; // altura do chão a partir de baixo (fração da tela)
   const RM = matchMedia('(prefers-reduced-motion: reduce)');
@@ -139,6 +142,8 @@
     const pg = $('pg-mundo').style; pg.setProperty('--mx', (WX - CAM) + 'px'); pg.setProperty('--my', MY + 'px');
     const cama = (PROPS[atual.id] || [])[0], el = $('mCama');
     el.hidden = !cama; if (cama) el.style.left = (W / 2 + cama.wx * W - CAM) + 'px';
+    const ecn = $('mCN');
+    if (ecn) { const tem = atual.id !== 'prisao'; if (tem && !cn && window.LumiCacaNiquel) cn = LumiCacaNiquel.criar(ecn); ecn.hidden = !tem || !cn; if (tem) ecn.style.left = (W / 2 + CACA_NIQUEL.wx * W - CAM) + 'px'; }
   }
   function irCamera(alvo, ms) {
     return new Promise(res => {
@@ -456,6 +461,7 @@
       inercia = requestAnimationFrame(f); tap0 = null; return;
     }
     if (e.type !== 'pointerup' || !livre(e)) return;
+    if (e.target.closest('#mCN') && cn && !deitado) { tap0 = null; cn.jogar(); return; }
     const now = performance.now();
     if (tap0 && now - tap0.t < 350 && Math.hypot(e.clientX - tap0.x, e.clientY - tap0.y) < 40) {
       tap0 = null;
