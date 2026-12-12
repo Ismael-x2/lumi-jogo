@@ -40,7 +40,8 @@
 
   function preload() { for (let i = 1; i <= 6; i++) new Image().src = A + `alavanca_0${i}.png`; for (let i = 1; i <= 9; i++) new Image().src = A + `moeda_giro_0${i}.png`; }
 
-  function criar(el) {
+  function criar(el, opts) {
+    const MAQ = (opts && opts.maquina) || 1, TEM_JACK = !opts || opts.jackpot !== false;
     if (!document.getElementById('cnCss')) { const st = document.createElement('style'); st.id = 'cnCss'; st.textContent = CSS; document.head.append(st); preload(); }
     el.classList.add('cn'); el.setAttribute('role', 'button'); el.setAttribute('aria-label', 'Caça-níquel: toque para jogar');
     el.innerHTML = `<div class="cn-janela">${[0, 1, 2].map(() => '<div class="cn-rolo"><div class="cn-fita"></div></div>').join('')}</div>
@@ -106,7 +107,7 @@
     function aviso(txt, ouro) { const t = document.createElement('div'); t.className = 'cn-toast' + (ouro ? ' ouro' : ''); t.textContent = txt; el.append(t); setTimeout(() => t.remove(), 2500); }
     const fmt = n => Number(n).toLocaleString('pt-BR');
     async function atualizarPote() {
-      const C = window.LUMI_CASSINO; if (!C || !C.logado()) { pote.hidden = true; return; }
+      const C = window.LUMI_CASSINO; if (!TEM_JACK || !C || !C.logado()) { pote.hidden = true; return; }
       try { const e = await C.estado(); pote.hidden = false; pote.textContent = 'JACKPOT ' + fmt(e.pote); } catch (x) {}
     }
     function jackpot() {
@@ -121,7 +122,7 @@
       const C = window.LUMI_CASSINO, online = !auto && C && C.logado();
       try {
         let srv = null;
-        if (online) { try { srv = await C.girar(); } catch (x) { aviso(x.message); return; } }
+        if (online) { try { srv = await C.girar(MAQ); } catch (x) { aviso(x.message); return; } }
         await alavanca();
         let res = srv ? srv.simbolos : [sortear(), sortear(), sortear()];
         if (!srv) while (res[0] === res[1] && res[1] === res[2]) res = [sortear(), sortear(), sortear()].map((v, k) => k === 2 ? (v + 1) % N : v); // fora da conta, nunca simula prêmio
@@ -129,7 +130,7 @@
         if (srv) {
           if (srv.jackpot) { jackpot(); moedas(40); aviso('JACKPOT! +' + fmt(srv.premio) + ' fichas', true); }
           else if (srv.premio > 0) { moedas(12); aviso('3 iguais! +' + fmt(srv.premio) + ' fichas', true); }
-          pote.hidden = false; pote.textContent = 'JACKPOT ' + fmt(srv.pote);
+          if (TEM_JACK) { pote.hidden = false; pote.textContent = 'JACKPOT ' + fmt(srv.pote); }
           el.setAttribute('aria-label', `Caça-níquel: ${srv.jackpot ? 'JACKPOT!' : srv.premio ? '3 iguais' : 'sem prêmio'}. Suas fichas: ${fmt(srv.fichas)}. Toque para jogar`);
         } else if (!auto) aviso('Entre na sua conta para ganhar fichas');
       } finally { jogando = false; autoAtual = false; if (pendente) { pendente = false; setTimeout(() => jogar(false), 50); } }
