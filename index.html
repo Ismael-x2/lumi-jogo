@@ -911,7 +911,7 @@ addEventListener('lumi:usuario',e=>{if(e.detail&&PF.user!==e.detail){PF.user=e.d
 let PF_VISTO=null;
 function gmIcone(n,px){if(!n)return '';const mt=LUMI_METAL[(n.id||'')]||LUMI_METAL[{Bronze:'bronze',Prata:'prata',Ouro:'ouro'}[n.nome]];if(mt)return `<img src="${mt}" alt="" width="${px}" height="${px}">`;return n.gema?`<img src="assets/gemas/128/${esc(n.gema)}" alt="" width="${px}" height="${px}">`:`<span class="gm-txt" style="background:${esc(n.cor||'#ccc')}">${esc(n.nome.slice(0,2).toUpperCase())}</span>`}
 // estrelas de metal (bronze/prata/ouro) e estrela de bronze parcial: cada ponto preenche uma ponta (de cima, no sentido horário)
-window.LUMI_METAL={bronze:'assets/autoridade/novato/128/estrela_novato_preenchida.png',prata:'assets/autoridade/estrela_prata.svg',ouro:'assets/autoridade/estrela_ouro.svg'};
+window.LUMI_METAL={bronze:'assets/autoridade/novato/128/estrela_novato_preenchida.png',prata:'assets/autoridade/metais/128/estrela_prata.png',ouro:'assets/autoridade/metais/128/estrela_ouro.png'};
 // pontos de bronze (pacote estrelas_novato): cada ponto = 1 estrelinha com uma ponta; 5 = 1 estrela preenchida
 window.lumiEstrelaParcial=function(pontas,px,uma){const n=uma?Math.min(1,pontas):Math.min(4,pontas);let h='';
  for(let k=1;k<=n;k++)h+=`<img src="assets/autoridade/novato/128/estrela_novato_0${k}.png" alt="" title="1 ponto de bronze" width="${px}" height="${px}">`;return h};
@@ -926,9 +926,9 @@ function pfAutoridade(titulo,ordem,prox,inv,pontas){pfInv=inv||null;pfPontas=pon
 const GEMAS_PREVIA=[['ruby','Rubi'],['aquamarine','Água-marinha'],['sapphire','Safira'],['emerald','Esmeralda'],['amethyst','Ametista'],['topaz','Topázio'],['onyx','Ônix'],['diamond','Diamante']];
 // prévia na página de edição (sem servidor): simulação de 3 pontos de autoridade
 let PREVIA_PONTOS=3;
-function pfAutPrevia(){const p=PREVIA_PONTOS,prata=Math.floor(p/15),full=Math.floor((p%15)/5),pt=p%5;$('pfAut').hidden=false;$('pfAutTit').textContent=prata?'Prata':full?'Bronze':'Novato';$('pfAutChips').hidden=false;
+function pfAutPrevia(){const p=PREVIA_PONTOS,ouro=Math.floor(p/60),prata=Math.floor((p%60)/15),full=Math.floor((p%15)/5),pt=p%5;$('pfAut').hidden=false;$('pfAutTit').textContent=ouro?'Ouro':prata?'Prata':full?'Bronze':'Novato';$('pfAutChips').hidden=false;
  $('pfAutChips').innerHTML=`<span>${p} ponto${p===1?'':'s'} de autoridade</span><span>${pt}/5 pontas</span>`;
- $('pfAutRow').innerHTML=(p?'':NOVATO_IMG)+Array(Math.min(prata,12)).fill(`<img src="${LUMI_METAL.prata}" alt="" title="Prata" width="46" height="46">`).join('')+Array(Math.min(full,12)).fill(`<img src="${LUMI_METAL.bronze}" alt="" title="Bronze" width="46" height="46">`).join('')+(pt?lumiEstrelaParcial(pt,46):'');
+ $('pfAutRow').innerHTML=(p?'':NOVATO_IMG)+Array(Math.min(ouro,12)).fill(`<img src="${LUMI_METAL.ouro}" alt="" title="Ouro" width="46" height="46">`).join('')+Array(Math.min(prata,12)).fill(`<img src="${LUMI_METAL.prata}" alt="" title="Prata" width="46" height="46">`).join('')+Array(Math.min(full,12)).fill(`<img src="${LUMI_METAL.bronze}" alt="" title="Bronze" width="46" height="46">`).join('')+(pt?lumiEstrelaParcial(pt,46):'');
  let t=$('pfTeste');if(!t){t=document.createElement('div');t.id='pfTeste';t.className='pf-teste';t.innerHTML='<span>Testar pontos:</span><button type="button" data-d="-1" aria-label="Menos 1 ponto">−</button><b id="pfTesteN"></b><button type="button" data-d="1" aria-label="Mais 1 ponto">+</button>';$('pfAutChips').after(t);t.onclick=e=>{const b=e.target.closest('button');if(!b)return;PREVIA_PONTOS=Math.max(0,PREVIA_PONTOS+ +b.dataset.d);pfAutPrevia()}}
  $('pfTesteN').textContent=p;
  const px=$('pfAutProx');px.hidden=false;px.innerHTML=`Para ganhar <img src="${LUMI_METAL.bronze}" alt="" width="32" height="32"> Bronze você precisa de <span style="color:#f2b136">${5-pt} pontos</span>`}
