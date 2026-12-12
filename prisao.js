@@ -126,7 +126,7 @@
       const tem = inv[n.id] || 0, prox = niv[i + 1], q = n.combinar_qtd;
       const comb = q && prox ? `<div class="gm-mini"><i style="width:${Math.min(100, 100 * tem / q)}%"></i></div><span class="cb">${Math.min(tem, q)}/${q} → 1 ${esc(prox.nome)}</span><button data-comb="${esc(n.id)}" data-txt="Usar ${q} ${esc(n.nome)} → 1 ${esc(prox.nome)}" ${tem >= q ? '' : 'disabled'}>Combinar</button>` : '<span class="cb">Pedra máxima</span>';
       const pt = n.id === 'bronze' ? (a.credito || 0) % 5 : 0;
-      return `<div class="gm-cel ${tem || pt ? '' : 'vazia'}" style="--c:${esc(n.cor)}">${tem ? `<b class="qt">${tem}</b>` : ''}<div class="gm-ico">${tem || !pt ? icone(N(n), 52) : lumiEstrelaParcial(pt, 52)}</div>${pt ? `<span class="cb">${tem ? lumiEstrelaParcial(pt, 18) + ' ' : ''}${pt}/5 pontas para a próxima</span>` : ''}<span class="nm">${esc(n.nome)}</span><span class="rr" style="color:${esc(n.cor)}">${esc(n.raridade)}</span>${comb}</div>`;
+      return `<div class="gm-cel ${tem || pt ? '' : 'vazia'}" style="--c:${esc(n.cor)}">${tem ? `<b class="qt">${tem}</b>` : ''}<div class="gm-ico">${tem || !pt ? icone(N(n), 52) : lumiEstrelaParcial(pt, 52, true)}</div>${pt ? `<span class="cb">${tem ? lumiEstrelaParcial(pt, 18, true) + ' ' : ''}${pt}/5 pontos de bronze (5 = 1 estrela)</span>` : ''}<span class="nm">${esc(n.nome)}</span><span class="rr" style="color:${esc(n.cor)}">${esc(n.raridade)}</span>${comb}</div>`;
     }).join('');
     const teto = niv.find(n => n.id === a.recompensa_max) || niv[2];
     const cq = (a.conquistas || []).map(c => { const n = niv.find(x => x.id === c.nivel); return `<li>${c.feita ? '✅' : '⬜'} <b>${esc(c.nome)}</b> — ${c.qtd} ${esc(n ? n.nome : c.nivel)}<small>${esc(c.descricao)}</small></li>`; }).join('');

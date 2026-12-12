@@ -171,6 +171,7 @@ body[data-page=perfil] .tab-handle{display:none}
 .pf-niv{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:3px 10px 3px 4px;border-radius:999px;background:var(--accbg);font-size:14px;font-weight:600}.pf-niv img{width:24px;height:24px}.pf-niv .gm-txt{width:22px;height:22px;font-size:9px}.pf-niv[hidden]{display:none}
 .pf-aut{max-width:1100px;margin:16px auto 0;padding:16px max(4vw,14px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
 .pf-aut[hidden]{display:none}.pf-aut h3{font:700 clamp(24px,7vw,32px)/1.1 Rubik,system-ui,sans-serif;margin:0 0 10px}
+.pf-teste{display:flex;gap:10px;align-items:center;justify-content:center;margin:-4px 0 12px;font-size:14px;color:var(--mute)}.pf-teste button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--acc);background:var(--card);color:var(--ink);font:700 20px/1 Rubik,sans-serif;cursor:pointer}.pf-teste b{min-width:28px;font-size:18px;color:var(--ink)}
 .pf-aut-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}.pf-aut-chips span{padding:5px 12px;border-radius:999px;background:var(--accbg);color:var(--mute);font-size:14px}
 .pf-aut-row{display:flex;justify-content:center;flex-wrap:wrap;padding:0 6px}.pf-aut-row>*{width:clamp(34px,10vw,46px);height:clamp(34px,10vw,46px);margin:0 -4px;filter:drop-shadow(0 2px 3px #0004)}
 .pf-aut-row img{object-fit:contain}.pf-aut-row .gm-txt{width:clamp(30px,8.5vw,40px);height:clamp(30px,8.5vw,40px);margin:2px -2px;font-size:11px;border:2px solid #fff6}
@@ -910,10 +911,10 @@ addEventListener('lumi:usuario',e=>{if(e.detail&&PF.user!==e.detail){PF.user=e.d
 let PF_VISTO=null;
 function gmIcone(n,px){if(!n)return '';const mt=LUMI_METAL[(n.id||'')]||LUMI_METAL[{Bronze:'bronze',Prata:'prata',Ouro:'ouro'}[n.nome]];if(mt)return `<img src="${mt}" alt="" width="${px}" height="${px}">`;return n.gema?`<img src="assets/gemas/128/${esc(n.gema)}" alt="" width="${px}" height="${px}">`:`<span class="gm-txt" style="background:${esc(n.cor||'#ccc')}">${esc(n.nome.slice(0,2).toUpperCase())}</span>`}
 // estrelas de metal (bronze/prata/ouro) e estrela de bronze parcial: cada ponto preenche uma ponta (de cima, no sentido horário)
-window.LUMI_METAL={bronze:'assets/autoridade/estrela_bronze.svg',prata:'assets/autoridade/estrela_prata.svg',ouro:'assets/autoridade/estrela_ouro.svg'};
-window.lumiEstrelaParcial=function(pontas,px){const P=[[50.0, 9.0], [91.8, 39.4], [75.9, 88.6], [24.1, 88.6], [8.2, 39.4]],I=[[62.2, 36.3], [69.7, 59.4], [50.0, 73.7], [30.3, 59.4], [37.8, 36.3]],f=p=>p[0]+' '+p[1];let tri='';
- for(let k=0;k<Math.min(5,pontas);k++){const a=P[k],b=I[k],c=I[(k+4)%5];tri+=`<path d="M${f(a)} L${f(b)} L50 53 L${f(c)}Z" fill="url(#lpb)" stroke="#8a4f2a" stroke-width="2" stroke-linejoin="round"/>`}
- return `<svg viewBox="0 0 100 100" width="${px}" height="${px}" role="img" aria-label="Bronze: ${pontas} de 5 pontas"><defs><linearGradient id="lpb" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#f6c08e"/><stop offset=".45" stop-color="#c27a45"/><stop offset="1" stop-color="#7d4422"/></linearGradient></defs>${tri}</svg>`};
+window.LUMI_METAL={bronze:'assets/autoridade/novato/128/estrela_novato_preenchida.png',prata:'assets/autoridade/estrela_prata.svg',ouro:'assets/autoridade/estrela_ouro.svg'};
+// pontos de bronze (pacote estrelas_novato): cada ponto = 1 estrelinha com uma ponta; 5 = 1 estrela preenchida
+window.lumiEstrelaParcial=function(pontas,px,uma){const n=uma?Math.min(1,pontas):Math.min(4,pontas);let h='';
+ for(let k=1;k<=n;k++)h+=`<img src="assets/autoridade/novato/128/estrela_novato_0${k}.png" alt="" title="1 ponto de bronze" width="${px}" height="${px}">`;return h};
 const NOVATO_IMG='<img class="pf-novato" src="assets/autoridade/novato_estrela.svg" alt="Novato" title="Novato" width="46" height="46">';
 let pfInv=null,pfPontas=0;
 function pfAutoridade(titulo,ordem,prox,inv,pontas){pfInv=inv||null;pfPontas=pontas||0;const box=$('pfAut'),L=window.LUMI_NIVEIS||[];box.hidden=false;
@@ -924,11 +925,13 @@ function pfAutoridade(titulo,ordem,prox,inv,pontas){pfInv=inv||null;pfPontas=pon
 // prévia na página de edição (sem servidor): autoridade máxima do Dono com as pedras do pacote gemas_game
 const GEMAS_PREVIA=[['ruby','Rubi'],['aquamarine','Água-marinha'],['sapphire','Safira'],['emerald','Esmeralda'],['amethyst','Ametista'],['topaz','Topázio'],['onyx','Ônix'],['diamond','Diamante']];
 // prévia na página de edição (sem servidor): simulação de 3 pontos de autoridade
-const PREVIA_PONTOS=3;
-function pfAutPrevia(){const p=PREVIA_PONTOS,full=Math.floor(p/5),pt=p%5;$('pfAut').hidden=false;$('pfAutTit').textContent=full?'Bronze':'Novato';
+let PREVIA_PONTOS=3;
+function pfAutPrevia(){const p=PREVIA_PONTOS,prata=Math.floor(p/15),full=Math.floor((p%15)/5),pt=p%5;$('pfAut').hidden=false;$('pfAutTit').textContent=prata?'Prata':full?'Bronze':'Novato';$('pfAutChips').hidden=false;
  $('pfAutChips').innerHTML=`<span>${p} ponto${p===1?'':'s'} de autoridade</span><span>${pt}/5 pontas</span>`;
- $('pfAutRow').innerHTML=(p?'':NOVATO_IMG)+Array(full).fill('<img src="assets/autoridade/estrela_bronze.svg" alt="" title="Bronze" width="46" height="46">').join('')+(pt?lumiEstrelaParcial(pt,46):'');
- const px=$('pfAutProx');px.hidden=false;px.innerHTML=`Para ganhar ${'<img src="assets/autoridade/estrela_bronze.svg" alt="" width="32" height="32">'} Bronze você precisa de <span style="color:#f2b136">${5-pt} pontos</span>`}
+ $('pfAutRow').innerHTML=(p?'':NOVATO_IMG)+Array(Math.min(prata,12)).fill(`<img src="${LUMI_METAL.prata}" alt="" title="Prata" width="46" height="46">`).join('')+Array(Math.min(full,12)).fill(`<img src="${LUMI_METAL.bronze}" alt="" title="Bronze" width="46" height="46">`).join('')+(pt?lumiEstrelaParcial(pt,46):'');
+ let t=$('pfTeste');if(!t){t=document.createElement('div');t.id='pfTeste';t.className='pf-teste';t.innerHTML='<span>Testar pontos:</span><button type="button" data-d="-1" aria-label="Menos 1 ponto">−</button><b id="pfTesteN"></b><button type="button" data-d="1" aria-label="Mais 1 ponto">+</button>';$('pfAutChips').after(t);t.onclick=e=>{const b=e.target.closest('button');if(!b)return;PREVIA_PONTOS=Math.max(0,PREVIA_PONTOS+ +b.dataset.d);pfAutPrevia()}}
+ $('pfTesteN').textContent=p;
+ const px=$('pfAutProx');px.hidden=false;px.innerHTML=`Para ganhar <img src="${LUMI_METAL.bronze}" alt="" width="32" height="32"> Bronze você precisa de <span style="color:#f2b136">${5-pt} pontos</span>`}
 function pfNivel(n){const el=$('pfNiv');if(!n){el.hidden=true;return}el.hidden=false;el.innerHTML=gmIcone(n,24)+'<span>'+esc(n.nome)+'</span>';el.title='Nível '+n.nome+(n.raridade?' · '+n.raridade:'')}
 function pfModo(alheio){for(const id of ['pfEdit','pfBanBtn','pfMenu'])$(id).hidden=alheio;for(const b of document.querySelectorAll('.pf-mais,.pf-icr [data-go=roupas]'))b.hidden=alheio;$('pfBal').disabled=alheio;$('pfCompart').hidden=alheio;$('pfVoltar').hidden=!alheio}
 function pfItens(ids){return ids.length?ids.map(id=>`<li>${esc(BY[id].name||id)}</li>`).join(''):'<li>Nada equipado (base)</li>'}
