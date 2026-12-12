@@ -247,6 +247,8 @@
     } catch (e) { return f; }
   }
   const atuais = { banner: null, foto: null };
+  // caça-níquel: sorteio e pote no servidor (fichas do jogo, sem dinheiro)
+  window.LUMI_CASSINO = { logado: () => !!(sb && eu), girar: () => rpc('lumi_girar'), estado: () => rpc('lumi_cassino_estado') };
   window.LUMI_MIDIA = {
     logado: () => !!(sb && eu),
     url: path => `${SUPA_URL}/storage/v1/object/public/lumi-perfil/${path.split('/').map(encodeURIComponent).join('/')}`,

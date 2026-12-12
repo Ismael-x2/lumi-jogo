@@ -1,8 +1,10 @@
 // prop_caca_niquel_cinza_001 — caça-níquel do mundo (visual, sem prêmio real).
-// Toque: alavanca (6 quadros) -> 3 rolos giram e param um a um -> moedas saem pela boca da máquina.
-// Autônoma: luzes cintilam e, de vez em quando, gira sozinha quando está na tela.
+// Toque: alavanca -> o SERVIDOR sorteia (pesos configuráveis) -> rolos param no resultado -> moedas só quando há prêmio.
+// Jackpot = 3 setes leva o pote acumulado (difícil). Fichas são só do jogo: não se compram nem viram dinheiro.
+// Autônoma: brilhos e giros sozinhos só de enfeite (nunca dão prêmio).
 (() => {
   const A = 'assets/caca_niquel/';
+  const PESOS = [5, 6, 9, 10, 12, 12, 14, 16, 16]; // iguais aos do servidor (lumi_cassino_simbolos), usados no modo visitante e nos giros de enfeite
   const SIMB = ['sete', 'coroa', 'rubi', 'diamante_azul', 'gema_roxa', 'gema_verde', 'estrela', 'moeda', 'trevo'];
   const RM = matchMedia('(prefers-reduced-motion: reduce)');
   // medidas da arte maquina_corpo_cinza.png (505 x 672)
@@ -20,6 +22,11 @@
   .cn-alav{position:absolute;left:86%;top:24%;width:${pct(180 * 0.9, W)};z-index:3}
   .cn-alav img{width:100%}
   .cn-fx{position:absolute;inset:-60% -80% -10% -80%;pointer-events:none;z-index:4;overflow:visible}
+  .cn-pote{position:absolute;left:50%;top:-11%;transform:translateX(-50%);z-index:6;white-space:nowrap;padding:3px 10px;border-radius:10px;background:linear-gradient(#2a1600,#000);border:2px solid #ffc61a;color:#ffd84a;font:800 clamp(10px,2.6vmin,15px)/1.1 Rubik,system-ui,sans-serif;letter-spacing:.04em;text-shadow:0 0 6px #ff9d00;box-shadow:0 0 12px #ffb30066;pointer-events:none}
+  .cn-pote[hidden]{display:none}
+  .cn-toast{position:absolute;left:50%;top:18%;transform:translateX(-50%);z-index:7;white-space:nowrap;padding:5px 12px;border-radius:999px;background:#000c;color:#fff;font:700 clamp(11px,2.8vmin,15px) Rubik,system-ui,sans-serif;pointer-events:none;animation:cnToast 2.4s ease-out forwards}
+  .cn-toast.ouro{color:#ffd84a}
+  @keyframes cnToast{0%{opacity:0;transform:translate(-50%,10px)}12%{opacity:1;transform:translate(-50%,0)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-14px)}}
   .cn-moeda{position:absolute;width:9%;will-change:transform;z-index:5}
   .cn-brilho{position:absolute;width:22%;opacity:0;animation:cnPisca 1.1s ease-out forwards;mix-blend-mode:screen}
   .cn-jack{position:absolute;left:50%;top:-4%;width:120%;transform:translate(-50%,-50%) scale(.2);opacity:0;z-index:6;animation:cnJack 2.6s cubic-bezier(.2,1.4,.4,1) forwards}
@@ -38,10 +45,10 @@
     el.classList.add('cn'); el.setAttribute('role', 'button'); el.setAttribute('aria-label', 'Caça-níquel: toque para jogar');
     el.innerHTML = `<div class="cn-janela">${[0, 1, 2].map(() => '<div class="cn-rolo"><div class="cn-fita"></div></div>').join('')}</div>
       <img class="cn-corpo" src="${A}maquina_corpo_cinza.png" alt="" draggable="false">
-      <div class="cn-alav"><img src="${A}alavanca_01.png" alt="" draggable="false"></div><div class="cn-fx"></div>`;
-    const rolos = [...el.querySelectorAll('.cn-rolo')], fitas = rolos.map(r => r.firstChild), alav = el.querySelector('.cn-alav img'), fx = el.querySelector('.cn-fx');
+      <div class="cn-pote" hidden></div><div class="cn-alav"><img src="${A}alavanca_01.png" alt="" draggable="false"></div><div class="cn-fx"></div>`;
+    const pote = el.querySelector('.cn-pote'), rolos = [...el.querySelectorAll('.cn-rolo')], fitas = rolos.map(r => r.firstChild), alav = el.querySelector('.cn-alav img'), fx = el.querySelector('.cn-fx');
     const VOLTAS = 4, N = SIMB.length, pos = [0, 3, 6];   // símbolo visível de cada rolo
-    let cel = 0, jogando = false, ultimo = 0;
+    let cel = 0, jogando = false, ultimo = Date.now(), pendente = false, autoAtual = false;
     function montar() {
       cel = rolos[0].clientHeight / 1.55; if (!cel) return;
       for (const r of rolos) r.style.setProperty('--cel', cel + 'px');
@@ -54,8 +61,8 @@
         const t = setInterval(() => { alav.src = A + `alavanca_0${seq[i]}.png`; if (++i >= seq.length) { clearInterval(t); ok(); } }, RM.matches ? 20 : 70);
       });
     }
-    function girar() {
-      const res = [0, 1, 2].map(() => Math.floor(Math.random() * N));
+    function sortear() { const tot = PESOS.reduce((a, b) => a + b, 0); let x = Math.random() * tot; for (let i = 0; i < N; i++) { x -= PESOS[i]; if (x < 0) return i; } return N - 1; }
+    function girar(res) {
       const fim = fitas.map((f, k) => new Promise(ok => {
         const base = (rolos[k].clientHeight - cel) / 2, alvo = res[k] + N * (VOLTAS + (k > 0 ? 1 : 0)) - (k === 2 ? 0 : 0);
         const dur = RM.matches ? 200 : 1100 + k * 450;
@@ -96,6 +103,12 @@
       const b = document.createElement('img'); b.className = 'cn-brilho'; b.alt = ''; b.src = A + (Math.random() < .5 ? 'efeito_brilho.png' : 'efeito_faiscas.png');
       b.style.left = (20 + Math.random() * 60) + '%'; b.style.top = (55 + Math.random() * 25) + '%'; fx.append(b); setTimeout(() => b.remove(), 1200);
     }
+    function aviso(txt, ouro) { const t = document.createElement('div'); t.className = 'cn-toast' + (ouro ? ' ouro' : ''); t.textContent = txt; el.append(t); setTimeout(() => t.remove(), 2500); }
+    const fmt = n => Number(n).toLocaleString('pt-BR');
+    async function atualizarPote() {
+      const C = window.LUMI_CASSINO; if (!C || !C.logado()) { pote.hidden = true; return; }
+      try { const e = await C.estado(); pote.hidden = false; pote.textContent = 'JACKPOT ' + fmt(e.pote); } catch (x) {}
+    }
     function jackpot() {
       el.classList.add('ganhou'); setTimeout(() => el.classList.remove('ganhou'), 1200);
       const r = document.createElement('img'); r.className = 'cn-raios'; r.src = A + 'efeito_anel.png'; r.alt = '';
@@ -103,21 +116,28 @@
       el.append(r, j); setTimeout(() => { r.remove(); j.remove(); }, 2700);
     }
     async function jogar(auto) {
-      if (jogando) return; jogando = true; ultimo = Date.now();
+      if (jogando) { if (!auto && autoAtual) pendente = true; return; } jogando = true; autoAtual = !!auto; ultimo = Date.now();
       if (!cel) montar();
+      const C = window.LUMI_CASSINO, online = !auto && C && C.logado();
       try {
+        let srv = null;
+        if (online) { try { srv = await C.girar(); } catch (x) { aviso(x.message); return; } }
         await alavanca();
-        const res = await girar();
-        const iguais = res[0] === res[1] && res[1] === res[2] ? 3 : (res[0] === res[1] || res[1] === res[2] || res[0] === res[2]) ? 2 : 0;
-        if (iguais === 3) { jackpot(); moedas(auto ? 14 : 30); }
-        else if (iguais === 2) moedas(auto ? 5 : 12);
-        else moedas(auto ? 2 : 5);
-        el.setAttribute('aria-label', `Caça-níquel: ${iguais === 3 ? 'JACKPOT!' : iguais === 2 ? 'dois iguais' : 'tente de novo'}. Toque para jogar`);
-      } finally { jogando = false; }
+        let res = srv ? srv.simbolos : [sortear(), sortear(), sortear()];
+        if (!srv) while (res[0] === res[1] && res[1] === res[2]) res = [sortear(), sortear(), sortear()].map((v, k) => k === 2 ? (v + 1) % N : v); // fora da conta, nunca simula prêmio
+        await girar(res);
+        if (srv) {
+          if (srv.jackpot) { jackpot(); moedas(40); aviso('JACKPOT! +' + fmt(srv.premio) + ' fichas', true); }
+          else if (srv.premio > 0) { moedas(12); aviso('3 iguais! +' + fmt(srv.premio) + ' fichas', true); }
+          pote.hidden = false; pote.textContent = 'JACKPOT ' + fmt(srv.pote);
+          el.setAttribute('aria-label', `Caça-níquel: ${srv.jackpot ? 'JACKPOT!' : srv.premio ? '3 iguais' : 'sem prêmio'}. Suas fichas: ${fmt(srv.fichas)}. Toque para jogar`);
+        } else if (!auto) aviso('Entre na sua conta para ganhar fichas');
+      } finally { jogando = false; autoAtual = false; if (pendente) { pendente = false; setTimeout(() => jogar(false), 50); } }
     }
     // autonomia: brilhos e giro sozinho de vez em quando, só se estiver visível na tela
     const visivel = () => { if (el.hidden || document.hidden) return false; const r = el.getBoundingClientRect(); return r.right > 0 && r.left < innerWidth && r.width > 0; };
     setInterval(() => { if (visivel()) brilho(); }, 2600);
+    setInterval(() => { if (visivel()) atualizarPote(); }, 20000); addEventListener('lumi:conectado', atualizarPote); setTimeout(atualizarPote, 1500);
     setInterval(() => { if (!RM.matches && visivel() && !jogando && Date.now() - ultimo > 25000 && Math.random() < .5) jogar(true); }, 9000);
     new ResizeObserver(() => { if (!jogando) montar(); }).observe(rolos[0]);
     return { jogar: () => jogar(false), montar };
