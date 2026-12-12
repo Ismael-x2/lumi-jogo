@@ -143,7 +143,7 @@
   }
   // ---------- animações: pedra nova e evolução de autoridade
   function imgPedra(n) {
-    const mt = window.LUMI_METAL && LUMI_METAL[{ Bronze: 'bronze', Prata: 'prata', Ouro: 'ouro', 'Ouro grande': 'ouro_grande' }[n.nome]];
+    const mt = window.LUMI_METAL && LUMI_METAL[{ Bronze: 'bronze', Prata: 'prata', Ouro: 'ouro', 'Ouro grande': 'ouro_grande', Rubi: 'rubi' }[n.nome]];
     if (mt) return mt;
     if (n.gema) return 'assets/gemas/' + n.gema;
     const sg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="g" cx=".35" cy=".3"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="${n.cor}"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient></defs><circle cx="50" cy="50" r="44" fill="${n.cor}"/><circle cx="50" cy="50" r="44" fill="url(#g)"/><circle cx="50" cy="50" r="34" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/><text x="50" y="60" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="700" font-size="26" fill="#1a1422">${n.nome.slice(0, 2).toUpperCase()}</text></svg>`;
@@ -205,7 +205,7 @@
   };
   function icone(n, px) {
     if (!n) return '';
-    const mt = window.LUMI_METAL && LUMI_METAL[{ Bronze: 'bronze', Prata: 'prata', Ouro: 'ouro', 'Ouro grande': 'ouro_grande' }[n.nome]];
+    const mt = window.LUMI_METAL && LUMI_METAL[{ Bronze: 'bronze', Prata: 'prata', Ouro: 'ouro', 'Ouro grande': 'ouro_grande', Rubi: 'rubi' }[n.nome]];
     if (mt) return `<img src="${mt}" alt="${esc(n.nome)}" width="${px}" height="${px}">`;
     return n.gema ? `<img src="assets/gemas/128/${esc(n.gema)}" alt="${esc(n.nome)}" width="${px}" height="${px}">` : `<span class="gm-txt" style="background:${esc(n.cor || '#ccc')}">${esc(n.nome.slice(0, 2).toUpperCase())}</span>`;
   }

@@ -921,9 +921,9 @@ $('pfDlg').addEventListener('close',()=>{if($('pfDlg').returnValue!=='ok')return
 addEventListener('lumi:usuario',e=>{if(e.detail&&PF.user!==e.detail){PF.user=e.detail;pfSalvarLocal();if(page==='perfil')perfil()}});
 // perfil: o próprio (dados locais + sincroniza com o servidor) ou o de outro jogador (#perfil/<usuario>, só leitura)
 let PF_VISTO=null;
-function gmIcone(n,px){if(!n)return '';const mt=LUMI_METAL[(n.id||'')]||LUMI_METAL[{Bronze:'bronze',Prata:'prata',Ouro:'ouro','Ouro grande':'ouro_grande'}[n.nome]];if(mt)return `<img src="${mt}" alt="" width="${px}" height="${px}">`;return n.gema?`<img src="assets/gemas/128/${esc(n.gema)}" alt="" width="${px}" height="${px}">`:`<span class="gm-txt" style="background:${esc(n.cor||'#ccc')}">${esc(n.nome.slice(0,2).toUpperCase())}</span>`}
+function gmIcone(n,px){if(!n)return '';const mt=LUMI_METAL[(n.id||'')]||LUMI_METAL[{Bronze:'bronze',Prata:'prata',Ouro:'ouro','Ouro grande':'ouro_grande',Rubi:'rubi'}[n.nome]];if(mt)return `<img src="${mt}" alt="" width="${px}" height="${px}">`;return n.gema?`<img src="assets/gemas/128/${esc(n.gema)}" alt="" width="${px}" height="${px}">`:`<span class="gm-txt" style="background:${esc(n.cor||'#ccc')}">${esc(n.nome.slice(0,2).toUpperCase())}</span>`}
 // estrelas de metal (bronze/prata/ouro) e estrela de bronze parcial: cada ponto preenche uma ponta (de cima, no sentido horário)
-window.LUMI_METAL={bronze:'assets/autoridade/novato/128/estrela_novato_preenchida.png',prata:'assets/autoridade/metais/128/estrela_prata.png',ouro:'assets/autoridade/metais/128/estrela_ouro.png',ouro_grande:'assets/autoridade/metais/128/estrela_ouro_grande.png'};
+window.LUMI_METAL={bronze:'assets/autoridade/novato/128/estrela_novato_preenchida.png',prata:'assets/autoridade/metais/128/estrela_prata.png',ouro:'assets/autoridade/metais/128/estrela_ouro.png',ouro_grande:'assets/autoridade/metais/128/estrela_ouro_grande.png',rubi:'assets/autoridade/metais/128/estrela_rubi.png'};
 // pontos de bronze (pacote estrelas_novato): cada ponto = 1 estrelinha com uma ponta; 5 = 1 estrela preenchida
 window.lumiEstrelaParcial=function(pontas,px,uma){const n=uma?Math.min(1,pontas):Math.min(4,pontas);let h='';
  for(let k=1;k<=n;k++)h+=`<img src="assets/autoridade/novato/128/estrela_novato_0${k}.png" alt="" title="1 ponto de bronze" width="${px}" height="${px}">`;return h};
@@ -939,16 +939,16 @@ const GEMAS_PREVIA=[['ruby','Rubi'],['aquamarine','Água-marinha'],['sapphire','
 // prévia na página de edição (sem servidor): simulação de 3 pontos de autoridade
 let PREVIA_PONTOS=3;
 // regra: 5 pontos = 1 bronze; 3 bronze = 1 prata; 3 prata = 1 ouro; 4 ouro = 1 ouro grande
-const PREVIA_PEDRAS=[['bronze','Bronze',5],['prata','Prata',15],['ouro','Ouro',45],['ouro_grande','Ouro grande',180]].map(([f,nm,valor])=>({f,nm,valor}));
-// máximo por enquanto: 5 ouro grande (a próxima estrela e as gemas entram depois)
-const PREVIA_MAX=5*180;
+const PREVIA_PEDRAS=[['bronze','Bronze',5],['prata','Prata',15],['ouro','Ouro',45],['ouro_grande','Ouro grande',180],['rubi','Rubi',900]].map(([f,nm,valor])=>({f,nm,valor}));
+// 5 ouro grande = 1 rubi; máximo por enquanto: 5 rubis (a próxima estrela entra depois)
+const PREVIA_MAX=5*900;
 function pfAutPrevia(){const p=PREVIA_PONTOS;let resto=p;const qtd=PREVIA_PEDRAS.map(()=>0);
  for(let i=PREVIA_PEDRAS.length-1;i>=0;i--){qtd[i]=Math.floor(resto/PREVIA_PEDRAS[i].valor);resto-=qtd[i]*PREVIA_PEDRAS[i].valor}
  const pt=resto,topo=qtd.map((q,i)=>q?i:-1).filter(i=>i>=0).pop(),src=x=>LUMI_METAL[x.f]||`assets/gemas/128/${x.f}.png`;
  $('pfAut').hidden=false;$('pfAutTit').textContent=topo>=0?PREVIA_PEDRAS[topo].nm:'Novato';$('pfAutChips').hidden=false;
  $('pfAutChips').innerHTML=`<span>${p} ponto${p===1?'':'s'} de autoridade</span><span>${pt}/5 pontas</span>`;
  $('pfAutRow').innerHTML=(p?'':NOVATO_IMG)+PREVIA_PEDRAS.map((x,i)=>Array(Math.min(qtd[i],12)).fill(`<img src="${src(x)}" alt="" title="${x.nm}" width="46" height="46">`).join('')).reverse().join('')+(pt?lumiEstrelaParcial(pt,46):'');
- let t=$('pfTeste');if(!t){t=document.createElement('div');t.id='pfTeste';t.className='pf-teste';t.innerHTML='<span>Testar pontos:</span><button type="button" data-d="-1" aria-label="Menos 1 ponto">−</button><b id="pfTesteN"></b><button type="button" data-d="1" aria-label="Mais 1 ponto">+</button><button type="button" data-d="5" aria-label="Mais 5 pontos" style="width:auto;padding:0 10px;border-radius:18px;font-size:14px">+5</button><button type="button" data-d="45" aria-label="Mais 45 pontos" style="width:auto;padding:0 10px;border-radius:18px;font-size:14px">+45</button>';$('pfAutChips').after(t);t.onclick=e=>{const b=e.target.closest('button');if(!b)return;PREVIA_PONTOS=Math.min(PREVIA_MAX,Math.max(0,PREVIA_PONTOS+ +b.dataset.d));pfAutPrevia()}}
+ let t=$('pfTeste');if(!t){t=document.createElement('div');t.id='pfTeste';t.className='pf-teste';t.innerHTML='<span>Testar pontos:</span><button type="button" data-d="-1" aria-label="Menos 1 ponto">−</button><b id="pfTesteN"></b><button type="button" data-d="1" aria-label="Mais 1 ponto">+</button><button type="button" data-d="5" aria-label="Mais 5 pontos" style="width:auto;padding:0 10px;border-radius:18px;font-size:14px">+5</button><button type="button" data-d="45" aria-label="Mais 45 pontos" style="width:auto;padding:0 10px;border-radius:18px;font-size:14px">+45</button><button type="button" data-d="180" aria-label="Mais 180 pontos" style="width:auto;padding:0 10px;border-radius:18px;font-size:14px">+180</button>';$('pfAutChips').after(t);t.onclick=e=>{const b=e.target.closest('button');if(!b)return;PREVIA_PONTOS=Math.min(PREVIA_MAX,Math.max(0,PREVIA_PONTOS+ +b.dataset.d));pfAutPrevia()}}
  $('pfTesteN').textContent=p;for(const b of t.querySelectorAll('button'))b.disabled=+b.dataset.d>0?p>=PREVIA_MAX:p<=0;
  const prox=p>=PREVIA_MAX?null:PREVIA_PEDRAS.find((x,i)=>i>topo)||PREVIA_PEDRAS[PREVIA_PEDRAS.length-1],falta=prox?prox.valor-(p%prox.valor):0,px=$('pfAutProx');
  if(prox){px.hidden=false;px.innerHTML=`Para ganhar <img src="${src(prox)}" alt="" width="32" height="32"> ${prox.nm} você precisa de <span style="color:#f2b136">${falta} ponto${falta===1?'':'s'}</span>`}else{px.hidden=false;px.innerHTML=`Você chegou ao máximo por enquanto: 5 <img src="${LUMI_METAL.ouro_grande}" alt="" width="32" height="32"> Ouro grande`}}
