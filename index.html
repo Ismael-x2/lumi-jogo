@@ -939,17 +939,19 @@ const GEMAS_PREVIA=[['ruby','Rubi'],['aquamarine','Água-marinha'],['sapphire','
 // prévia na página de edição (sem servidor): simulação de 3 pontos de autoridade
 let PREVIA_PONTOS=3;
 // regra: 5 pontos = 1 bronze; 3 bronze = 1 prata; 3 prata = 1 ouro; 4 ouro = 1 ouro grande
-const PREVIA_PEDRAS=[['bronze','Bronze',5],['prata','Prata',15],['ouro','Ouro',45],['ouro_grande','Ouro grande',180],['ruby','Rubi',2700],['sapphire','Safira',8100],['emerald','Esmeralda',24300],['aquamarine','Água-marinha',72900],['amethyst','Ametista',218700],['topaz','Topázio',656100],['onyx','Ônix',1968300],['diamond','Diamante',5904900]].map(([f,nm,valor])=>({f,nm,valor}));
+const PREVIA_PEDRAS=[['bronze','Bronze',5],['prata','Prata',15],['ouro','Ouro',45],['ouro_grande','Ouro grande',180]].map(([f,nm,valor])=>({f,nm,valor}));
+// máximo por enquanto: 5 ouro grande (a próxima estrela e as gemas entram depois)
+const PREVIA_MAX=5*180;
 function pfAutPrevia(){const p=PREVIA_PONTOS;let resto=p;const qtd=PREVIA_PEDRAS.map(()=>0);
  for(let i=PREVIA_PEDRAS.length-1;i>=0;i--){qtd[i]=Math.floor(resto/PREVIA_PEDRAS[i].valor);resto-=qtd[i]*PREVIA_PEDRAS[i].valor}
  const pt=resto,topo=qtd.map((q,i)=>q?i:-1).filter(i=>i>=0).pop(),src=x=>LUMI_METAL[x.f]||`assets/gemas/128/${x.f}.png`;
  $('pfAut').hidden=false;$('pfAutTit').textContent=topo>=0?PREVIA_PEDRAS[topo].nm:'Novato';$('pfAutChips').hidden=false;
  $('pfAutChips').innerHTML=`<span>${p} ponto${p===1?'':'s'} de autoridade</span><span>${pt}/5 pontas</span>`;
  $('pfAutRow').innerHTML=(p?'':NOVATO_IMG)+PREVIA_PEDRAS.map((x,i)=>Array(Math.min(qtd[i],12)).fill(`<img src="${src(x)}" alt="" title="${x.nm}" width="46" height="46">`).join('')).reverse().join('')+(pt?lumiEstrelaParcial(pt,46):'');
- let t=$('pfTeste');if(!t){t=document.createElement('div');t.id='pfTeste';t.className='pf-teste';t.innerHTML='<span>Testar pontos:</span><button type="button" data-d="-1" aria-label="Menos 1 ponto">−</button><b id="pfTesteN"></b><button type="button" data-d="1" aria-label="Mais 1 ponto">+</button><button type="button" data-d="5" aria-label="Mais 5 pontos" style="width:auto;padding:0 10px;border-radius:18px;font-size:14px">+5</button><button type="button" data-d="45" aria-label="Mais 45 pontos" style="width:auto;padding:0 10px;border-radius:18px;font-size:14px">+45</button>';$('pfAutChips').after(t);t.onclick=e=>{const b=e.target.closest('button');if(!b)return;PREVIA_PONTOS=Math.max(0,PREVIA_PONTOS+ +b.dataset.d);pfAutPrevia()}}
- $('pfTesteN').textContent=p;
- const prox=PREVIA_PEDRAS.find((x,i)=>i>topo)||null,falta=prox?prox.valor-(p%prox.valor):0,px=$('pfAutProx');
- if(prox){px.hidden=false;px.innerHTML=`Para ganhar <img src="${src(prox)}" alt="" width="32" height="32"> ${prox.nm} você precisa de <span style="color:#f2b136">${falta} ponto${falta===1?'':'s'}</span>`}else px.hidden=true}
+ let t=$('pfTeste');if(!t){t=document.createElement('div');t.id='pfTeste';t.className='pf-teste';t.innerHTML='<span>Testar pontos:</span><button type="button" data-d="-1" aria-label="Menos 1 ponto">−</button><b id="pfTesteN"></b><button type="button" data-d="1" aria-label="Mais 1 ponto">+</button><button type="button" data-d="5" aria-label="Mais 5 pontos" style="width:auto;padding:0 10px;border-radius:18px;font-size:14px">+5</button><button type="button" data-d="45" aria-label="Mais 45 pontos" style="width:auto;padding:0 10px;border-radius:18px;font-size:14px">+45</button>';$('pfAutChips').after(t);t.onclick=e=>{const b=e.target.closest('button');if(!b)return;PREVIA_PONTOS=Math.min(PREVIA_MAX,Math.max(0,PREVIA_PONTOS+ +b.dataset.d));pfAutPrevia()}}
+ $('pfTesteN').textContent=p;for(const b of t.querySelectorAll('button'))b.disabled=+b.dataset.d>0?p>=PREVIA_MAX:p<=0;
+ const prox=p>=PREVIA_MAX?null:PREVIA_PEDRAS.find((x,i)=>i>topo)||PREVIA_PEDRAS[PREVIA_PEDRAS.length-1],falta=prox?prox.valor-(p%prox.valor):0,px=$('pfAutProx');
+ if(prox){px.hidden=false;px.innerHTML=`Para ganhar <img src="${src(prox)}" alt="" width="32" height="32"> ${prox.nm} você precisa de <span style="color:#f2b136">${falta} ponto${falta===1?'':'s'}</span>`}else{px.hidden=false;px.innerHTML=`Você chegou ao máximo por enquanto: 5 <img src="${LUMI_METAL.ouro_grande}" alt="" width="32" height="32"> Ouro grande`}}
 function pfNivel(n){const el=$('pfNiv');if(!n){el.hidden=true;return}el.hidden=false;el.innerHTML=gmIcone(n,24)+'<span>'+esc(n.nome)+'</span>';el.title='Nível '+n.nome+(n.raridade?' · '+n.raridade:'')}
 function pfModo(alheio){for(const id of ['pfEdit','pfBanBtn','pfMenu'])$(id).hidden=alheio;for(const b of document.querySelectorAll('.pf-mais,.pf-icr [data-go=roupas]'))b.hidden=alheio;$('pfBal').disabled=alheio;$('pfCompart').hidden=alheio;$('pfVoltar').hidden=!alheio}
 function pfItens(ids){return ids.length?ids.map(id=>`<li>${esc(BY[id].name||id)}</li>`).join(''):'<li>Nada equipado (base)</li>'}
