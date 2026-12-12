@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Estrela de bronze">
+<defs><linearGradient id="g" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#f6c08e"/><stop offset=".45" stop-color="#c27a45"/><stop offset="1" stop-color="#7d4422"/></linearGradient>
+<linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".65"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<path d="M50.0 9.0 L62.2 36.3 L91.8 39.4 L69.7 59.4 L75.9 88.6 L50.0 73.7 L24.1 88.6 L30.3 59.4 L8.2 39.4 L37.8 36.3Z" fill="url(#g)" stroke="#5c3018" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M50.0 9.0 L62.2 36.3 L50.0 53.0 L37.8 36.3Z" fill="url(#h)" opacity=".7"/>
+<path d="M91.8 39.4 L62.2 36.3 L50.0 53.0Z" fill="#fff" opacity=".18"/><path d="M24.1 88.6 L30.3 59.4 L50.0 53.0Z" fill="#000" opacity=".12"/>
+</svg>

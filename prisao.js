@@ -105,7 +105,7 @@
     const niv = a.niveis || [], at = niv.find(n => n.id === a.nivel) || null, px = a.proximo;
     const N = n => n && { nome: n.nome, gema: n.gema_arquivo, cor: n.cor, raridade: n.raridade };
     window.LUMI_NIVEL = N(at);
-    window.LUMI_NIVEIS = niv; window.LUMI_AUT = { titulo: a.autoridade.titulo, nivelId: a.nivel, proximo: px, pontos: a.pontos };
+    window.LUMI_NIVEIS = niv; window.LUMI_AUT = { titulo: a.autoridade.titulo, nivelId: a.nivel, proximo: px, pontos: a.pontos, inventario: a.inventario || {}, pontas: a.credito || 0 };
     window.dispatchEvent(new Event('lumi:autoridade'));
     const alvo = px ? niv.find(n => n.id === px.id) : null;
     const base = at ? at.pontos_min : 0, topo = alvo ? alvo.pontos_min : base || 1;
@@ -125,12 +125,13 @@
     $('gmInv').innerHTML = niv.map((n, i) => {
       const tem = inv[n.id] || 0, prox = niv[i + 1], q = n.combinar_qtd;
       const comb = q && prox ? `<div class="gm-mini"><i style="width:${Math.min(100, 100 * tem / q)}%"></i></div><span class="cb">${Math.min(tem, q)}/${q} → 1 ${esc(prox.nome)}</span><button data-comb="${esc(n.id)}" data-txt="Usar ${q} ${esc(n.nome)} → 1 ${esc(prox.nome)}" ${tem >= q ? '' : 'disabled'}>Combinar</button>` : '<span class="cb">Pedra máxima</span>';
-      return `<div class="gm-cel ${tem ? '' : 'vazia'}" style="--c:${esc(n.cor)}">${tem ? `<b class="qt">${tem}</b>` : ''}<div class="gm-ico">${icone(N(n), 52)}</div><span class="nm">${esc(n.nome)}</span><span class="rr" style="color:${esc(n.cor)}">${esc(n.raridade)}</span>${comb}</div>`;
+      const pt = n.id === 'bronze' ? (a.credito || 0) % 5 : 0;
+      return `<div class="gm-cel ${tem || pt ? '' : 'vazia'}" style="--c:${esc(n.cor)}">${tem ? `<b class="qt">${tem}</b>` : ''}<div class="gm-ico">${tem || !pt ? icone(N(n), 52) : lumiEstrelaParcial(pt, 52)}</div>${pt ? `<span class="cb">${tem ? lumiEstrelaParcial(pt, 18) + ' ' : ''}${pt}/5 pontas para a próxima</span>` : ''}<span class="nm">${esc(n.nome)}</span><span class="rr" style="color:${esc(n.cor)}">${esc(n.raridade)}</span>${comb}</div>`;
     }).join('');
     const teto = niv.find(n => n.id === a.recompensa_max) || niv[2];
     const cq = (a.conquistas || []).map(c => { const n = niv.find(x => x.id === c.nivel); return `<li>${c.feita ? '✅' : '⬜'} <b>${esc(c.nome)}</b> — ${c.qtd} ${esc(n ? n.nome : c.nivel)}<small>${esc(c.descricao)}</small></li>`; }).join('');
     $('gmComo').innerHTML = `<ul class="gm-como">
-      <li><b>Compra</b> — o valor pago vira pedras na hora, das maiores para as menores.<small>O Dono lança depois do pagamento. Cada pagamento só vale uma vez.${a.credito ? ` Você tem ${a.credito} pontos de crédito guardados para a próxima compra.` : ''}</small></li>
+      <li><b>Compra</b> — o valor pago vira pedras na hora, das maiores para as menores.<small>O Dono lança depois do pagamento. Cada pagamento só vale uma vez.${a.credito ? ` Você tem ${a.credito} de 5 pontas na próxima estrela de bronze.` : ''}</small></li>
       <li><b>Combinação</b> — junte pedras iguais para ganhar a pedra seguinte. O custo aparece em cada pedra antes de confirmar.</li>
       <li><b>Eventos, desafios e atividades especiais</b> — digite o código abaixo. Cada código vale uma vez por jogador.</li>
       <li><b>Recompensas oficiais</b> — dadas pelo Dono.</li>
@@ -142,6 +143,8 @@
   }
   // ---------- animações: pedra nova e evolução de autoridade
   function imgPedra(n) {
+    const mt = window.LUMI_METAL && LUMI_METAL[{ Bronze: 'bronze', Prata: 'prata', Ouro: 'ouro' }[n.nome]];
+    if (mt) return mt;
     if (n.gema) return 'assets/gemas/' + n.gema;
     const sg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="g" cx=".35" cy=".3"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="${n.cor}"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient></defs><circle cx="50" cy="50" r="44" fill="${n.cor}"/><circle cx="50" cy="50" r="44" fill="url(#g)"/><circle cx="50" cy="50" r="34" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/><text x="50" y="60" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="700" font-size="26" fill="#1a1422">${n.nome.slice(0, 2).toUpperCase()}</text></svg>`;
     return 'data:image/svg+xml,' + encodeURIComponent(sg);
@@ -202,6 +205,8 @@
   };
   function icone(n, px) {
     if (!n) return '';
+    const mt = window.LUMI_METAL && LUMI_METAL[{ Bronze: 'bronze', Prata: 'prata', Ouro: 'ouro' }[n.nome]];
+    if (mt) return `<img src="${mt}" alt="${esc(n.nome)}" width="${px}" height="${px}">`;
     return n.gema ? `<img src="assets/gemas/128/${esc(n.gema)}" alt="${esc(n.nome)}" width="${px}" height="${px}">` : `<span class="gm-txt" style="background:${esc(n.cor || '#ccc')}">${esc(n.nome.slice(0, 2).toUpperCase())}</span>`;
   }
   $('gmCOk').onclick = async () => {

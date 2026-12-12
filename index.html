@@ -908,12 +908,18 @@ $('pfDlg').addEventListener('close',()=>{if($('pfDlg').returnValue!=='ok')return
 addEventListener('lumi:usuario',e=>{if(e.detail&&PF.user!==e.detail){PF.user=e.detail;pfSalvarLocal();if(page==='perfil')perfil()}});
 // perfil: o próprio (dados locais + sincroniza com o servidor) ou o de outro jogador (#perfil/<usuario>, só leitura)
 let PF_VISTO=null;
-function gmIcone(n,px){if(!n)return '';return n.gema?`<img src="assets/gemas/128/${esc(n.gema)}" alt="" width="${px}" height="${px}">`:`<span class="gm-txt" style="background:${esc(n.cor||'#ccc')}">${esc(n.nome.slice(0,2).toUpperCase())}</span>`}
+function gmIcone(n,px){if(!n)return '';const mt=LUMI_METAL[(n.id||'')]||LUMI_METAL[{Bronze:'bronze',Prata:'prata',Ouro:'ouro'}[n.nome]];if(mt)return `<img src="${mt}" alt="" width="${px}" height="${px}">`;return n.gema?`<img src="assets/gemas/128/${esc(n.gema)}" alt="" width="${px}" height="${px}">`:`<span class="gm-txt" style="background:${esc(n.cor||'#ccc')}">${esc(n.nome.slice(0,2).toUpperCase())}</span>`}
+// estrelas de metal (bronze/prata/ouro) e estrela de bronze parcial: cada ponto preenche uma ponta (de cima, no sentido horário)
+window.LUMI_METAL={bronze:'assets/autoridade/estrela_bronze.svg',prata:'assets/autoridade/estrela_prata.svg',ouro:'assets/autoridade/estrela_ouro.svg'};
+window.lumiEstrelaParcial=function(pontas,px){const P=[[50.0, 9.0], [91.8, 39.4], [75.9, 88.6], [24.1, 88.6], [8.2, 39.4]],I=[[62.2, 36.3], [69.7, 59.4], [50.0, 73.7], [30.3, 59.4], [37.8, 36.3]],f=p=>p[0]+' '+p[1];let tri='';
+ for(let k=0;k<Math.min(5,pontas);k++){const a=P[k],b=I[k],c=I[(k+4)%5];tri+=`<path d="M${f(a)} L${f(b)} L50 53 L${f(c)}Z" fill="url(#lpb)"/>`}
+ return `<svg viewBox="0 0 100 100" width="${px}" height="${px}" role="img" aria-label="Bronze: ${pontas} de 5 pontas"><defs><linearGradient id="lpb" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#f6c08e"/><stop offset=".45" stop-color="#c27a45"/><stop offset="1" stop-color="#7d4422"/></linearGradient></defs>${tri}<path d="M50.0 9.0 L62.2 36.3 L91.8 39.4 L69.7 59.4 L75.9 88.6 L50.0 73.7 L24.1 88.6 L30.3 59.4 L8.2 39.4 L37.8 36.3Z" fill="none" stroke="#b9713f" stroke-width="4" stroke-linejoin="round"/></svg>`};
 const NOVATO_IMG='<img class="pf-novato" src="assets/autoridade/novato_estrela.svg" alt="Novato" title="Novato" width="46" height="46">';
-function pfAutoridade(titulo,ordem,prox){const box=$('pfAut'),L=window.LUMI_NIVEIS||[];box.hidden=false;
+let pfInv=null,pfPontas=0;
+function pfAutoridade(titulo,ordem,prox,inv,pontas){pfInv=inv||null;pfPontas=pontas||0;const box=$('pfAut'),L=window.LUMI_NIVEIS||[];box.hidden=false;
  $('pfAutTit').textContent=titulo&&titulo!=='Jogador'?titulo:'Novato';const total=L.length,feitos=L.filter(n=>n.ordem<=(ordem||0));
  const atual=feitos[feitos.length-1];$('pfAutChips').innerHTML=(atual?`<span>${esc(atual.nome)}</span>`:'<span>Novato</span>')+(total?`<span>${feitos.length} de ${total} pedras</span>`:'');
- $('pfAutRow').innerHTML=NOVATO_IMG+feitos.map(n=>gmIcone({nome:n.nome,gema:n.gema_arquivo,cor:n.cor},46).replace('<img','<img title="'+esc(n.nome)+'"')).join('');
+ const pinv=pfInv||null;$('pfAutRow').innerHTML=NOVATO_IMG+(pinv?L.slice().reverse().flatMap(n=>Array(Math.min(5,pinv[n.id]||0)).fill(gmIcone({id:n.id,nome:n.nome,gema:n.gema_arquivo,cor:n.cor},46).replace('<img','<img title="'+esc(n.nome)+'"'))).join('')+((pfPontas%5)?lumiEstrelaParcial(pfPontas%5,46):''):feitos.map(n=>gmIcone({id:n.id,nome:n.nome,gema:n.gema_arquivo,cor:n.cor},46)).join(''));
  const px=$('pfAutProx');if(prox&&prox.id){const n=L.find(x=>x.id===prox.id);px.hidden=false;px.innerHTML=`Para ganhar ${n?gmIcone({nome:n.nome,gema:n.gema_arquivo,cor:n.cor},32):''} ${esc(prox.nome)} você precisa de <span style="color:#f2b136">${prox.faltam_pontos} pontos</span>`}else px.hidden=true}
 // prévia na página de edição (sem servidor): autoridade máxima do Dono com as pedras do pacote gemas_game
 const GEMAS_PREVIA=[['ruby','Rubi'],['aquamarine','Água-marinha'],['sapphire','Safira'],['emerald','Esmeralda'],['amethyst','Ametista'],['topaz','Topázio'],['onyx','Ônix'],['diamond','Diamante']];
@@ -931,12 +937,12 @@ async function perfil(alvo){
   $('pfNome').textContent=d.nome;$('pfUser').textContent='@'+d.usuario;$('pfVer').toggleAttribute('hidden',!d.verificado);
   $('pfRecado').textContent=d.recado||'';$('pfBal').hidden=!d.recado;
   $('pfFig').innerHTML=__arm.figura(ids,d.nome);$('pfFoto').innerHTML=__arm.figura(ids,d.nome).replace('viewBox="0 0 1128 1394"','viewBox="299 90 500 500"').replace('preserveAspectRatio="xMidYMid meet"','preserveAspectRatio="xMidYMid slice"');
-  pfNivel(null);pfAutoridade(d.cargo,d.nivel&&d.nivel.ordem,null);$('pfPecas').textContent=ids.length;$('pfPlaneta').textContent=d.cargo;$('pfPlanetaLbl').textContent='Cargo';$('pfVisual').textContent=pfVisual(ids);$('pfItens').innerHTML=pfItens(ids);return}
+  pfNivel(null);pfAutoridade(d.cargo,d.nivel&&d.nivel.ordem,null,d.inventario||{},d.pontas||0);$('pfPecas').textContent=ids.length;$('pfPlaneta').textContent=d.cargo;$('pfPlanetaLbl').textContent='Cargo';$('pfVisual').textContent=pfVisual(ids);$('pfItens').innerHTML=pfItens(ids);return}
  PF_VISTO=null;pfModo(false);$('pfPlanetaLbl').textContent='Planeta';
  const sv=SAVED&&Array.isArray(SAVED.worn)?SAVED.worn.filter(id=>BY[id]):[];
  $('pfFig').innerHTML=window.__arm?__arm.heroi():'';$('pfFoto').innerHTML=fotoHeroi();
  $('pfNome').textContent=PF.nome;$('pfUser').textContent=PF.user?'@'+PF.user:'Sem @usuário';$('pfRecado').textContent=PF.recado;$('pfBal').hidden=!PF.recado;
- $('pfVer').toggleAttribute('hidden',!(window.LUMI_EU&&LUMI_EU.cargo&&LUMI_EU.cargo.dono));pfNivel(null);{const A=window.LUMI_AUT,L=window.LUMI_NIVEIS||[];if(!A&&!/netlify\.app$/.test(location.hostname))pfAutPrevia();else pfAutoridade(A&&A.titulo,A&&(L.find(n=>n.id===A.nivelId)||{}).ordem,A&&A.proximo)}
+ $('pfVer').toggleAttribute('hidden',!(window.LUMI_EU&&LUMI_EU.cargo&&LUMI_EU.cargo.dono));pfNivel(null);{const A=window.LUMI_AUT,L=window.LUMI_NIVEIS||[];if(!A&&!/netlify\.app$/.test(location.hostname))pfAutPrevia();else pfAutoridade(A&&A.titulo,A&&(L.find(n=>n.id===A.nivelId)||{}).ordem,A&&A.proximo,A&&A.inventario,A&&A.pontas)}
  $('pfPlaneta').textContent=($('mName')?.textContent||'—').trim();$('pfPecas').textContent=sv.length;
  $('pfVisual').textContent=pfVisual(sv);$('pfItens').innerHTML=pfItens(sv);banMostrar();
  if(window.LUMI_SINCRONIZAR)LUMI_SINCRONIZAR(PF.recado,sv)}
