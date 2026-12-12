@@ -86,7 +86,7 @@
     try { mostrarProgresso(await rpc('lumi_minha_autoridade')); } catch (e) { $('gmEu').textContent = e.message; }
     $('pzCargo').textContent = me.pode_prender ? (me.pena_max_min ? `Pode prender por até ${me.pena_max_min} min quem tem autoridade abaixo da sua.` : 'Pode prender sem limite de tempo quem tem autoridade abaixo da sua.') : 'Seu nível ainda não pode prender ninguém.';
     $('pzPrenderBox').hidden = !me.pode_prender;
-    $('gmCompra').hidden = !me.dono;
+    $('gmCompra').hidden = !me.dono; $('gmDonoEv').hidden = !me.dono; $('gmDonoRec').hidden = !me.dono;
     const alvos = (painel.jogadores || []).filter(j => j.nivel < me.nivel);
     $('pzAlvo').innerHTML = alvos.length ? alvos.map(j => `<option value="${esc(j.id)}" ${j.preso ? 'disabled' : ''}>${esc(j.nome)} (${esc(j.cargo)})${j.preso ? ' — preso' : ''}</option>`).join('') : '<option value="">Nenhum jogador abaixo do seu cargo</option>';
     $('pzMin').max = me.pena_max_min || 100000;
@@ -119,8 +119,87 @@
     }
     $('gmEu').innerHTML = `<div class="gm-ico">${icone(N(at), 56) || '<span class="gm-txt" style="background:var(--line)">—</span>'}</div><div style="flex:1;min-width:0"><strong>${esc(at ? at.nome : 'Sem nível')}</strong><small>${a.pontos} pontos · ${esc(a.autoridade.titulo)}</small><div class="gm-bar"><i style="width:${pct}%"></i></div><small>${esc(falta)}</small></div>`;
     $('gmLista').innerHTML = niv.map(n => `<li class="${n.id === a.nivel ? 'on' : ''}"><div class="gm-ico">${icone(N(n), 40)}</div><div><strong>${esc(n.nome)}</strong> <span class="gm-rar" style="color:${esc(n.cor)}">${esc(n.raridade)}</span><small>${n.pontos_min} pontos${n.dias_no_anterior ? ' · ' + n.dias_no_anterior + ' dias no nível anterior' : ''}</small></div><small>prende até<br><b>${n.pena_max_min ? n.pena_max_min + ' min' : 'sem limite'}</b></small></li>`).join('');
-    $('gmHist').innerHTML = a.historico.length ? a.historico.map(h => `<li>${esc(h.detalhe)}${h.pontos ? ` <b>+${h.pontos}</b>` : ''}<small>${esc(BRTD.format(new Date(h.quando)))}</small></li>`).join('') : '<li><small>Nada ainda.</small></li>';
+    $('gmHist').innerHTML = a.historico.length ? a.historico.map(h => { const n = niv.find(x => x.id === h.nivel); return `<li>${n ? '<span class="gm-ico" style="width:22px;height:22px;display:inline-grid;vertical-align:middle;margin-right:4px">' + icone(N(n), 22) + '</span>' : ''}${esc(h.detalhe)}${h.tipo === 'uso' ? ` <b>−${h.qtd}</b>` : h.qtd ? ` <b>+${h.qtd}</b>` : ''}<small>${esc(BRTD.format(new Date(h.quando)))}</small></li>`; }).join('') : '<li><small>Nada ainda.</small></li>';
+    // inventário + combinação
+    const inv = a.inventario || {};
+    $('gmInv').innerHTML = niv.map((n, i) => {
+      const tem = inv[n.id] || 0, prox = niv[i + 1], q = n.combinar_qtd;
+      const comb = q && prox ? `<div class="gm-mini"><i style="width:${Math.min(100, 100 * tem / q)}%"></i></div><span class="cb">${Math.min(tem, q)}/${q} → 1 ${esc(prox.nome)}</span><button data-comb="${esc(n.id)}" data-txt="Usar ${q} ${esc(n.nome)} → 1 ${esc(prox.nome)}" ${tem >= q ? '' : 'disabled'}>Combinar</button>` : '<span class="cb">Pedra máxima</span>';
+      return `<div class="gm-cel ${tem ? '' : 'vazia'}" style="--c:${esc(n.cor)}">${tem ? `<b class="qt">${tem}</b>` : ''}<div class="gm-ico">${icone(N(n), 52)}</div><span class="nm">${esc(n.nome)}</span><span class="rr" style="color:${esc(n.cor)}">${esc(n.raridade)}</span>${comb}</div>`;
+    }).join('');
+    const teto = niv.find(n => n.id === a.recompensa_max) || niv[2];
+    const cq = (a.conquistas || []).map(c => { const n = niv.find(x => x.id === c.nivel); return `<li>${c.feita ? '✅' : '⬜'} <b>${esc(c.nome)}</b> — ${c.qtd} ${esc(n ? n.nome : c.nivel)}<small>${esc(c.descricao)}</small></li>`; }).join('');
+    $('gmComo').innerHTML = `<ul class="gm-como">
+      <li><b>Compra</b> — o valor pago vira pedras na hora, das maiores para as menores.<small>O Dono lança depois do pagamento. Cada pagamento só vale uma vez.${a.credito ? ` Você tem ${a.credito} pontos de crédito guardados para a próxima compra.` : ''}</small></li>
+      <li><b>Combinação</b> — junte pedras iguais para ganhar a pedra seguinte. O custo aparece em cada pedra antes de confirmar.</li>
+      <li><b>Eventos, desafios e atividades especiais</b> — digite o código abaixo. Cada código vale uma vez por jogador.</li>
+      <li><b>Recompensas oficiais</b> — dadas pelo Dono.</li>
+      <li><b>Limite</b> — pedras grátis (conquistas, eventos e recompensas) vão até <b>${esc(teto ? teto.nome : 'Ouro')}</b>, no máximo ${a.gratis_limite} pontos por dia. Hoje: ${a.gratis_hoje}/${a.gratis_limite}.<small>Rubi e acima só por compra ou combinação.</small></li>
+      ${cq}</ul>`;
+    const ops = niv.filter(n => n.ordem <= (teto ? teto.ordem : 3)).map(n => `<option value="${esc(n.id)}">${esc(n.nome)} (${n.valor} pts)</option>`).join('');
+    $('gmEvPedra').innerHTML = ops; $('gmRPedra').innerHTML = ops;
+    verNovidades(a, niv);
   }
+  // ---------- animações: pedra nova e evolução de autoridade
+  function imgPedra(n) {
+    if (n.gema) return 'assets/gemas/' + n.gema;
+    const sg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="g" cx=".35" cy=".3"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="${n.cor}"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient></defs><circle cx="50" cy="50" r="44" fill="${n.cor}"/><circle cx="50" cy="50" r="44" fill="url(#g)"/><circle cx="50" cy="50" r="34" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/><text x="50" y="60" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="700" font-size="26" fill="#1a1422">${n.nome.slice(0, 2).toUpperCase()}</text></svg>`;
+    return 'data:image/svg+xml,' + encodeURIComponent(sg);
+  }
+  const filaFx = [];
+  function animar(n, titulo, sub, evolui) { filaFx.push([n, titulo, sub, evolui]); if (filaFx.length === 1) proximoFx(); }
+  function proximoFx() {
+    const it = filaFx[0], fx = $('gmFx'); if (!it) { if (fx.open) fx.close(); return; }
+    const [n, t, sub, ev] = it;
+    fx.style.setProperty('--c', n.cor || '#a98bff'); fx.classList.toggle('evolui', !!ev);
+    $('gmFxImg').src = imgPedra(n); $('gmFxImg').alt = n.nome; $('gmFxTit').textContent = t; $('gmFxSub').textContent = sub;
+    fx.querySelectorAll('i.fag').forEach(e => e.remove());
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) for (let k = 0; k < (ev ? 36 : 18); k++) {
+      const f = document.createElement('i'); f.className = 'fag'; const ang = Math.random() * 6.283, d = 120 + Math.random() * 200;
+      f.style.cssText = `left:50%;top:45%;--dx:${Math.cos(ang) * d}px;--dy:${Math.sin(ang) * d}px;animation-delay:${Math.random() * .4}s`; fx.append(f);
+    }
+    if (!fx.open) fx.showModal();
+  }
+  $('gmFx').onclick = () => { filaFx.shift(); proximoFx(); };
+  $('gmFx').addEventListener('cancel', e => { e.preventDefault(); filaFx.shift(); proximoFx(); });
+  function verNovidades(a, niv) {
+    const k = 'lumi-inv-visto:' + (eu && eu.user_id || ''); let antes = null;
+    try { antes = JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) {}
+    const inv = a.inventario || {}, agora = { inv, nivel: a.nivel };
+    try { localStorage.setItem(k, JSON.stringify(agora)); } catch (e) {}
+    if (!antes) return; // primeira vez neste aparelho: não anima o que já existia
+    const ordemDe = id => (niv.find(n => n.id === id) || {}).ordem || 0;
+    if (ordemDe(a.nivel) > ordemDe(antes.nivel)) { const n = niv.find(x => x.id === a.nivel); animar({ nome: n.nome, gema: n.gema_arquivo, cor: n.cor }, 'Autoridade: ' + n.nome + '!', 'Sua autoridade evoluiu. Agora você prende por até ' + (n.pena_max_min ? n.pena_max_min + ' min' : 'sem limite') + '.', true); return; }
+    const novas = niv.filter(n => (inv[n.id] || 0) > ((antes.inv || {})[n.id] || 0));
+    if (novas.length) { const n = novas[novas.length - 1], q = inv[n.id] - ((antes.inv || {})[n.id] || 0); animar({ nome: n.nome, gema: n.gema_arquivo, cor: n.cor }, '+' + q + ' ' + n.nome, 'Nova pedra no seu inventário.', false); }
+  }
+  async function recarregarAut() { try { mostrarProgresso(await rpc('lumi_minha_autoridade')); } catch (e) { $('pzErro').textContent = e.message; } }
+  $('gmInv').addEventListener('click', async e => {
+    const b = e.target.closest('button[data-comb]'); if (!b || b.disabled) return;
+    if (!b.classList.contains('conf')) { // 1º toque mostra o custo; 2º confirma
+      document.querySelectorAll('#gmInv button.conf').forEach(x => { x.classList.remove('conf'); x.textContent = 'Combinar'; });
+      b.classList.add('conf'); b.textContent = 'Confirmar: ' + b.dataset.txt; return;
+    }
+    b.disabled = true; $('pzErro').textContent = '';
+    try { await rpc('lumi_combinar', { p_nivel: b.dataset.comb }); await recarregarAut(); }
+    catch (err) { $('pzErro').textContent = err.message; b.disabled = false; }
+  });
+  $('gmCod').onsubmit = async e => {
+    e.preventDefault(); const v = $('gmCodIn').value.trim(); if (!v) return; $('pzErro').textContent = '';
+    try { await rpc('lumi_resgatar_evento', { p_codigo: v }); $('gmCodIn').value = ''; await recarregarAut(); } catch (err) { $('pzErro').textContent = err.message; }
+  };
+  $('gmEvOk').onclick = async () => {
+    $('pzErro').textContent = ''; $('gmCRes').textContent = '';
+    try {
+      const r = await rpc('lumi_criar_evento', { p_codigo: $('gmEvCod').value, p_nome: $('gmEvNome').value, p_nivel: $('gmEvPedra').value, p_qtd: +$('gmEvQtd').value, p_horas: +$('gmEvHoras').value, p_max: $('gmEvMax').value ? +$('gmEvMax').value : null });
+      $('gmCRes').textContent = `Código ${r.codigo} criado, vale até ${BRTD.format(new Date(r.fim))}.`; $('gmEvCod').value = ''; $('gmEvNome').value = '';
+    } catch (err) { $('pzErro').textContent = err.message; }
+  };
+  $('gmROk').onclick = async () => {
+    $('pzErro').textContent = ''; $('gmCRes').textContent = '';
+    try { const r = await rpc('lumi_dar_recompensa', { p_usuario: $('gmRUser').value, p_nivel: $('gmRPedra').value, p_qtd: +$('gmRQtd').value, p_motivo: $('gmRMot').value }); $('gmCRes').textContent = `Recompensa entregue a @${r.usuario}.`; $('gmRMot').value = ''; }
+    catch (err) { $('pzErro').textContent = err.message; }
+  };
   function icone(n, px) {
     if (!n) return '';
     return n.gema ? `<img src="assets/gemas/128/${esc(n.gema)}" alt="${esc(n.nome)}" width="${px}" height="${px}">` : `<span class="gm-txt" style="background:${esc(n.cor || '#ccc')}">${esc(n.nome.slice(0, 2).toUpperCase())}</span>`;
@@ -130,7 +209,7 @@
     try {
       const v = parseFloat(String($('gmCValor').value).replace(',', '.'));
       const r = await rpc('lumi_creditar_compra', { p_usuario: $('gmCUser').value, p_valor_reais: v, p_referencia: $('gmCRef').value });
-      $('gmCRes').textContent = `@${r.usuario}: +${r.pontos_ganhos} pontos — nível ${r.autoridade.titulo}.`;
+      $('gmCRes').textContent = `@${r.usuario}: ${(r.pedras || []).map(p => p.qtd + ' ' + p.nome).join(', ') || 'nenhuma pedra'}${r.credito ? ` (+${r.credito} de crédito)` : ''} — autoridade ${r.autoridade.titulo}.`;
       $('gmCValor').value = ''; $('gmCRef').value = '';
     } catch (e) { $('pzErro').textContent = e.message; } finally { b.disabled = false; }
   };

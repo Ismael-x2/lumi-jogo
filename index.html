@@ -148,7 +148,7 @@ body[data-page=perfil] .tab-handle{display:none}
 .pf-mais{position:absolute;right:-2px;bottom:4px;width:38px;height:38px;border-radius:50%;border:3px solid var(--bg);background:#5ab8f0;color:#fff;font:700 26px/1 Rubik,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
 .pf-bal{position:absolute;right:-4px;top:-40px;z-index:1;width:max-content;max-width:min(190px,46vw);text-align:center;background:var(--card);color:var(--mute);border:0;border-radius:18px;padding:8px 14px;font:400 16px/1.2 Rubik,sans-serif;box-shadow:0 4px 14px #0003;cursor:pointer}
 .pf-bal::after{content:"";position:absolute;left:38%;bottom:-9px;width:14px;height:9px;border-radius:50%;background:var(--card)}
-.pf-body{margin-top:18px}.pf-body .perfil-fig{max-height:46vh}
+.pf-body{margin-top:18px}.pf-body .perfil-fig{display:none}
 .pf-dlg{border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);width:min(92vw,380px);padding:18px}.pf-dlg::backdrop{background:#0a061299}
 .pf-dlg h2{margin:0 0 10px;font-size:20px}.pf-dlg label{display:grid;gap:4px;margin:0 0 10px;font-size:14px;color:var(--mute)}
 .pf-dlg input{font:16px Rubik,sans-serif;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}.pf-row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px}
@@ -176,6 +176,29 @@ body[data-page=perfil] .tab-handle{display:none}
 .pf-aut-row img{object-fit:contain}.pf-aut-row .gm-txt{width:clamp(30px,8.5vw,40px);height:clamp(30px,8.5vw,40px);margin:2px -2px;font-size:11px;border:2px solid #fff6}
 .pf-aut-prox{margin:16px auto 0;max-width:460px;padding:14px 16px;border:2px solid #f2b136;border-radius:18px;background:color-mix(in srgb,#f2b136 12%,var(--card));font-weight:700;font-size:17px;line-height:1.5}
 .pf-aut-prox img,.pf-aut-prox .gm-txt{width:32px;height:32px;vertical-align:middle;margin:0 2px}.pf-aut-prox .gm-txt{display:inline-grid;font-size:10px}.pf-aut-prox[hidden]{display:none}
+.gm-inv-box h3{margin:6px 0 8px;font-size:17px}.gm-inv{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-bottom:12px}
+.gm-cel{position:relative;padding:8px 6px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);text-align:center;display:grid;gap:4px;justify-items:center}
+.gm-cel.vazia .gm-ico{opacity:.28;filter:grayscale(.8)}.gm-cel .gm-ico{width:52px;height:52px;position:relative;overflow:hidden;border-radius:12px}
+.gm-cel b.qt{position:absolute;top:6px;right:8px;font-size:13px;background:var(--acc);color:#fff;border-radius:999px;padding:0 7px}
+.gm-cel .nm{font-weight:700;font-size:13px}.gm-cel .rr{font-size:10px;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.gm-mini{width:100%;height:5px;border-radius:3px;background:var(--line);overflow:hidden}.gm-mini i{display:block;height:100%;background:var(--acc)}
+.gm-cel .cb{font-size:11px;color:var(--mute)}.gm-cel button{font:600 12px Rubik,sans-serif;padding:5px 8px;border-radius:10px;border:1.5px solid var(--acc);background:transparent;color:var(--ink);cursor:pointer;width:100%}
+.gm-cel button.conf{background:var(--acc);color:#fff}.gm-cel button:disabled{opacity:.45;cursor:default}
+.gm-cel:not(.vazia) .gm-ico::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,#0000 40%,#fff9 50%,#0000 60%);transform:translateX(-70%);animation:gmBrilho 3.6s ease-in-out infinite}
+@keyframes gmBrilho{0%,55%{transform:translateX(-70%)}85%,100%{transform:translateX(70%)}}
+.gm-cel:not(.vazia){box-shadow:0 0 0 1px color-mix(in srgb,var(--c,#a98bff) 40%,transparent),0 4px 16px color-mix(in srgb,var(--c,#a98bff) 25%,transparent)}
+.gm-como{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px;font-size:14px}.gm-como li{padding:8px 10px;border-radius:12px;background:var(--accbg)}.gm-como small{display:block;color:var(--mute)}
+.gm-cod{display:flex;gap:6px;margin:6px 0 4px}.gm-cod input{flex:1;min-width:0;font:16px Rubik,sans-serif;padding:9px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.gm-fx{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;z-index:95;display:none;place-items:center;background:radial-gradient(circle,#1a0f2ecc,#08050fee);color:#fff;font-family:Rubik,system-ui,sans-serif;text-align:center;cursor:pointer}
+.gm-fx[open]{display:grid}.gm-fx::backdrop{background:transparent}.gm-fx .raios{position:absolute;width:min(90vw,520px);aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(var(--c,#a98bff) 0 6deg,#0000 6deg 18deg);opacity:.35;mask:radial-gradient(circle,#000 20%,#0000 70%);animation:gmGira 9s linear infinite}
+.gm-fx .pedra{position:relative;width:min(46vw,220px);filter:drop-shadow(0 0 30px var(--c,#a98bff));animation:gmEntra .9s cubic-bezier(.2,1.4,.4,1) both}
+.gm-fx h2{position:relative;margin:18px 0 4px;font:400 clamp(26px,7vw,40px) "Russo One",Rubik,sans-serif;animation:gmSobe .6s .5s both}.gm-fx p{position:relative;margin:0;color:#d9ccef;animation:gmSobe .6s .7s both}
+.gm-fx.evolui .pedra{animation:gmEntra 1.1s cubic-bezier(.2,1.5,.4,1) both,gmPulsa 1.6s 1.1s ease-in-out infinite}.gm-fx.evolui .raios{opacity:.6}
+.gm-fx i.fag{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--c,#fff);box-shadow:0 0 12px var(--c,#fff);animation:gmFagulha 1.6s ease-out forwards}
+@keyframes gmGira{to{transform:rotate(1turn)}}@keyframes gmEntra{0%{transform:scale(.2) rotate(-25deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes gmSobe{from{transform:translateY(12px);opacity:0}}@keyframes gmPulsa{50%{transform:scale(1.06)}}
+@keyframes gmFagulha{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){.gm-fx *,.gm-cel .gm-ico::after{animation:none!important}}
 .perfil{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:start}@media(max-width:600px){.perfil{grid-template-columns:1fr}}
 .perfil-fig{aspect-ratio:1128/1394;max-height:58vh;margin:0 auto;width:100%;border-radius:18px;background:radial-gradient(ellipse at 50% 85%,var(--accbg),#0000 70%)}.perfil-fig svg{width:100%;height:100%;display:block}
 .perfil h2{font-family:"Russo One",Rubik,sans-serif;font-weight:400;font-size:28px;margin:4px 0}.perfil dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0}.perfil dt{color:var(--mute)}.perfil dd{margin:0;font-weight:500}
@@ -411,8 +434,21 @@ body:has(#pg-mundo:not([hidden])) #toast{display:none}
 <dialog class="pf-dlg pz-dlg" id="pzDlg"><h2>Autoridade</h2>
  <div class="gm-eu" id="gmEu"></div>
  <p id="pzCargo" class="pz-cargo"></p>
+ <section class="gm-inv-box"><h3>Inventário de pedras</h3><div class="gm-inv" id="gmInv"></div></section>
+ <details class="gm-sec" open><summary>Como ganhar pedras</summary><div id="gmComo"></div>
+  <form class="gm-cod" id="gmCod"><input id="gmCodIn" maxlength="24" autocapitalize="characters" placeholder="Código de evento ou desafio" aria-label="Código de evento"><button class="btn">Resgatar</button></form></details>
  <details class="gm-sec"><summary>Pedras e poderes</summary><ul class="gm-lista" id="gmLista"></ul><p class="gm-nota">A autoridade sobe conforme o total comprado. Cada pedra exige alguns dias na anterior. O nível maior permite dar penas maiores.</p></details>
  <details class="gm-sec"><summary>Histórico</summary><ul class="gm-hist" id="gmHist"></ul></details>
+ <fieldset id="gmDonoEv" hidden><legend>Criar evento / desafio (Dono)</legend>
+  <label>Código<input id="gmEvCod" maxlength="24" autocapitalize="characters" placeholder="EX.: FESTA-DEZ"></label>
+  <label>Nome<input id="gmEvNome" maxlength="60" placeholder="Festa de fim de ano"></label>
+  <label>Pedra<select id="gmEvPedra"></select></label><label>Quantidade<input id="gmEvQtd" type="number" min="1" max="10" value="1"></label>
+  <label>Dura (horas)<input id="gmEvHoras" type="number" min="1" value="24"></label><label>Máx. de resgates (vazio = sem limite)<input id="gmEvMax" type="number" min="1"></label>
+  <button class="btn" id="gmEvOk">Criar código</button></fieldset>
+ <fieldset id="gmDonoRec" hidden><legend>Recompensa oficial (Dono)</legend>
+  <label>@usuário<input id="gmRUser" autocapitalize="none"></label><label>Pedra<select id="gmRPedra"></select></label>
+  <label>Quantidade<input id="gmRQtd" type="number" min="1" max="10" value="1"></label><label>Motivo<input id="gmRMot" maxlength="80"></label>
+  <button class="btn" id="gmROk">Dar recompensa</button></fieldset>
  <fieldset id="gmCompra" hidden><legend>Lançar compra (Dono)</legend>
   <label>@usuário<input id="gmCUser" autocapitalize="none" placeholder="ex.: konai"></label>
   <label>Valor pago (R$)<input id="gmCValor" type="number" min="1" step="0.01" inputmode="decimal"></label>
@@ -878,6 +914,9 @@ function pfAutoridade(titulo,ordem,prox){const box=$('pfAut'),L=window.LUMI_NIVE
  const atual=feitos[feitos.length-1];$('pfAutChips').innerHTML=(atual?`<span>${esc(atual.nome)}</span>`:'')+(total?`<span>${feitos.length} de ${total} pedras</span>`:'');
  $('pfAutRow').innerHTML=feitos.map(n=>gmIcone({nome:n.nome,gema:n.gema_arquivo,cor:n.cor},46).replace('<img','<img title="'+esc(n.nome)+'"')).join('');
  const px=$('pfAutProx');if(prox&&prox.id){const n=L.find(x=>x.id===prox.id);px.hidden=false;px.innerHTML=`Para ganhar ${n?gmIcone({nome:n.nome,gema:n.gema_arquivo,cor:n.cor},32):''} ${esc(prox.nome)} você precisa de <span style="color:#f2b136">${prox.faltam_pontos} pontos</span>`}else px.hidden=true}
+// prévia na página de edição (sem servidor): autoridade máxima do Dono com as pedras do pacote gemas_game
+const GEMAS_PREVIA=[['ruby','Rubi'],['aquamarine','Água-marinha'],['sapphire','Safira'],['emerald','Esmeralda'],['amethyst','Ametista'],['topaz','Topázio'],['onyx','Ônix'],['diamond','Diamante']];
+function pfAutPrevia(){$('pfAut').hidden=false;$('pfAutTit').textContent='Dono';const n=GEMAS_PREVIA.length;$('pfAutChips').innerHTML=`<span>Diamante</span><span>${n} de ${n} pedras</span>`;$('pfAutRow').innerHTML=GEMAS_PREVIA.map(([f,nm])=>`<img src="assets/gemas/${f}.png" alt="" title="${nm}" width="46" height="46">`).join('');$('pfAutProx').hidden=true}
 function pfNivel(n){const el=$('pfNiv');if(!n){el.hidden=true;return}el.hidden=false;el.innerHTML=gmIcone(n,24)+'<span>'+esc(n.nome)+'</span>';el.title='Nível '+n.nome+(n.raridade?' · '+n.raridade:'')}
 function pfModo(alheio){for(const id of ['pfEdit','pfBanBtn','pfMenu'])$(id).hidden=alheio;for(const b of document.querySelectorAll('.pf-mais,.pf-icr [data-go=roupas]'))b.hidden=alheio;$('pfBal').disabled=alheio;$('pfCompart').hidden=alheio;$('pfVoltar').hidden=!alheio}
 function pfItens(ids){return ids.length?ids.map(id=>`<li>${esc(BY[id].name||id)}</li>`).join(''):'<li>Nada equipado (base)</li>'}
@@ -896,7 +935,7 @@ async function perfil(alvo){
  const sv=SAVED&&Array.isArray(SAVED.worn)?SAVED.worn.filter(id=>BY[id]):[];
  $('pfFig').innerHTML=window.__arm?__arm.heroi():'';$('pfFoto').innerHTML=fotoHeroi();
  $('pfNome').textContent=PF.nome;$('pfUser').textContent=PF.user?'@'+PF.user:'Sem @usuário';$('pfRecado').textContent=PF.recado;$('pfBal').hidden=!PF.recado;
- $('pfVer').toggleAttribute('hidden',!(window.LUMI_EU&&LUMI_EU.cargo&&LUMI_EU.cargo.dono));pfNivel(null);{const A=window.LUMI_AUT,L=window.LUMI_NIVEIS||[];pfAutoridade(A&&A.titulo,A&&(L.find(n=>n.id===A.nivelId)||{}).ordem,A&&A.proximo)}
+ $('pfVer').toggleAttribute('hidden',!(window.LUMI_EU&&LUMI_EU.cargo&&LUMI_EU.cargo.dono));pfNivel(null);{const A=window.LUMI_AUT,L=window.LUMI_NIVEIS||[];if(!A&&!/netlify\.app$/.test(location.hostname))pfAutPrevia();else pfAutoridade(A&&A.titulo,A&&(L.find(n=>n.id===A.nivelId)||{}).ordem,A&&A.proximo)}
  $('pfPlaneta').textContent=($('mName')?.textContent||'—').trim();$('pfPecas').textContent=sv.length;
  $('pfVisual').textContent=pfVisual(sv);$('pfItens').innerHTML=pfItens(sv);banMostrar();
  if(window.LUMI_SINCRONIZAR)LUMI_SINCRONIZAR(PF.recado,sv)}
@@ -957,6 +996,7 @@ load().then(()=>{
 });
 }
 </script>
+<dialog class="gm-fx" id="gmFx" aria-label="Nova pedra"><div class="raios"></div><div style="position:relative;display:grid;justify-items:center"><img class="pedra" id="gmFxImg" alt=""><h2 id="gmFxTit"></h2><p id="gmFxSub"></p><p style="margin-top:14px;font-size:13px;opacity:.7">Toque para continuar</p></div></dialog>
 <link rel="stylesheet" href="nexus/nexus.css">
 <script src="nexus/nexus.js"></script>
 <script src="mundo.js"></script>
