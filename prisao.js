@@ -178,6 +178,7 @@
   .lg-tabs button[aria-pressed=true]{background:#a98bff;border-color:#a98bff;color:#140d1f}
   .lg label{display:grid;gap:4px;margin:0 0 10px;font-size:13px;color:#c9bde0}.lg input{font:16px Rubik,sans-serif;padding:11px 12px;border-radius:12px;border:1.5px solid #ffffff2e;background:#120c1d;color:#fff}
   .lg .lg-ok{width:100%;min-height:48px;border:0;border-radius:14px;background:#a98bff;color:#140d1f;font:700 16px Rubik,sans-serif;cursor:pointer;margin-top:4px}.lg .lg-ok:disabled{opacity:.6}
+  .lg .lg-vis{width:100%;min-height:44px;margin-top:8px;border:1.5px solid #ffffff3a;border-radius:14px;background:transparent;color:#e9e1f7;font:600 15px Rubik,sans-serif;cursor:pointer}
   .lg-err{color:#ff8a8f;min-height:1.2em;font-size:14px;margin:8px 0 0;text-align:center}.lg [data-cad][hidden]{display:none}`;
   function telaLogin() {
     let t = $('lgTela'); if (t) return t;
@@ -189,10 +190,12 @@
       <label data-cad hidden>@usuário (único)<input id="lgUser" maxlength="24" autocapitalize="none" autocomplete="username" placeholder="ex.: konai"></label>
       <label>E-mail<input id="lgEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="none" required></label>
       <label>Senha<input id="lgSenha" type="password" minlength="6" autocomplete="current-password" required></label>
-      <button class="lg-ok" id="lgOk">Entrar</button><p class="lg-err" id="lgErr" role="alert"></p></form>`;
+      <button class="lg-ok" id="lgOk">Entrar</button><button type="button" class="lg-vis" id="lgVis">Entrar como visitante</button><p class="lg-err" id="lgErr" role="alert"></p></form>`;
     document.body.append(t);
     let cad = false;
     const modo = c => { cad = c; $('lgTabE').setAttribute('aria-pressed', !c); $('lgTabC').setAttribute('aria-pressed', c); for (const el of t.querySelectorAll('[data-cad]')) el.hidden = !c; $('lgOk').textContent = c ? 'Criar conta' : 'Entrar'; $('lgSenha').autocomplete = c ? 'new-password' : 'current-password'; $('lgErr').textContent = ''; };
+    // visitante: joga e edita sem conta (nada vai para o servidor); volta a pedir login quando tocar em "Entrar na conta"
+    $('lgVis').onclick = () => { try { localStorage.setItem('lumi-visitante', '1'); } catch (e) {} t.hidden = true; modoVisitante(); };
     $('lgTabE').onclick = () => modo(false); $('lgTabC').onclick = () => modo(true);
     $('lgForm').onsubmit = async e => {
       e.preventDefault(); const ok = $('lgOk'), err = $('lgErr'); err.textContent = '';
@@ -214,12 +217,16 @@
           const r = await sb.auth.signInWithPassword({ email, password: senha });
           if (r.error) throw new Error(/invalid/i.test(r.error.message) ? 'E-mail ou senha errados.' : r.error.message);
         }
-        t.hidden = true; await conectar();
+        t.hidden = true; try { localStorage.removeItem('lumi-visitante'); } catch (e) {} if ($('drEntrar')) $('drEntrar').hidden = true; await conectar();
       } catch (x) { err.textContent = x.message; } finally { ok.disabled = false; }
     };
     return t;
   }
   let novo = null;
+  function modoVisitante() {
+    $('drAut').hidden = true; if ($('drSair')) $('drSair').hidden = true;
+    if ($('drEntrar')) { $('drEntrar').hidden = false; $('drEntrar').onclick = () => { try { localStorage.removeItem('lumi-visitante'); } catch (e) {} document.body.classList.remove('menu-open'); telaLogin().hidden = false; }; }
+  }
 
   async function conectar() {
     let d = await rpc('lumi_eu');
@@ -251,7 +258,8 @@
     try {
       const { data: { session } } = await sb.auth.getSession();
       if (session && session.user && session.user.is_anonymous) await sb.auth.signOut();
-      if (!session || session.user.is_anonymous) { telaLogin().hidden = false; return; }
+      let vis = false; try { vis = localStorage.getItem('lumi-visitante') === '1'; } catch (e) {}
+      if (!session || session.user.is_anonymous) { if (vis) { telaLogin(); modoVisitante(); } else telaLogin().hidden = false; return; }
       await conectar();
     } catch (e) { console.warn('[lumi] offline:', e.message); $('drAut').hidden = true; }
   }
