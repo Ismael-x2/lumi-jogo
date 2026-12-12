@@ -160,6 +160,15 @@ body[data-page=perfil] .tab-handle{display:none}
 .pz-ok{color:#8fe39d;font-weight:700}.pz-run{font-variant-numeric:tabular-nums;color:#ffb347}
 .pz-dlg fieldset{border:1px solid var(--line);border-radius:14px;margin:0 0 12px;padding:10px 12px}.pz-dlg select{font:16px Rubik,sans-serif;padding:10px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
 .pz-lista{list-style:none;padding:0;margin:6px 0;display:grid;gap:6px}.pz-lista li{background:var(--accbg)}.pz-lista small{display:block;color:var(--mute)}.pz-erro{color:#e5484d;min-height:1em;margin:6px 0}.pz-cargo{color:var(--mute);margin:0 0 10px}
+.gm-eu{display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px;background:var(--accbg);margin:0 0 8px}
+.gm-ico{width:56px;height:56px;flex:none;display:grid;place-items:center;border-radius:14px;background:radial-gradient(circle,#fff3,#0000 70%)}.gm-ico img{width:100%;height:100%;object-fit:contain}
+.gm-txt{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 13px Rubik,sans-serif;color:#1a1422;box-shadow:inset 0 -3px 0 #0003}
+.gm-eu strong{display:block;font-size:20px}.gm-eu small{display:block;color:var(--mute)}.gm-bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px}.gm-bar i{display:block;height:100%;background:var(--acc)}
+.gm-sec{border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin:0 0 10px}.gm-sec summary{cursor:pointer;font-weight:600}
+.gm-lista,.gm-hist{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}.gm-lista li{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;padding:6px 8px;border-radius:12px}
+.gm-lista li.on{background:var(--accbg);outline:1.5px solid var(--acc)}.gm-lista .gm-ico{width:40px;height:40px}.gm-lista .gm-txt{width:34px;height:34px;font-size:11px}.gm-lista small,.gm-hist small{display:block;color:var(--mute);font-size:12px}
+.gm-rar{font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:700}.gm-nota{color:var(--mute);font-size:13px;margin:6px 0}.gm-ok{color:#2fbf71;min-height:1em;margin:6px 0 0}
+.pf-niv{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:3px 10px 3px 4px;border-radius:999px;background:var(--accbg);font-size:14px;font-weight:600}.pf-niv img{width:24px;height:24px}.pf-niv .gm-txt{width:22px;height:22px;font-size:9px}.pf-niv[hidden]{display:none}
 .perfil{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:start}@media(max-width:600px){.perfil{grid-template-columns:1fr}}
 .perfil-fig{aspect-ratio:1128/1394;max-height:58vh;margin:0 auto;width:100%;border-radius:18px;background:radial-gradient(ellipse at 50% 85%,var(--accbg),#0000 70%)}.perfil-fig svg{width:100%;height:100%;display:block}
 .perfil h2{font-family:"Russo One",Rubik,sans-serif;font-weight:400;font-size:28px;margin:4px 0}.perfil dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0}.perfil dt{color:var(--mute)}.perfil dd{margin:0;font-weight:500}
@@ -373,8 +382,8 @@ body:has(#pg-mundo:not([hidden])) #toast{display:none}
   <input type="file" id="pfFile" accept="image/*,video/*" hidden>
  </div>
  <div class="pf-head">
-  <div class="pf-id"><div class="pf-nm"><h1 id="pfNome">Jogador</h1><svg class="pf-ver" id="pfVer" hidden viewBox="0 0 24 24" role="img" aria-label="Verificado"><title>Verificado</title><polygon points="12,0.5 14.54,2.53 17.75,2.04 18.93,5.07 21.96,6.25 21.47,9.46 23.5,12 21.47,14.54 21.96,17.75 18.93,18.93 17.75,21.96 14.54,21.47 12,23.5 9.46,21.47 6.25,21.96 5.07,18.93 2.04,17.75 2.53,14.54 0.5,12 2.53,9.46 2.04,6.25 5.07,5.07 6.25,2.04 9.46,2.53" fill="#5ab8f0" stroke="#5ab8f0" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.4 12.4l3.1 3.1 6.2-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pf-user" id="pfUser">@konai</div>
-   <div class="pf-stats"><div><strong id="pfPecas">0</strong><span>Peças</span></div><div><strong id="pfPlaneta">—</strong><span id="pfPlanetaLbl">Planeta</span></div><div><strong id="pfVisual">—</strong><span>Visual</span></div></div></div>
+  <div class="pf-id"><div class="pf-nm"><h1 id="pfNome">Jogador</h1><svg class="pf-ver" id="pfVer" hidden viewBox="0 0 24 24" role="img" aria-label="Verificado"><title>Verificado</title><polygon points="12,0.5 14.54,2.53 17.75,2.04 18.93,5.07 21.96,6.25 21.47,9.46 23.5,12 21.47,14.54 21.96,17.75 18.93,18.93 17.75,21.96 14.54,21.47 12,23.5 9.46,21.47 6.25,21.96 5.07,18.93 2.04,17.75 2.53,14.54 0.5,12 2.53,9.46 2.04,6.25 5.07,5.07 6.25,2.04 9.46,2.53" fill="#5ab8f0" stroke="#5ab8f0" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.4 12.4l3.1 3.1 6.2-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pf-user" id="pfUser"></div>
+   <div class="pf-niv" id="pfNiv" hidden></div><div class="pf-stats"><div><strong id="pfPecas">0</strong><span>Peças</span></div><div><strong id="pfPlaneta">—</strong><span id="pfPlanetaLbl">Planeta</span></div><div><strong id="pfVisual">—</strong><span>Visual</span></div></div></div>
   <div class="pf-av"><button class="pf-bal" id="pfBal" aria-label="Editar recado"><span id="pfRecado">Café ou chá?</span></button>
    <div class="pf-foto" id="pfFoto"></div><button class="pf-mais" data-go="roupas" aria-label="Trocar roupa">+</button></div>
  </div>
@@ -386,8 +395,17 @@ body:has(#pg-mundo:not([hidden])) #toast{display:none}
   <div class="pf-row"><button type="button" class="btn" id="pfDlgBan">Trocar banner</button><button type="button" class="btn" id="pfDlgSemBan">Remover banner</button></div>
   <div class="pf-row"><button value="cancel" class="btn" formnovalidate>Cancelar</button><button value="ok" class="btn save" id="pfSalvar">Salvar</button></div></form></dialog>
 </div>
-<dialog class="pf-dlg pz-dlg" id="pzDlg"><h2>Autoridade</h2><p id="pzCargo" class="pz-cargo"></p>
- <fieldset><legend>Mandar para a prisão</legend>
+<dialog class="pf-dlg pz-dlg" id="pzDlg"><h2>Autoridade</h2>
+ <div class="gm-eu" id="gmEu"></div>
+ <p id="pzCargo" class="pz-cargo"></p>
+ <details class="gm-sec"><summary>Pedras e poderes</summary><ul class="gm-lista" id="gmLista"></ul><p class="gm-nota">A autoridade sobe conforme o total comprado. Cada pedra exige alguns dias na anterior. O nível maior permite dar penas maiores.</p></details>
+ <details class="gm-sec"><summary>Histórico</summary><ul class="gm-hist" id="gmHist"></ul></details>
+ <fieldset id="gmCompra" hidden><legend>Lançar compra (Dono)</legend>
+  <label>@usuário<input id="gmCUser" autocapitalize="none" placeholder="ex.: konai"></label>
+  <label>Valor pago (R$)<input id="gmCValor" type="number" min="1" step="0.01" inputmode="decimal"></label>
+  <label>Referência do pagamento<input id="gmCRef" maxlength="80" placeholder="ID do Pix ou comprovante"></label>
+  <button class="btn save" id="gmCOk">Creditar</button><p class="gm-ok" id="gmCRes" role="status"></p></fieldset>
+ <fieldset id="pzPrenderBox"><legend>Mandar para a prisão</legend>
   <label>Jogador<select id="pzAlvo"></select></label>
   <label>Minutos (vida real)<input id="pzMin" type="number" min="1" value="5" inputmode="numeric"></label>
   <label>Regra quebrada<input id="pzMotivo" maxlength="200" placeholder="Ex.: ofensa no chat"></label>
@@ -841,6 +859,8 @@ $('pfDlg').addEventListener('close',()=>{if($('pfDlg').returnValue!=='ok')return
 addEventListener('lumi:usuario',e=>{if(e.detail&&PF.user!==e.detail){PF.user=e.detail;pfSalvarLocal();if(page==='perfil')perfil()}});
 // perfil: o próprio (dados locais + sincroniza com o servidor) ou o de outro jogador (#perfil/<usuario>, só leitura)
 let PF_VISTO=null;
+function gmIcone(n,px){if(!n)return '';return n.gema?`<img src="assets/gemas/128/${esc(n.gema)}" alt="" width="${px}" height="${px}">`:`<span class="gm-txt" style="background:${esc(n.cor||'#ccc')}">${esc(n.nome.slice(0,2).toUpperCase())}</span>`}
+function pfNivel(n){const el=$('pfNiv');if(!n){el.hidden=true;return}el.hidden=false;el.innerHTML=gmIcone(n,24)+'<span>'+esc(n.nome)+'</span>';el.title='Nível '+n.nome+(n.raridade?' · '+n.raridade:'')}
 function pfModo(alheio){for(const id of ['pfEdit','pfBanBtn','pfMenu'])$(id).hidden=alheio;for(const b of document.querySelectorAll('.pf-mais,.pf-icr [data-go=roupas]'))b.hidden=alheio;$('pfBal').disabled=alheio;$('pfCompart').hidden=alheio;$('pfVoltar').hidden=!alheio}
 function pfItens(ids){return ids.length?ids.map(id=>`<li>${esc(BY[id].name||id)}</li>`).join(''):'<li>Nada equipado (base)</li>'}
 function pfVisual(ids){const sk=SKINS.find(k=>{const l=k.itemIds||k.items||[];return ids.length&&l.length&&l.every(i=>ids.includes(i))});return ids.length?(sk?sk.name:'Próprio'):'Base'}
@@ -853,12 +873,12 @@ async function perfil(alvo){
   $('pfNome').textContent=d.nome;$('pfUser').textContent='@'+d.usuario;$('pfVer').toggleAttribute('hidden',!d.verificado);
   $('pfRecado').textContent=d.recado||'';$('pfBal').hidden=!d.recado;
   $('pfFig').innerHTML=__arm.figura(ids,d.nome);$('pfFoto').innerHTML=__arm.figura(ids,d.nome).replace('viewBox="0 0 1128 1394"','viewBox="299 90 500 500"').replace('preserveAspectRatio="xMidYMid meet"','preserveAspectRatio="xMidYMid slice"');
-  $('pfPecas').textContent=ids.length;$('pfPlaneta').textContent=d.cargo;$('pfPlanetaLbl').textContent='Cargo';$('pfVisual').textContent=pfVisual(ids);$('pfItens').innerHTML=pfItens(ids);return}
+  pfNivel(d.nivel);$('pfPecas').textContent=ids.length;$('pfPlaneta').textContent=d.cargo;$('pfPlanetaLbl').textContent='Cargo';$('pfVisual').textContent=pfVisual(ids);$('pfItens').innerHTML=pfItens(ids);return}
  PF_VISTO=null;pfModo(false);$('pfPlanetaLbl').textContent='Planeta';
  const sv=SAVED&&Array.isArray(SAVED.worn)?SAVED.worn.filter(id=>BY[id]):[];
  $('pfFig').innerHTML=window.__arm?__arm.heroi():'';$('pfFoto').innerHTML=fotoHeroi();
  $('pfNome').textContent=PF.nome;$('pfUser').textContent=PF.user?'@'+PF.user:'Sem @usuário';$('pfRecado').textContent=PF.recado;$('pfBal').hidden=!PF.recado;
- $('pfVer').toggleAttribute('hidden',!(window.LUMI_EU&&LUMI_EU.cargo&&LUMI_EU.cargo.cargo==='dono'));
+ $('pfVer').toggleAttribute('hidden',!(window.LUMI_EU&&LUMI_EU.cargo&&LUMI_EU.cargo.dono));pfNivel(window.LUMI_NIVEL||null);
  $('pfPlaneta').textContent=($('mName')?.textContent||'—').trim();$('pfPecas').textContent=sv.length;
  $('pfVisual').textContent=pfVisual(sv);$('pfItens').innerHTML=pfItens(sv);banMostrar();
  if(window.LUMI_SINCRONIZAR)LUMI_SINCRONIZAR(PF.recado,sv)}

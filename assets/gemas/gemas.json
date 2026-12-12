@@ -1,0 +1,64 @@
+{
+  "asset_pack": "gemas_game",
+  "version": "1.0",
+  "format": "PNG RGBA",
+  "canvas": {
+    "width": 512,
+    "height": 512
+  },
+  "visual_style": "gema 3D brilhante, lapidação facetada, ícone de jogo",
+  "assets": [
+    {
+      "id": "ruby",
+      "name_pt": "Rubi",
+      "file": "ruby.png",
+      "rarity_suggestion": "rara"
+    },
+    {
+      "id": "sapphire",
+      "name_pt": "Safira",
+      "file": "sapphire.png",
+      "rarity_suggestion": "épica"
+    },
+    {
+      "id": "emerald",
+      "name_pt": "Esmeralda",
+      "file": "emerald.png",
+      "rarity_suggestion": "épica"
+    },
+    {
+      "id": "aquamarine",
+      "name_pt": "Água-marinha",
+      "file": "aquamarine.png",
+      "rarity_suggestion": "rara"
+    },
+    {
+      "id": "amethyst",
+      "name_pt": "Ametista",
+      "file": "amethyst.png",
+      "rarity_suggestion": "muito_rara"
+    },
+    {
+      "id": "topaz",
+      "name_pt": "Topázio",
+      "file": "topaz.png",
+      "rarity_suggestion": "lendária"
+    },
+    {
+      "id": "onyx",
+      "name_pt": "Ônix",
+      "file": "onyx.png",
+      "rarity_suggestion": "mítica"
+    },
+    {
+      "id": "diamond",
+      "name_pt": "Diamante",
+      "file": "diamond.png",
+      "rarity_suggestion": "suprema"
+    }
+  ],
+  "notes": [
+    "Raridades são sugestões visuais e podem ser ajustadas às regras do jogo.",
+    "Cada PNG usa a mesma tela, escala e alinhamento para facilitar a integração."
+  ]
+}

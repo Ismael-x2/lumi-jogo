@@ -83,14 +83,17 @@
     $('pzErro').textContent = '';
     try { painel = await rpc('lumi_painel'); } catch (e) { $('pzErro').textContent = e.message; dlg.showModal(); return; }
     const me = painel.eu;
-    $('pzCargo').textContent = `${me.nome_cargo} — pena máxima: ${me.pena_max_min ? me.pena_max_min + ' min' : 'sem limite'}`;
+    try { mostrarProgresso(await rpc('lumi_minha_autoridade')); } catch (e) { $('gmEu').textContent = e.message; }
+    $('pzCargo').textContent = me.pode_prender ? (me.pena_max_min ? `Pode prender por até ${me.pena_max_min} min quem tem autoridade abaixo da sua.` : 'Pode prender sem limite de tempo quem tem autoridade abaixo da sua.') : 'Seu nível ainda não pode prender ninguém.';
+    $('pzPrenderBox').hidden = !me.pode_prender;
+    $('gmCompra').hidden = !me.dono;
     const alvos = (painel.jogadores || []).filter(j => j.nivel < me.nivel);
     $('pzAlvo').innerHTML = alvos.length ? alvos.map(j => `<option value="${esc(j.id)}" ${j.preso ? 'disabled' : ''}>${esc(j.nome)} (${esc(j.cargo)})${j.preso ? ' — preso' : ''}</option>`).join('') : '<option value="">Nenhum jogador abaixo do seu cargo</option>';
     $('pzMin').max = me.pena_max_min || 100000;
     $('pzPrender').disabled = !me.pode_prender || !alvos.length;
     const ps = painel.prisoes || [];
     $('pzLista').innerHTML = ps.length ? ps.map(p => `<li><div><strong>${esc(p.preso)}</strong> até ${esc(BRTD.format(new Date(p.fim)))}<small>${esc(p.motivo)} · por ${esc(p.autoridade || '—')}</small></div><button class="mbtn" data-soltar="${esc(p.id)}">Soltar</button></li>`).join('') : '<li><small>Ninguém preso agora.</small></li>';
-    const podeCargo = me.nivel >= 3;
+    const podeCargo = me.nivel >= 7;
     $('pzCargos').hidden = !podeCargo;
     if (podeCargo) {
       $('pzCAlvo').innerHTML = alvos.map(j => `<option value="${esc(j.id)}">${esc(j.nome)} (${esc(j.cargo)})</option>`).join('');
@@ -98,6 +101,37 @@
     }
     if (!dlg.open) dlg.showModal();
   }
+  function mostrarProgresso(a) {
+    const niv = a.niveis || [], at = niv.find(n => n.id === a.nivel) || null, px = a.proximo;
+    const N = n => n && { nome: n.nome, gema: n.gema_arquivo, cor: n.cor, raridade: n.raridade };
+    window.LUMI_NIVEL = N(at);
+    const alvo = px ? niv.find(n => n.id === px.id) : null;
+    const base = at ? at.pontos_min : 0, topo = alvo ? alvo.pontos_min : base || 1;
+    const pct = alvo ? Math.min(100, 100 * (a.pontos - base) / Math.max(1, topo - base)) : 100;
+    let falta = 'Nível máximo alcançado.';
+    if (px) {
+      const parts = [];
+      if (px.faltam_pontos > 0) parts.push(`faltam ${px.faltam_pontos} pontos`);
+      if (px.liberado_em && new Date(px.liberado_em) > new Date(a.agora)) parts.push(`libera em ${BRTD.format(new Date(px.liberado_em))}`);
+      falta = `Próximo: ${px.nome}` + (parts.length ? ' — ' + parts.join(' e ') : ' — sobe no próximo acesso');
+    }
+    $('gmEu').innerHTML = `<div class="gm-ico">${icone(N(at), 56) || '<span class="gm-txt" style="background:var(--line)">—</span>'}</div><div style="flex:1;min-width:0"><strong>${esc(at ? at.nome : 'Sem nível')}</strong><small>${a.pontos} pontos · ${esc(a.autoridade.titulo)}</small><div class="gm-bar"><i style="width:${pct}%"></i></div><small>${esc(falta)}</small></div>`;
+    $('gmLista').innerHTML = niv.map(n => `<li class="${n.id === a.nivel ? 'on' : ''}"><div class="gm-ico">${icone(N(n), 40)}</div><div><strong>${esc(n.nome)}</strong> <span class="gm-rar" style="color:${esc(n.cor)}">${esc(n.raridade)}</span><small>${n.pontos_min} pontos${n.dias_no_anterior ? ' · ' + n.dias_no_anterior + ' dias no nível anterior' : ''}</small></div><small>prende até<br><b>${n.pena_max_min ? n.pena_max_min + ' min' : 'sem limite'}</b></small></li>`).join('');
+    $('gmHist').innerHTML = a.historico.length ? a.historico.map(h => `<li>${esc(h.detalhe)}${h.pontos ? ` <b>+${h.pontos}</b>` : ''}<small>${esc(BRTD.format(new Date(h.quando)))}</small></li>`).join('') : '<li><small>Nada ainda.</small></li>';
+  }
+  function icone(n, px) {
+    if (!n) return '';
+    return n.gema ? `<img src="assets/gemas/128/${esc(n.gema)}" alt="${esc(n.nome)}" width="${px}" height="${px}">` : `<span class="gm-txt" style="background:${esc(n.cor || '#ccc')}">${esc(n.nome.slice(0, 2).toUpperCase())}</span>`;
+  }
+  $('gmCOk').onclick = async () => {
+    const b = $('gmCOk'); b.disabled = true; $('gmCRes').textContent = ''; $('pzErro').textContent = '';
+    try {
+      const v = parseFloat(String($('gmCValor').value).replace(',', '.'));
+      const r = await rpc('lumi_creditar_compra', { p_usuario: $('gmCUser').value, p_valor_reais: v, p_referencia: $('gmCRef').value });
+      $('gmCRes').textContent = `@${r.usuario}: +${r.pontos_ganhos} pontos — nível ${r.autoridade.titulo}.`;
+      $('gmCValor').value = ''; $('gmCRef').value = '';
+    } catch (e) { $('pzErro').textContent = e.message; } finally { b.disabled = false; }
+  };
   $('pzPrender').onclick = async () => {
     const b = $('pzPrender'); b.disabled = true; $('pzErro').textContent = '';
     try {
@@ -197,8 +231,9 @@
     eu = { user_id: d.user_id, usuario: d.usuario };
     window.dispatchEvent(new CustomEvent('lumi:perfil', { detail: { nome: d.nome, usuario: d.usuario || '', recado: d.recado || '' } }));
     const p = await rpc('lumi_painel');
-    $('drAut').hidden = p.eu.nivel < 1;
+    $('drAut').hidden = false;
     $('drAutCargo').textContent = p.eu.nome_cargo;
+    try { mostrarProgresso(await rpc('lumi_minha_autoridade')); } catch (e) {}
     window.LUMI_EU = { id: d.user_id, cargo: p.eu };
     window.dispatchEvent(new Event('lumi:conectado'));
     if ($('drSair')) $('drSair').hidden = false;
