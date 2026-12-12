@@ -143,7 +143,7 @@
   }
   // ---------- animações: pedra nova e evolução de autoridade
   function imgPedra(n) {
-    const mt = window.LUMI_METAL && LUMI_METAL[{ Bronze: 'bronze', Prata: 'prata', Ouro: 'ouro' }[n.nome]];
+    const mt = window.LUMI_METAL && LUMI_METAL[{ Bronze: 'bronze', Prata: 'prata', Ouro: 'ouro', 'Ouro grande': 'ouro_grande' }[n.nome]];
     if (mt) return mt;
     if (n.gema) return 'assets/gemas/' + n.gema;
     const sg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="g" cx=".35" cy=".3"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="${n.cor}"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient></defs><circle cx="50" cy="50" r="44" fill="${n.cor}"/><circle cx="50" cy="50" r="44" fill="url(#g)"/><circle cx="50" cy="50" r="34" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/><text x="50" y="60" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="700" font-size="26" fill="#1a1422">${n.nome.slice(0, 2).toUpperCase()}</text></svg>`;
@@ -205,7 +205,7 @@
   };
   function icone(n, px) {
     if (!n) return '';
-    const mt = window.LUMI_METAL && LUMI_METAL[{ Bronze: 'bronze', Prata: 'prata', Ouro: 'ouro' }[n.nome]];
+    const mt = window.LUMI_METAL && LUMI_METAL[{ Bronze: 'bronze', Prata: 'prata', Ouro: 'ouro', 'Ouro grande': 'ouro_grande' }[n.nome]];
     if (mt) return `<img src="${mt}" alt="${esc(n.nome)}" width="${px}" height="${px}">`;
     return n.gema ? `<img src="assets/gemas/128/${esc(n.gema)}" alt="${esc(n.nome)}" width="${px}" height="${px}">` : `<span class="gm-txt" style="background:${esc(n.cor || '#ccc')}">${esc(n.nome.slice(0, 2).toUpperCase())}</span>`;
   }
@@ -235,6 +235,41 @@
   };
   $('pzFechar').onclick = () => $('pzDlg').close();
   $('drAut').onclick = () => { document.body.classList.remove('menu-open'); abrirPainel(); };
+
+  // ---------- banner e foto de perfil guardados na conta (Supabase Storage, pasta do próprio jogador)
+  async function reduzirImagem(f, max) {
+    if (!/^image\/(jpeg|png|webp|heic)/.test(f.type) || f.size < 600e3) return f;
+    try {
+      const bmp = await createImageBitmap(f), k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+      const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+      c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+      const b = await new Promise(ok => c.toBlob(ok, 'image/jpeg', 0.86)); return b && b.size < f.size ? new File([b], 'img.jpg', { type: 'image/jpeg' }) : f;
+    } catch (e) { return f; }
+  }
+  const atuais = { banner: null, foto: null };
+  window.LUMI_MIDIA = {
+    logado: () => !!(sb && eu),
+    url: path => `${SUPA_URL}/storage/v1/object/public/lumi-perfil/${path.split('/').map(encodeURIComponent).join('/')}`,
+    async enviar(tipo, arquivo) {
+      if (!sb || !eu) throw new Error('Entre na sua conta.');
+      const video = arquivo.type.startsWith('video/');
+      const f = video ? arquivo : await reduzirImagem(arquivo, tipo === 'foto' ? 600 : 1920);
+      const ext = (f.type.split('/')[1] || 'bin').replace('quicktime', 'mov').replace('jpeg', 'jpg');
+      const path = `${eu.user_id}/${tipo}-${Date.now()}.${ext}`;
+      const up = await sb.storage.from('lumi-perfil').upload(path, f, { contentType: f.type, cacheControl: '31536000', upsert: false });
+      if (up.error) throw new Error(up.error.message);
+      await rpc('lumi_salvar_midia', { p_tipo: tipo, p_path: path, p_video: video });
+      const velho = atuais[tipo]; atuais[tipo] = path;
+      if (velho && velho !== path) sb.storage.from('lumi-perfil').remove([velho]).catch(() => {});
+      return { path, video };
+    },
+    async remover(tipo) {
+      if (!sb || !eu) throw new Error('Entre na sua conta.');
+      await rpc('lumi_salvar_midia', { p_tipo: tipo, p_path: null });
+      const velho = atuais[tipo]; atuais[tipo] = null;
+      if (velho) sb.storage.from('lumi-perfil').remove([velho]).catch(() => {});
+    }
+  };
 
   // ---------- conexão
   function perfilLocal() {
@@ -321,8 +356,8 @@
       catch (e) { await rpc('lumi_entrar', { p_nome: nome }); setTimeout(() => alert(e.message + ' Escolha outro no Perfil.'), 600); }
       novo = null; d = await rpc('lumi_eu');
     }
-    eu = { user_id: d.user_id, usuario: d.usuario };
-    window.dispatchEvent(new CustomEvent('lumi:perfil', { detail: { nome: d.nome, usuario: d.usuario || '', recado: d.recado || '' } }));
+    eu = { user_id: d.user_id, usuario: d.usuario }; atuais.banner = d.banner || null; atuais.foto = d.foto || null;
+    window.dispatchEvent(new CustomEvent('lumi:perfil', { detail: { nome: d.nome, usuario: d.usuario || '', recado: d.recado || '', banner: d.banner, banner_video: d.banner_video, foto: d.foto } }));
     const p = await rpc('lumi_painel');
     $('drAut').hidden = false;
     $('drAutCargo').textContent = p.eu.nome_cargo;

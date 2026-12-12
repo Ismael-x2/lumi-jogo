@@ -133,6 +133,7 @@ body:not([data-page=mundo]) .wrap>header{padding-left:50px}
 .pf{position:relative;padding-bottom:90px}
 .pf-ban{position:relative;height:clamp(218px,40vh,361px);overflow:hidden;background:radial-gradient(ellipse at 30% 20%,#a98bff55,#0000 60%),linear-gradient(160deg,#4b2b86,#1d1230)}
 .pf-media{pointer-events:none}.pf-media,.pf-media img,.pf-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pf-ban.enviando::after{content:'Salvando…';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:8px 16px;border-radius:999px;background:#000a;color:#fff;font:600 14px Rubik,sans-serif;z-index:3}
 .pf-fade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,#0000 0%,#0000 38%,color-mix(in srgb,var(--bg) 55%,transparent) 66%,var(--bg) 96%)}
 .pf-ic{position:absolute;top:calc(14px + env(safe-area-inset-top));width:48px;height:48px;border-radius:50%;border:0;background:#2a2533b3;backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;cursor:pointer}
 .pf-ic svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -411,7 +412,7 @@ body:has(#pg-mundo:not([hidden])) #toast{display:none}
   <div class="pf-icr"><button class="pf-ic" id="pfCompart" aria-label="Compartilhar perfil"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button><button class="pf-ic" id="pfBanBtn" aria-label="Adicionar banner"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg></button>
    <button class="pf-ic" data-go="roupas" aria-label="Trocar roupa"><svg viewBox="0 0 24 24"><path d="M8 3l-5 3 2 5 3-1v11h8V10l3 1 2-5-5-3a4 4 0 0 1-8 0z"/></svg></button>
    <button class="pf-ic" id="pfMenu" aria-label="Abrir menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
-  <input type="file" id="pfFile" accept="image/*,video/*" hidden>
+  <input type="file" id="pfFile" accept="image/*,video/*" hidden><input type="file" id="pfFotoFile" accept="image/*" hidden>
  </div>
  <div class="pf-head">
   <div class="pf-id"><div class="pf-nm"><h1 id="pfNome">Jogador</h1><svg class="pf-ver" id="pfVer" hidden viewBox="0 0 24 24" role="img" aria-label="Verificado"><title>Verificado</title><polygon points="12,0.5 14.54,2.53 17.75,2.04 18.93,5.07 21.96,6.25 21.47,9.46 23.5,12 21.47,14.54 21.96,17.75 18.93,18.93 17.75,21.96 14.54,21.47 12,23.5 9.46,21.47 6.25,21.96 5.07,18.93 2.04,17.75 2.53,14.54 0.5,12 2.53,9.46 2.04,6.25 5.07,5.07 6.25,2.04 9.46,2.53" fill="#5ab8f0" stroke="#5ab8f0" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.4 12.4l3.1 3.1 6.2-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pf-user" id="pfUser"></div>
@@ -430,6 +431,7 @@ body:has(#pg-mundo:not([hidden])) #toast{display:none}
   <label>Usuário<input id="pfInUser" maxlength="24" pattern="[A-Za-z0-9_.]+" placeholder="konai"></label>
   <label>Recado<input id="pfInRec" maxlength="40"></label>
   <div class="pf-row"><button type="button" class="btn" id="pfDlgBan">Trocar banner</button><button type="button" class="btn" id="pfDlgSemBan">Remover banner</button></div>
+  <div class="pf-row"><button type="button" class="btn" id="pfDlgFoto">Trocar foto</button><button type="button" class="btn" id="pfDlgSemFoto">Usar personagem</button></div>
   <div class="pf-row"><button value="cancel" class="btn" formnovalidate>Cancelar</button><button value="ok" class="btn save" id="pfSalvar">Salvar</button></div></form></dialog>
 </div>
 <dialog class="pf-dlg pz-dlg" id="pzDlg"><h2>Autoridade</h2>
@@ -892,15 +894,25 @@ let banMem=null,banURL='';
 function banDB(){return new Promise((ok,no)=>{try{const q=indexedDB.open('lumi-perfil',1);q.onupgradeneeded=()=>q.result.createObjectStore('m');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}catch(e){no(e)}})}
 async function banLer(){if(banMem)return banMem;try{const db=await banDB();return await new Promise(ok=>{const r=db.transaction('m').objectStore('m').get('banner');r.onsuccess=()=>ok(r.result||null);r.onerror=()=>ok(null)})}catch(e){return null}}
 async function banGravar(blob){banMem=blob;try{const db=await banDB();await new Promise(ok=>{const t=db.transaction('m','readwrite');blob?t.objectStore('m').put(blob,'banner'):t.objectStore('m').delete('banner');t.oncomplete=t.onerror=ok})}catch(e){}}
-async function banMostrar(){const b=await banLer(),m=$('pfMedia');if(banURL)URL.revokeObjectURL(banURL);banURL='';m.innerHTML='';$('pfBanBtn').setAttribute('aria-label',b?'Trocar banner':'Adicionar banner');if(!b)return;
- banURL=URL.createObjectURL(b);const el=document.createElement(b.type.startsWith('video')?'video':'img');el.src=banURL;el.alt='';if(el.tagName==='VIDEO'){el.muted=true;el.defaultMuted=true;el.loop=true;el.playsInline=true;el.autoplay=true;el.setAttribute('playsinline','');el.setAttribute('muted','');el.disablePictureInPicture=true;el.disableRemotePlayback=true;el.style.pointerEvents='none';
+let PF_MID={banner:null,banner_video:false,foto:null};
+function banRemoto(url,video){return {remoto:url,type:video?'video/mp4':'image/jpeg'}}
+async function banMostrar(alheio){const b=alheio!==undefined?alheio:(window.LUMI_MIDIA&&LUMI_MIDIA.logado()?(PF_MID.banner?banRemoto(LUMI_MIDIA.url(PF_MID.banner),PF_MID.banner_video):null):await banLer()),m=$('pfMedia');if(banURL)URL.revokeObjectURL(banURL);banURL='';m.innerHTML='';$('pfBanBtn').setAttribute('aria-label',b?'Trocar banner':'Adicionar banner');if(!b)return;
+ banURL=b.remoto?'':URL.createObjectURL(b);const el=document.createElement(b.type.startsWith('video')?'video':'img');el.src=b.remoto||banURL;if(b.remoto&&el.tagName==='VIDEO')el.preload='auto';el.alt='';if(el.tagName==='VIDEO'){el.muted=true;el.defaultMuted=true;el.loop=true;el.playsInline=true;el.autoplay=true;el.setAttribute('playsinline','');el.setAttribute('muted','');el.disablePictureInPicture=true;el.disableRemotePlayback=true;el.style.pointerEvents='none';
   el.addEventListener('pause',()=>banPlay(el));el.addEventListener('ended',()=>{el.currentTime=0;banPlay(el)})}m.append(el);if(el.tagName==='VIDEO')banPlay(el)}
 // banner em vídeo: toca sempre em loop; se o aparelho pausar (aba escondida, economia de bateria), volta a tocar
 function banPlay(v){if(!v||!v.isConnected||document.hidden)return;const p=v.play();if(p&&p.catch)p.catch(()=>{const t=()=>{removeEventListener('pointerdown',t,true);banPlay(v)};addEventListener('pointerdown',t,true)})}
 document.addEventListener('visibilitychange',()=>banPlay($('pfMedia').querySelector('video')));
 $('pfBanBtn').onclick=$('pfDlgBan').onclick=()=>$('pfFile').click();
-$('pfDlgSemBan').onclick=async()=>{await banGravar(null);banMostrar()};
-$('pfFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>60e6){alert('Arquivo grande demais (máx. 60 MB).');return}await banGravar(f);banMostrar()};
+$('pfDlgSemBan').onclick=async()=>{if(window.LUMI_MIDIA&&LUMI_MIDIA.logado()){try{await LUMI_MIDIA.remover('banner');PF_MID.banner=null}catch(x){alert(x.message);return}}else await banGravar(null);banMostrar()};
+$('pfFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ if(window.LUMI_MIDIA&&LUMI_MIDIA.logado()){if(f.size>50e6){alert('Arquivo grande demais (máx. 50 MB).');return}pfEnviando(true);try{const r=await LUMI_MIDIA.enviar('banner',f);PF_MID.banner=r.path;PF_MID.banner_video=r.video}catch(x){alert('Não consegui salvar o banner: '+x.message)}pfEnviando(false);banMostrar();return}
+ if(f.size>60e6){alert('Arquivo grande demais (máx. 60 MB).');return}await banGravar(f);banMostrar()};
+$('pfFotoFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(!(window.LUMI_MIDIA&&LUMI_MIDIA.logado())){alert('Entre na sua conta para salvar a foto de perfil.');return}
+ pfEnviando(true);try{const r=await LUMI_MIDIA.enviar('foto',f);PF_MID.foto=r.path}catch(x){alert('Não consegui salvar a foto: '+x.message)}pfEnviando(false);perfil(PF_VISTO)};
+$('pfDlgFoto').onclick=()=>$('pfFotoFile').click();
+$('pfDlgSemFoto').onclick=async()=>{if(!(window.LUMI_MIDIA&&LUMI_MIDIA.logado()))return;try{await LUMI_MIDIA.remover('foto');PF_MID.foto=null}catch(x){alert(x.message);return}perfil(PF_VISTO)};
+function pfEnviando(on){$('pfBan').classList.toggle('enviando',on)}
+function fotoConta(){return PF_MID.foto&&window.LUMI_MIDIA?`<img src="${esc(LUMI_MIDIA.url(PF_MID.foto))}" alt="Foto de perfil" style="width:100%;height:100%;object-fit:cover;display:block">`:fotoHeroi()}
 $('pfMenu').onclick=()=>menu(true);
 function pfEditar(){$('pfInNome').value=PF.nome;$('pfInUser').value=PF.user;$('pfInRec').value=PF.recado;$('pfDlg').showModal()}
 $('pfEdit').onclick=pfEditar;$('pfBal').onclick=()=>{pfEditar();setTimeout(()=>$('pfInRec').focus(),50)};
@@ -909,9 +921,9 @@ $('pfDlg').addEventListener('close',()=>{if($('pfDlg').returnValue!=='ok')return
 addEventListener('lumi:usuario',e=>{if(e.detail&&PF.user!==e.detail){PF.user=e.detail;pfSalvarLocal();if(page==='perfil')perfil()}});
 // perfil: o próprio (dados locais + sincroniza com o servidor) ou o de outro jogador (#perfil/<usuario>, só leitura)
 let PF_VISTO=null;
-function gmIcone(n,px){if(!n)return '';const mt=LUMI_METAL[(n.id||'')]||LUMI_METAL[{Bronze:'bronze',Prata:'prata',Ouro:'ouro'}[n.nome]];if(mt)return `<img src="${mt}" alt="" width="${px}" height="${px}">`;return n.gema?`<img src="assets/gemas/128/${esc(n.gema)}" alt="" width="${px}" height="${px}">`:`<span class="gm-txt" style="background:${esc(n.cor||'#ccc')}">${esc(n.nome.slice(0,2).toUpperCase())}</span>`}
+function gmIcone(n,px){if(!n)return '';const mt=LUMI_METAL[(n.id||'')]||LUMI_METAL[{Bronze:'bronze',Prata:'prata',Ouro:'ouro','Ouro grande':'ouro_grande'}[n.nome]];if(mt)return `<img src="${mt}" alt="" width="${px}" height="${px}">`;return n.gema?`<img src="assets/gemas/128/${esc(n.gema)}" alt="" width="${px}" height="${px}">`:`<span class="gm-txt" style="background:${esc(n.cor||'#ccc')}">${esc(n.nome.slice(0,2).toUpperCase())}</span>`}
 // estrelas de metal (bronze/prata/ouro) e estrela de bronze parcial: cada ponto preenche uma ponta (de cima, no sentido horário)
-window.LUMI_METAL={bronze:'assets/autoridade/novato/128/estrela_novato_preenchida.png',prata:'assets/autoridade/metais/128/estrela_prata.png',ouro:'assets/autoridade/metais/128/estrela_ouro.png'};
+window.LUMI_METAL={bronze:'assets/autoridade/novato/128/estrela_novato_preenchida.png',prata:'assets/autoridade/metais/128/estrela_prata.png',ouro:'assets/autoridade/metais/128/estrela_ouro.png',ouro_grande:'assets/autoridade/metais/128/estrela_ouro_grande.png'};
 // pontos de bronze (pacote estrelas_novato): cada ponto = 1 estrelinha com uma ponta; 5 = 1 estrela preenchida
 window.lumiEstrelaParcial=function(pontas,px,uma){const n=uma?Math.min(1,pontas):Math.min(4,pontas);let h='';
  for(let k=1;k<=n;k++)h+=`<img src="assets/autoridade/novato/128/estrela_novato_0${k}.png" alt="" title="1 ponto de bronze" width="${px}" height="${px}">`;return h};
@@ -926,15 +938,15 @@ function pfAutoridade(titulo,ordem,prox,inv,pontas){pfInv=inv||null;pfPontas=pon
 const GEMAS_PREVIA=[['ruby','Rubi'],['aquamarine','Água-marinha'],['sapphire','Safira'],['emerald','Esmeralda'],['amethyst','Ametista'],['topaz','Topázio'],['onyx','Ônix'],['diamond','Diamante']];
 // prévia na página de edição (sem servidor): simulação de 3 pontos de autoridade
 let PREVIA_PONTOS=3;
-// regra: 5 pontos = 1 bronze; 3 de qualquer pedra = 1 da próxima
-const PREVIA_PEDRAS=[['bronze','Bronze'],['prata','Prata'],['ouro','Ouro'],['ruby','Rubi'],['sapphire','Safira'],['emerald','Esmeralda'],['aquamarine','Água-marinha'],['amethyst','Ametista'],['topaz','Topázio'],['onyx','Ônix'],['diamond','Diamante']].map(([f,nm],i)=>({f,nm,valor:5*3**i}));
+// regra: 5 pontos = 1 bronze; 3 bronze = 1 prata; 3 prata = 1 ouro; 4 ouro = 1 ouro grande
+const PREVIA_PEDRAS=[['bronze','Bronze',5],['prata','Prata',15],['ouro','Ouro',45],['ouro_grande','Ouro grande',180],['ruby','Rubi',2700],['sapphire','Safira',8100],['emerald','Esmeralda',24300],['aquamarine','Água-marinha',72900],['amethyst','Ametista',218700],['topaz','Topázio',656100],['onyx','Ônix',1968300],['diamond','Diamante',5904900]].map(([f,nm,valor])=>({f,nm,valor}));
 function pfAutPrevia(){const p=PREVIA_PONTOS;let resto=p;const qtd=PREVIA_PEDRAS.map(()=>0);
  for(let i=PREVIA_PEDRAS.length-1;i>=0;i--){qtd[i]=Math.floor(resto/PREVIA_PEDRAS[i].valor);resto-=qtd[i]*PREVIA_PEDRAS[i].valor}
  const pt=resto,topo=qtd.map((q,i)=>q?i:-1).filter(i=>i>=0).pop(),src=x=>LUMI_METAL[x.f]||`assets/gemas/128/${x.f}.png`;
  $('pfAut').hidden=false;$('pfAutTit').textContent=topo>=0?PREVIA_PEDRAS[topo].nm:'Novato';$('pfAutChips').hidden=false;
  $('pfAutChips').innerHTML=`<span>${p} ponto${p===1?'':'s'} de autoridade</span><span>${pt}/5 pontas</span>`;
  $('pfAutRow').innerHTML=(p?'':NOVATO_IMG)+PREVIA_PEDRAS.map((x,i)=>Array(Math.min(qtd[i],12)).fill(`<img src="${src(x)}" alt="" title="${x.nm}" width="46" height="46">`).join('')).reverse().join('')+(pt?lumiEstrelaParcial(pt,46):'');
- let t=$('pfTeste');if(!t){t=document.createElement('div');t.id='pfTeste';t.className='pf-teste';t.innerHTML='<span>Testar pontos:</span><button type="button" data-d="-1" aria-label="Menos 1 ponto">−</button><b id="pfTesteN"></b><button type="button" data-d="1" aria-label="Mais 1 ponto">+</button><button type="button" data-d="5" aria-label="Mais 5 pontos" style="width:auto;padding:0 10px;border-radius:18px;font-size:14px">+5</button>';$('pfAutChips').after(t);t.onclick=e=>{const b=e.target.closest('button');if(!b)return;PREVIA_PONTOS=Math.max(0,PREVIA_PONTOS+ +b.dataset.d);pfAutPrevia()}}
+ let t=$('pfTeste');if(!t){t=document.createElement('div');t.id='pfTeste';t.className='pf-teste';t.innerHTML='<span>Testar pontos:</span><button type="button" data-d="-1" aria-label="Menos 1 ponto">−</button><b id="pfTesteN"></b><button type="button" data-d="1" aria-label="Mais 1 ponto">+</button><button type="button" data-d="5" aria-label="Mais 5 pontos" style="width:auto;padding:0 10px;border-radius:18px;font-size:14px">+5</button><button type="button" data-d="45" aria-label="Mais 45 pontos" style="width:auto;padding:0 10px;border-radius:18px;font-size:14px">+45</button>';$('pfAutChips').after(t);t.onclick=e=>{const b=e.target.closest('button');if(!b)return;PREVIA_PONTOS=Math.max(0,PREVIA_PONTOS+ +b.dataset.d);pfAutPrevia()}}
  $('pfTesteN').textContent=p;
  const prox=PREVIA_PEDRAS.find((x,i)=>i>topo)||null,falta=prox?prox.valor-(p%prox.valor):0,px=$('pfAutProx');
  if(prox){px.hidden=false;px.innerHTML=`Para ganhar <img src="${src(prox)}" alt="" width="32" height="32"> ${prox.nm} você precisa de <span style="color:#f2b136">${falta} ponto${falta===1?'':'s'}</span>`}else px.hidden=true}
@@ -950,11 +962,11 @@ async function perfil(alvo){
   const ids=(Array.isArray(d.visual)?d.visual:[]).filter(id=>BY[id]);
   $('pfNome').textContent=d.nome;$('pfUser').textContent='@'+d.usuario;$('pfVer').toggleAttribute('hidden',!d.verificado);
   $('pfRecado').textContent=d.recado||'';$('pfBal').hidden=!d.recado;
-  $('pfFig').innerHTML=__arm.figura(ids,d.nome);$('pfFoto').innerHTML=__arm.figura(ids,d.nome).replace('viewBox="0 0 1128 1394"','viewBox="299 90 500 500"').replace('preserveAspectRatio="xMidYMid meet"','preserveAspectRatio="xMidYMid slice"');
+  banMostrar(d.banner&&window.LUMI_MIDIA?banRemoto(LUMI_MIDIA.url(d.banner),d.banner_video):null);$('pfFig').innerHTML=__arm.figura(ids,d.nome);$('pfFoto').innerHTML=d.foto&&window.LUMI_MIDIA?`<img src="${esc(LUMI_MIDIA.url(d.foto))}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`:__arm.figura(ids,d.nome).replace('viewBox="0 0 1128 1394"','viewBox="299 90 500 500"').replace('preserveAspectRatio="xMidYMid meet"','preserveAspectRatio="xMidYMid slice"');
   pfNivel(null);pfAutoridade(d.cargo,d.nivel&&d.nivel.ordem,null,d.inventario||{},d.pontas||0);$('pfPecas').textContent=ids.length;$('pfPlaneta').textContent=d.cargo;$('pfPlanetaLbl').textContent='Cargo';$('pfVisual').textContent=pfVisual(ids);$('pfItens').innerHTML=pfItens(ids);return}
  PF_VISTO=null;pfModo(false);$('pfPlanetaLbl').textContent='Planeta';
  const sv=SAVED&&Array.isArray(SAVED.worn)?SAVED.worn.filter(id=>BY[id]):[];
- $('pfFig').innerHTML=window.__arm?__arm.heroi():'';$('pfFoto').innerHTML=fotoHeroi();
+ $('pfFig').innerHTML=window.__arm?__arm.heroi():'';$('pfFoto').innerHTML=fotoConta();
  $('pfNome').textContent=PF.nome;$('pfUser').textContent=PF.user?'@'+PF.user:'Sem @usuário';$('pfRecado').textContent=PF.recado;$('pfBal').hidden=!PF.recado;
  $('pfVer').toggleAttribute('hidden',!(window.LUMI_EU&&LUMI_EU.cargo&&LUMI_EU.cargo.dono));pfNivel(null);{const A=window.LUMI_AUT,L=window.LUMI_NIVEIS||[];if(!A&&!/netlify\.app$/.test(location.hostname))pfAutPrevia();else pfAutoridade(A&&A.titulo,A&&(L.find(n=>n.id===A.nivelId)||{}).ordem,A&&A.proximo,A&&A.inventario,A&&A.pontas)}
  $('pfPlaneta').textContent=($('mName')?.textContent||'—').trim();$('pfPecas').textContent=sv.length;
@@ -964,10 +976,10 @@ $('pfCompart').onclick=async()=>{if(!PF.user){alert('Escolha um @usuário no lá
  try{if(navigator.share)await navigator.share({title:PF.nome+' no Lumi',url:u});else{await navigator.clipboard.writeText(u);alert('Link copiado: '+u)}}catch(e){}};
 $('pfVoltar').onclick=()=>history.length>1?history.back():go('mundo');
 $('drBusca').addEventListener('submit',e=>{e.preventDefault();const v=$('drBuscaIn').value.trim().replace(/^@/,'').toLowerCase();if(v){$('drBuscaIn').value='';go('perfil/'+v)}});
-addEventListener('lumi:perfil',e=>{const d=e.detail||{};PF.nome=d.nome||PF.nome;PF.user=d.usuario||'';PF.recado=d.recado||'';pfSalvarLocal();pfAplicarNome();if(page==='perfil')perfil(PF_VISTO)});
+addEventListener('lumi:perfil',e=>{const d=e.detail||{};PF_MID={banner:d.banner||null,banner_video:!!d.banner_video,foto:d.foto||null};PF.nome=d.nome||PF.nome;PF.user=d.usuario||'';PF.recado=d.recado||'';pfSalvarLocal();pfAplicarNome();if(page==='perfil')perfil(PF_VISTO)});
 addEventListener('lumi:autoridade',()=>{if(page==='perfil')perfil(PF_VISTO)});
 addEventListener('lumi:conectado',()=>{if(page==='perfil')perfil(PF_VISTO)});
-function menu(open){if(open){$('drFoto').innerHTML=fotoHeroi();$('drNome').textContent=nome()}document.body.classList.toggle('menu-open',open);$('drawer').style.transform='';$('shade').style.opacity='';
+function menu(open){if(open){$('drFoto').innerHTML=typeof fotoConta==='function'?fotoConta():fotoHeroi();$('drNome').textContent=nome()}document.body.classList.toggle('menu-open',open);$('drawer').style.transform='';$('shade').style.opacity='';
  $('drawer').setAttribute('aria-hidden',!open);$('handle').setAttribute('aria-expanded',open);if(open)($('drawer').querySelector('[aria-current]')||$('drawer').querySelector('button')).focus({preventScroll:true})}
 $('handle').onclick=()=>menu(true);$('shade').onclick=()=>menu(false);
 addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
