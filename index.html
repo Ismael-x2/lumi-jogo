@@ -127,6 +127,9 @@ body:not([data-page=mundo]) .wrap>header{padding-left:50px}
 .dr-busca input{width:100%;box-sizing:border-box;font:16px Rubik,sans-serif;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);margin:0 0 6px}
 .pf-ic[hidden],.pf-mais[hidden],.pf-icr .pf-ic[hidden]{display:none}
 .dr-perfil{min-height:68px!important;margin:0 0 8px;padding:6px 10px!important;border-color:var(--line)!important;background:var(--accbg)!important}
+.dr-saldo{display:inline-flex;align-items:center;gap:5px;margin:4px 0 3px;padding:3px 6px 3px 10px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);line-height:1;width:max-content}
+.dr-saldo img{width:20px;height:20px;object-fit:contain;flex:none}
+.dr-saldo b{font-family:"Russo One",Rubik,sans-serif;font-weight:400;font-size:16px;font-variant-numeric:tabular-nums}.dr-saldo span{color:var(--mute);font-size:13px;font-weight:600}
 .dr-foto{width:52px;height:52px;flex:none;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 35%,#ffffff22,#0000 70%),var(--acc);border:2px solid var(--acc);display:block}
 .drawer .dr-foto svg{width:100%;height:100%;display:block;stroke:none;fill:initial}
 .dr-perfil strong{display:block;font-family:"Russo One",Rubik,sans-serif;font-weight:400;font-size:19px}.dr-perfil small{display:block;color:var(--mute);font-size:13px;font-weight:400}
@@ -176,8 +179,8 @@ body[data-page=perfil] .tab-handle{display:none}
 .pf-niv{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:3px 10px 3px 4px;border-radius:999px;background:var(--accbg);font-size:14px;font-weight:600}.pf-niv img{width:24px;height:24px}.pf-niv .gm-txt{width:22px;height:22px;font-size:9px}.pf-niv[hidden]{display:none}
 .pf-aut{max-width:1100px;margin:16px auto 0;padding:16px max(4vw,14px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
 .pf-aut[hidden]{display:none}.pf-aut h3{font:700 clamp(24px,7vw,32px)/1.1 Rubik,system-ui,sans-serif;margin:0 0 10px}
-.pf-teste{display:flex;gap:10px;align-items:center;justify-content:center;margin:-4px 0 12px;font-size:14px;color:var(--mute)}.pf-teste button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--acc);background:var(--card);color:var(--ink);font:700 20px/1 Rubik,sans-serif;cursor:pointer}.pf-teste b{min-width:28px;font-size:18px;color:var(--ink)}
-.pf-aut-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}.pf-aut-chips span{padding:5px 12px;border-radius:999px;background:var(--accbg);color:var(--mute);font-size:14px}
+.pf-teste{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:12px 0 0;font-size:14px;color:var(--mute)}.pf-teste button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--acc);background:var(--card);color:var(--ink);font:700 20px/1 Rubik,sans-serif;cursor:pointer}.pf-teste b{min-width:28px;font-size:18px;color:var(--ink)}
+.pf-aut-chips{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:12px}.pf-aut-chips span{padding:5px 12px;border-radius:999px;background:var(--accbg);color:var(--mute);font-size:14px}
 .pf-aut-row{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 0;padding:0 6px}.pf-aut-row>*{width:clamp(34px,10vw,46px);height:clamp(34px,10vw,46px);margin:0 -3px;filter:drop-shadow(0 2px 3px #0004)}
 .pf-aut-row{cursor:pointer;border-radius:14px}.pf-aut-row:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
 .pf-est{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;box-sizing:border-box;padding:calc(14px + env(safe-area-inset-top)) max(4vw,14px) calc(28px + env(safe-area-inset-bottom));border:0;border-radius:0;background:var(--bg);color:var(--ink);overflow:auto}
@@ -190,6 +193,7 @@ body[data-page=perfil] .tab-handle{display:none}
 .pf-est-st .vazio{display:grid;opacity:.25;filter:grayscale(1)}.pf-est-st .vazio>*{width:100%;height:100%;object-fit:contain}.pf-est-vazia{color:var(--mute);text-align:center}
 .pf-aut-row img{object-fit:contain}.pf-aut-row .gm-txt{width:clamp(30px,8.5vw,40px);height:clamp(30px,8.5vw,40px);margin:2px -1px;font-size:11px;border:2px solid #fff6}
 .pf-aut-prox{margin:16px auto 0;max-width:460px;padding:14px 16px;border:2px solid #f2b136;border-radius:18px;background:color-mix(in srgb,#f2b136 12%,var(--card));font-weight:700;font-size:17px;line-height:1.5}
+.pf-aut>.pf-aut-prox{display:none}.pf-est .pf-aut-prox{max-width:640px;margin:0 auto 16px;box-sizing:border-box;text-align:center}
 .pf-aut-prox img,.pf-aut-prox .gm-txt{width:32px;height:32px;vertical-align:middle;margin:0 2px}.pf-aut-prox .gm-txt{display:inline-grid;font-size:10px}.pf-aut-prox[hidden]{display:none}
 .gm-inv-box h3{margin:6px 0 8px;font-size:17px}.gm-inv{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-bottom:12px}
 .gm-cel{position:relative;padding:8px 6px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);text-align:center;display:grid;gap:4px;justify-items:center}
@@ -418,7 +422,7 @@ body:has(#pg-mundo:not([hidden])) #toast{display:none}
 <div class="shade" id="shade"></div>
 <button class="music" id="music" aria-pressed="false" aria-label="Música"><svg class="on" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg></button>
 <nav class="drawer" id="drawer" aria-label="Menu principal" aria-hidden="true">
- <button class="dr-perfil" id="drPerfil" data-go="perfil" aria-label="Abrir perfil do personagem"><span class="dr-foto" id="drFoto" aria-hidden="true"></span><span><strong id="drNome">Jogador</strong><small>Ver perfil</small></span></button>
+ <button class="dr-perfil" id="drPerfil" data-go="perfil" aria-label="Abrir perfil do personagem. Seu dinheiro: 10 u.c"><span class="dr-foto" id="drFoto" aria-hidden="true"></span><span><strong id="drNome">Jogador</strong><span class="dr-saldo" id="drSaldo" aria-label="Seu dinheiro: 10 u.c"><b id="drSaldoVal">10</b><span>u.c</span><img src="assets/fonte/premio_moeda.png" alt="" draggable="false"></span><small>Ver perfil</small></span></button>
  <form id="drBusca" class="dr-busca" role="search"><input id="drBuscaIn" placeholder="Buscar @jogador" autocomplete="off" autocapitalize="none" aria-label="Buscar perfil por @usuário"></form>
  <button data-go="mundo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><ellipse cx="12" cy="12" rx="11" ry="3.5" transform="rotate(-20 12 12)"/></svg>Planetas</button>
  <button data-go="menu"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Menu</button>
@@ -465,7 +469,7 @@ body:has(#pg-mundo:not([hidden])) #toast{display:none}
   <div class="pf-row"><button type="button" class="btn" id="pfDlgBan">Trocar banner</button><button type="button" class="btn" id="pfDlgSemBan">Remover banner</button></div>
   <div class="pf-row"><button type="button" class="btn" id="pfDlgFoto">Trocar foto</button><button type="button" class="btn" id="pfDlgSemFoto">Usar personagem</button></div>
   <div class="pf-row"><button value="cancel" class="btn" formnovalidate>Cancelar</button><button value="ok" class="btn save" id="pfSalvar">Salvar</button></div></form></dialog>
- <dialog class="pf-est" id="pfEstDlg" aria-labelledby="pfEstTit"><div class="pf-est-top"><button class="pf-ic" id="pfEstX" aria-label="Voltar ao perfil"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div><h2 id="pfEstTit">Autoridades</h2><p id="pfEstSub"></p></div></div><div class="pf-est-lista" id="pfEstLista"></div></dialog>
+ <dialog class="pf-est" id="pfEstDlg" aria-labelledby="pfEstTit"><div class="pf-est-top"><button class="pf-ic" id="pfEstX" aria-label="Voltar ao perfil"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div><h2 id="pfEstTit">Autoridades</h2><p id="pfEstSub"></p></div></div><div class="pf-aut-prox" id="pfEstProx" hidden></div><div class="pf-est-lista" id="pfEstLista"></div></dialog>
 </div>
 <dialog class="pf-dlg pz-dlg" id="pzDlg"><h2>Autoridade</h2>
  <div class="gm-eu" id="gmEu"></div>
@@ -1016,17 +1020,17 @@ function pfAutPrevia(){const p=PREVIA_PONTOS;let resto=p;const qtd=PREVIA_PEDRAS
  for(let i=PREVIA_PEDRAS.length-1;i>=0;i--){qtd[i]=Math.floor(resto/PREVIA_PEDRAS[i].valor);resto-=qtd[i]*PREVIA_PEDRAS[i].valor}
  const pt=resto,topo=qtd.map((q,i)=>q?i:-1).filter(i=>i>=0).pop(),src=x=>LUMI_METAL[x.f]||`assets/gemas/128/${x.f}.png`;
  $('pfAut').hidden=false;$('pfAutTit').textContent=p>=60?'Pai':'Novato';$('pfAutChips').hidden=false;
- $('pfAutChips').innerHTML=`<span>${p} ponto${p===1?'':'s'} de autoridade</span><span>${pt}/5 pontas</span>`;
+ $('pfAutChips').innerHTML=`<span>${p} ponto${p===1?'':'s'} de autoridade</span>`;
  $('pfAutRow').innerHTML=(p?'':NOVATO_IMG)+(pt?lumiEstrelaParcial(pt,46):'')+PREVIA_PEDRAS.map((x,i)=>Array(Math.min(qtd[i],12)).fill(`<img src="${src(x)}" alt="" title="${x.nm}" width="46" height="46">`).join('')).join('');
  PF_EST={linhas:PREVIA_PEDRAS.map((x,i)=>({nome:x.nm,valor:x.valor,img:`<img src="${src(x)}" alt="" width="46" height="46">`,qtd:qtd[i]})),pontas:pt};
- let t=$('pfTeste');if(!t){t=document.createElement('div');t.id='pfTeste';t.className='pf-teste';t.innerHTML='<span>Testar pontos:</span><button type="button" data-d="-1" aria-label="Menos 1 ponto">−</button><b id="pfTesteN"></b><button type="button" data-d="1" aria-label="Mais 1 ponto">+</button><button type="button" data-d="5" aria-label="Mais 5 pontos" style="width:auto;padding:0 10px;border-radius:18px;font-size:14px">+5</button><button type="button" data-d="45" aria-label="Mais 45 pontos" style="width:auto;padding:0 10px;border-radius:18px;font-size:14px">+45</button><button type="button" data-d="180" aria-label="Mais 180 pontos" style="width:auto;padding:0 10px;border-radius:18px;font-size:14px">+180</button>';$('pfAutChips').after(t);t.onclick=e=>{const b=e.target.closest('button');if(!b)return;PREVIA_PONTOS=Math.min(PREVIA_MAX,Math.max(0,PREVIA_PONTOS+ +b.dataset.d));pfAutPrevia()}}
+ let t=$('pfTeste');if(!t){t=document.createElement('div');t.id='pfTeste';t.className='pf-teste';t.innerHTML='<span>Testar pontos:</span><button type="button" data-d="-1" aria-label="Menos 1 ponto">−</button><b id="pfTesteN"></b><button type="button" data-d="1" aria-label="Mais 1 ponto">+</button><button type="button" data-d="5" aria-label="Mais 5 pontos" style="width:auto;padding:0 10px;border-radius:18px;font-size:14px">+5</button><button type="button" data-d="45" aria-label="Mais 45 pontos" style="width:auto;padding:0 10px;border-radius:18px;font-size:14px">+45</button><button type="button" data-d="180" aria-label="Mais 180 pontos" style="width:auto;padding:0 10px;border-radius:18px;font-size:14px">+180</button>';$('pfAutRow').after(t);t.onclick=e=>{const b=e.target.closest('button');if(!b)return;PREVIA_PONTOS=Math.min(PREVIA_MAX,Math.max(0,PREVIA_PONTOS+ +b.dataset.d));pfAutPrevia()}}
  $('pfTesteN').textContent=p;for(const b of t.querySelectorAll('button'))b.disabled=+b.dataset.d>0?p>=PREVIA_MAX:p<=0;
  const prox=p>=PREVIA_MAX?null:PREVIA_PEDRAS.find((x,i)=>i>topo)||PREVIA_PEDRAS[PREVIA_PEDRAS.length-1],falta=prox?prox.valor-(p%prox.valor):0,px=$('pfAutProx');
  if(prox){px.hidden=false;px.innerHTML=`Para ganhar <img src="${src(prox)}" alt="" width="32" height="32"> ${prox.nm} você precisa de <span style="color:#f2b136">${falta} ponto${falta===1?'':'s'}</span>`}else{px.hidden=false;px.innerHTML=`Você chegou ao máximo por enquanto: 5 <img src="${LUMI_METAL.ouro_grande}" alt="" width="32" height="32"> Ouro grande`}}
 // tela Autoridades: cada nome com as suas estrelas embaixo (abre ao tocar nas estrelas do perfil)
 let PF_EST={linhas:[],pontas:0};
 function pfEstAbrir(){const E=PF_EST,L=E.linhas;let topo=-1;L.forEach((l,i)=>{if(l.qtd)topo=i});
- $('pfEstSub').textContent=$('pfAutTit').textContent;
+ $('pfEstSub').textContent=$('pfAutTit').textContent;{const s=$('pfAutProx'),d=$('pfEstProx');d.innerHTML=s.innerHTML;d.hidden=s.hidden}
  $('pfEstLista').innerHTML=L.length?L.map((l,i)=>{const pt=i===0?E.pontas:0;return `<section class="pf-est-it${i===topo?' on':''}"${l.cor?` style="--c:${esc(l.cor)}"`:''}><h3>${esc(l.nome)}${l.qtd?` <b>×${l.qtd}</b>`:''}</h3><small>${l.valor?'Vale '+Number(l.valor).toLocaleString('pt-BR')+' ponto'+(l.valor==1?'':'s'):''}${pt?` · ${pt}/5 pontos para a próxima`:''}</small><div class="pf-est-st">${l.qtd?Array(Math.min(l.qtd,15)).fill(l.img).join(''):pt?'':`<span class="vazio">${l.img}</span>`}${pt?lumiEstrelaParcial(pt,46):''}</div></section>`}).join(''):'<p class="pf-est-vazia">Ainda sem autoridades para mostrar.</p>';
  $('pfEstDlg').showModal()}
 $('pfAutRow').onclick=pfEstAbrir;$('pfAutRow').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pfEstAbrir()}};
