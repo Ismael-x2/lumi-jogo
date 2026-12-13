@@ -758,11 +758,15 @@ const FX={
 // poses da base v2 (pacote personagem_v2_tres_poses_individuais): trocam só pernas e tronco; cabeça e pés são os da v2.
 // Só valem com o corpo sem itens: as roupas atuais não têm versão para essas poses, então não são deformadas.
 const BPOSE_NEUTRA='pose_neutra_v2_001';
-const BPOSES=[{id:BPOSE_NEUTRA,nome:'Neutra',dir:null},{id:'pose_duas_maos_bolso_001',nome:'Mãos no bolso',dir:'duas_maos_bolso'},{id:'pose_uma_mao_bolso_001',nome:'Uma mão no bolso',dir:'uma_mao_bolso'},{id:'pose_maos_atras_001',nome:'Mãos atrás',dir:'maos_atras'}];
+const BPOSES=[{id:BPOSE_NEUTRA,nome:'Neutra',dir:null},{id:'pose_duas_maos_bolso_001',nome:'Mãos no bolso',dir:'duas_maos_bolso'},{id:'pose_uma_mao_bolso_001',nome:'Uma mão no bolso',dir:'uma_mao_bolso'},{id:'pose_maos_atras_001',nome:'Mãos atrás',dir:'maos_atras',corpo:true}];
 let BPOSE=BPOSE_NEUTRA;
 const bposeArq=(id,k)=>{const b=BPOSES.find(x=>x.id===id);return b&&b.dir&&(k==='pernas'||k==='tronco')?`base_v2/poses/${b.dir}/${k}.png`:`base_v2/base_v2_${k}.png`};
+// pose entregue como corpo inteiro (um PNG no mesmo canvas 1128x1394): desenha só ela, sem empilhar peças da base.
+const bposeCamadas=(id,thumb)=>{const b=BPOSES.find(x=>x.id===id);
+ if(b&&b.dir&&b.corpo)return [`base_v2/poses/${b.dir}/corpo.png`];
+ return (thumb?['pernas','tronco']:['pes','pernas','tronco','cabeca']).map(k=>bposeArq(id,k));};
 function figureV2(label){
- const p=['pes','pernas','tronco','cabeca'].map(k=>`<image href="${bposeArq(BPOSE,k)}" x="0" y="0" width="1128" height="1394"/>`).join('');
+ const p=bposeCamadas(BPOSE).map(f=>`<image href="${f}" x="0" y="0" width="1128" height="1394"/>`).join('');
  return `<svg viewBox="0 0 1128 1394" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(label)}"><ellipse cx="536" cy="1384" rx="230" ry="18" fill="var(--floor)" opacity=".55"/>${p}</svg>`;
 }
 function figure(set,label){
@@ -827,7 +831,7 @@ function onSnap(){
 }
 function renderTabs(){$('tabs').innerHTML=CATS.map(c=>`<button class="tab" role="tab" aria-selected="${c.id===cat}" data-cat="${esc(c.id)}">${esc(c.name)}</button>`).join('')}
 function renderBPoses(){const el=$('bposes');if(!el)return;const livre=!worn.size;
- el.innerHTML=BPOSES.map(b=>`<button class="bpose" role="radio" aria-checked="${b.id===BPOSE}" data-bpose="${b.id}"${livre?'':' aria-disabled="true"'}><svg viewBox="300 380 540 520" aria-hidden="true">${['pernas','tronco'].map(k=>`<image href="${bposeArq(b.id,k)}" x="0" y="0" width="1128" height="1394"/>`).join('')}</svg><span>${b.nome}</span></button>`).join('')+(livre?'':'<p class="bpose-nota">Poses do corpo novo: tire as roupas para usar (elas ainda não têm versão para essas poses).</p>')}
+ el.innerHTML=BPOSES.map(b=>`<button class="bpose" role="radio" aria-checked="${b.id===BPOSE}" data-bpose="${b.id}"${livre?'':' aria-disabled="true"'}><svg viewBox="300 380 540 520" aria-hidden="true">${bposeCamadas(b.id,true).map(f=>`<image href="${f}" x="0" y="0" width="1128" height="1394"/>`).join('')}</svg><span>${b.nome}</span></button>`).join('')+(livre?'':'<p class="bpose-nota">Poses do corpo novo: tire as roupas para usar (elas ainda não têm versão para essas poses).</p>')}
 function renderGrid(){
  renderBPoses();
  const seen=new Set();
