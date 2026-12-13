@@ -86,7 +86,8 @@
     try { mostrarProgresso(await rpc('lumi_minha_autoridade')); } catch (e) { $('gmEu').textContent = e.message; }
     $('pzCargo').textContent = me.pode_prender ? (me.pena_max_min ? `Pode prender por até ${me.pena_max_min} min quem tem autoridade abaixo da sua.` : 'Pode prender sem limite de tempo quem tem autoridade abaixo da sua.') : 'Seu nível ainda não pode prender ninguém.';
     $('pzPrenderBox').hidden = !me.pode_prender;
-    $('gmCompra').hidden = !me.dono; $('gmDonoEv').hidden = !me.dono; $('gmDonoRec').hidden = !me.dono;
+    $('gmCompra').hidden = !me.dono; $('gmDonoEv').hidden = !me.dono; $('gmDonoRec').hidden = !me.dono; $('gmDonoTirar').hidden = !me.dono; $('gmDonoCol').hidden = !me.dono;
+    if (me.dono) carregarItensColecao();
     const alvos = (painel.jogadores || []).filter(j => j.nivel < me.nivel);
     $('pzAlvo').innerHTML = alvos.length ? alvos.map(j => `<option value="${esc(j.id)}" ${j.preso ? 'disabled' : ''}>${esc(j.nome)} (${esc(j.cargo)})${j.preso ? ' — preso' : ''}</option>`).join('') : '<option value="">Nenhum jogador abaixo do seu cargo</option>';
     $('pzMin').max = me.pena_max_min || 100000;
@@ -143,6 +144,7 @@
   }
   // ---------- animações: pedra nova e evolução de autoridade
   function imgPedra(n) {
+    if (n.src) return n.src;
     const mt = window.LUMI_METAL && LUMI_METAL[{ Bronze: 'bronze', Prata: 'prata', Ouro: 'ouro', 'Ouro grande': 'ouro_grande', Rubi: 'rubi' }[n.nome]];
     if (mt) return mt;
     if (n.gema) return 'assets/gemas/' + n.gema;
@@ -189,18 +191,26 @@
   });
   $('gmCod').onsubmit = async e => {
     e.preventDefault(); const v = $('gmCodIn').value.trim(); if (!v) return; $('pzErro').textContent = '';
-    try { await rpc('lumi_resgatar_evento', { p_codigo: v }); $('gmCodIn').value = ''; await recarregarAut(); } catch (err) { $('pzErro').textContent = err.message; }
+    try { const r = await rpc('lumi_resgatar_evento', { p_codigo: v }); $('gmCodIn').value = ''; await recarregarAut();
+      if (r && r.item) { animar({ nome: r.item.nome, src: r.item.imagem ? LUMI_COLECAO.url(r.item.imagem) : null, cor: '#f2b136' }, 'Novo item: ' + r.item.nome, 'Foi para a sua Coleção no perfil.', false); recarregarPerfilServidor(); }
+    } catch (err) { $('pzErro').textContent = err.message; }
   };
   $('gmEvOk').onclick = async () => {
     $('pzErro').textContent = ''; $('gmCRes').textContent = '';
     try {
       const r = await rpc('lumi_criar_evento', { p_codigo: $('gmEvCod').value, p_nome: $('gmEvNome').value, p_nivel: $('gmEvPedra').value, p_qtd: +$('gmEvQtd').value, p_horas: +$('gmEvHoras').value, p_max: $('gmEvMax').value ? +$('gmEvMax').value : null });
-      $('gmCRes').textContent = `Código ${r.codigo} criado, vale até ${BRTD.format(new Date(r.fim))}.`; $('gmEvCod').value = ''; $('gmEvNome').value = '';
+      if ($('gmEvItem').value) await rpc('lumi_evento_item', { p_codigo: r.codigo, p_item: $('gmEvItem').value });
+      $('gmCRes').textContent = `Código ${r.codigo} criado${$('gmEvItem').value ? ' com item de coleção' : ''}, vale até ${BRTD.format(new Date(r.fim))}.`; $('gmEvCod').value = ''; $('gmEvNome').value = '';
     } catch (err) { $('pzErro').textContent = err.message; }
   };
   $('gmROk').onclick = async () => {
     $('pzErro').textContent = ''; $('gmCRes').textContent = '';
     try { const r = await rpc('lumi_dar_recompensa', { p_usuario: $('gmRUser').value, p_nivel: $('gmRPedra').value, p_qtd: +$('gmRQtd').value, p_motivo: $('gmRMot').value }); $('gmCRes').textContent = `Recompensa entregue a @${r.usuario}.`; $('gmRMot').value = ''; }
+    catch (err) { $('pzErro').textContent = err.message; }
+  };
+  $('gmTOk').onclick = async () => {
+    $('pzErro').textContent = ''; $('gmCRes').textContent = '';
+    try { const r = await rpc('lumi_tirar_pontos', { p_usuario: $('gmTUser').value, p_qtd: +$('gmTQtd').value, p_motivo: $('gmTMot').value }); $('gmCRes').textContent = `@${r.usuario} ficou com ${r.pontos} ponto(s): ${(r.pedras || []).map(p => p.qtd + ' ' + p.nome).join(', ') || 'nenhuma pedra'}${r.pontas ? ` + ${r.pontas} ponta(s)` : ''} — autoridade ${r.autoridade.titulo}.`; $('gmTMot').value = ''; }
     catch (err) { $('pzErro').textContent = err.message; }
   };
   function icone(n, px) {
@@ -247,6 +257,34 @@
     } catch (e) { return f; }
   }
   const atuais = { banner: null, foto: null };
+  // coleção: itens ganhos em eventos (imagens no bucket lumi-colecao; só o Dono envia)
+  window.LUMI_COLECAO = { url: path => `${SUPA_URL}/storage/v1/object/public/lumi-colecao/${path.split('/').map(encodeURIComponent).join('/')}` };
+  async function carregarItensColecao() {
+    try { const l = await rpc('lumi_colecao_itens_lista'); $('gmEvItem').innerHTML = '<option value="">Nenhum</option>' + l.map(i => `<option value="${esc(i.id)}">${esc(i.nome)} (${esc(i.raridade)})</option>`).join(''); } catch (e) {}
+  }
+  async function recarregarPerfilServidor() {
+    try { const d = await rpc('lumi_eu'); window.dispatchEvent(new CustomEvent('lumi:perfil', { detail: { nome: d.nome, usuario: d.usuario || '', recado: d.recado || '', banner: d.banner, banner_video: d.banner_video, foto: d.foto, colecao: d.colecao || [] } })); } catch (e) {}
+  }
+  $('gmColOk').onclick = async () => {
+    const b = $('gmColOk'); $('pzErro').textContent = ''; $('gmCRes').textContent = '';
+    const nome = $('gmColNome').value.trim(); if (nome.length < 2) { $('pzErro').textContent = 'Dê um nome ao item.'; return; }
+    const id = nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 30) + '_' + Date.now().toString(36).slice(-4);
+    b.disabled = true;
+    try {
+      let img = null; const f = $('gmColImg').files[0];
+      if (f) { if (f.size > 5e6) throw new Error('Imagem grande demais (máx. 5 MB).'); img = `itens/${id}.${(f.type.split('/')[1] || 'png').replace('jpeg', 'jpg')}`;
+        const up = await sb.storage.from('lumi-colecao').upload(img, f, { contentType: f.type, cacheControl: '31536000', upsert: true }); if (up.error) throw new Error(up.error.message); }
+      await rpc('lumi_criar_item_colecao', { p_id: id, p_nome: nome, p_descricao: $('gmColDesc').value, p_raridade: $('gmColRar').value, p_imagem: img });
+      $('gmCRes').textContent = `Item "${nome}" criado. Escolha ele ao criar um evento.`; $('gmColNome').value = ''; $('gmColDesc').value = ''; $('gmColImg').value = '';
+      carregarItensColecao();
+    } catch (e) { $('pzErro').textContent = e.message; } finally { b.disabled = false; }
+  };
+
+  // baú do tesouro: tempo e prêmio no servidor (um ciclo por jogador)
+  window.LUMI_BONECO = { logado: () => !!(sb && eu), estado: (p, s) => rpc('lumi_boneco_estado', { p_planeta: p, p_slot: s }), salvar: (p, s, e) => rpc('lumi_boneco_salvar', { p_planeta: p, p_slot: s, p_estado: e }) };
+  window.LUMI_NEVE = { logado: () => !!(sb && eu), estado: () => rpc('lumi_neve_estado'), coletar: () => rpc('lumi_neve_coletar'), jogar: () => rpc('lumi_neve_jogar') };
+  window.LUMI_FONTE = { logado: () => !!(sb && eu), estado: p => rpc('lumi_fonte_estado', { p_planeta: p }), coletar: p => rpc('lumi_fonte_coletar', { p_planeta: p }) };
+  window.LUMI_BAU = { logado: () => !!(sb && eu), estado: () => rpc('lumi_bau_estado'), coletar: () => rpc('lumi_bau_coletar') };
   // caça-níquel: sorteio e pote no servidor (fichas do jogo, sem dinheiro)
   window.LUMI_CASSINO = { logado: () => !!(sb && eu), girar: m => rpc('lumi_girar', { p_maquina: m || 1 }), estado: () => rpc('lumi_cassino_estado') };
   window.LUMI_MIDIA = {
@@ -359,7 +397,7 @@
       novo = null; d = await rpc('lumi_eu');
     }
     eu = { user_id: d.user_id, usuario: d.usuario }; atuais.banner = d.banner || null; atuais.foto = d.foto || null;
-    window.dispatchEvent(new CustomEvent('lumi:perfil', { detail: { nome: d.nome, usuario: d.usuario || '', recado: d.recado || '', banner: d.banner, banner_video: d.banner_video, foto: d.foto } }));
+    window.dispatchEvent(new CustomEvent('lumi:perfil', { detail: { nome: d.nome, usuario: d.usuario || '', recado: d.recado || '', banner: d.banner, banner_video: d.banner_video, foto: d.foto, colecao: d.colecao || [] } }));
     const p = await rpc('lumi_painel');
     $('drAut').hidden = false;
     $('drAutCargo').textContent = p.eu.nome_cargo;

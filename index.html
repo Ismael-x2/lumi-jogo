@@ -149,7 +149,11 @@ body[data-page=perfil] .tab-handle{display:none}
 .pf-mais{position:absolute;right:-2px;bottom:4px;width:38px;height:38px;border-radius:50%;border:3px solid var(--bg);background:#5ab8f0;color:#fff;font:700 26px/1 Rubik,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
 .pf-bal{position:absolute;right:-4px;top:-40px;z-index:1;width:max-content;max-width:min(190px,46vw);text-align:center;background:var(--card);color:var(--mute);border:0;border-radius:18px;padding:8px 14px;font:400 16px/1.2 Rubik,sans-serif;box-shadow:0 4px 14px #0003;cursor:pointer}
 .pf-bal::after{content:"";position:absolute;left:38%;bottom:-9px;width:14px;height:9px;border-radius:50%;background:var(--card)}
-.pf-body{margin-top:18px}.pf-body .perfil-fig{display:none}
+.pf-body{margin-top:18px}
+.pf-col-tit{margin:4px 0 10px;font-size:20px}.pf-col{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.pf-col-it{padding:10px 8px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);text-align:center;display:grid;gap:4px;justify-items:center;box-shadow:0 0 0 1px color-mix(in srgb,var(--c,#a98bff) 35%,transparent)}
+.pf-col-it img,.pf-col-it .ph{width:64px;height:64px;object-fit:contain;display:grid;place-items:center;font-size:34px}.pf-col-it b{font-size:13px}.pf-col-it small{font-size:10px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;color:var(--c)}
+.pf-col-vazia{grid-column:1/-1;padding:18px;border-radius:16px;border:1.5px dashed var(--line);color:var(--mute);text-align:center;font-size:14px}.pf-body .perfil-fig{display:none}
 .pf-dlg{border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);width:min(92vw,380px);padding:18px}.pf-dlg::backdrop{background:#0a061299}
 .pf-dlg h2{margin:0 0 10px;font-size:20px}.pf-dlg label{display:grid;gap:4px;margin:0 0 10px;font-size:14px;color:var(--mute)}
 .pf-dlg input{font:16px Rubik,sans-serif;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}.pf-row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px}
@@ -175,6 +179,15 @@ body[data-page=perfil] .tab-handle{display:none}
 .pf-teste{display:flex;gap:10px;align-items:center;justify-content:center;margin:-4px 0 12px;font-size:14px;color:var(--mute)}.pf-teste button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--acc);background:var(--card);color:var(--ink);font:700 20px/1 Rubik,sans-serif;cursor:pointer}.pf-teste b{min-width:28px;font-size:18px;color:var(--ink)}
 .pf-aut-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}.pf-aut-chips span{padding:5px 12px;border-radius:999px;background:var(--accbg);color:var(--mute);font-size:14px}
 .pf-aut-row{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 0;padding:0 6px}.pf-aut-row>*{width:clamp(34px,10vw,46px);height:clamp(34px,10vw,46px);margin:0 -3px;filter:drop-shadow(0 2px 3px #0004)}
+.pf-aut-row{cursor:pointer;border-radius:14px}.pf-aut-row:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.pf-est{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;box-sizing:border-box;padding:calc(14px + env(safe-area-inset-top)) max(4vw,14px) calc(28px + env(safe-area-inset-bottom));border:0;border-radius:0;background:var(--bg);color:var(--ink);overflow:auto}
+.pf-est-top{display:flex;align-items:center;gap:12px;max-width:640px;margin:0 auto 16px}.pf-est .pf-ic{position:static;flex:none}.pf-est-top h2{margin:0;font:700 clamp(24px,7vw,32px)/1.1 Rubik,system-ui,sans-serif}.pf-est-top p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.pf-est-lista{display:grid;gap:12px;max-width:640px;margin:0 auto}
+.pf-est-it{padding:14px 12px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);text-align:center}
+.pf-est-it.on{border-color:var(--c,var(--acc));box-shadow:0 4px 16px color-mix(in srgb,var(--c,#a98bff) 25%,transparent)}
+.pf-est-it h3{margin:0;font-size:19px}.pf-est-it h3 b{color:var(--mute);font-size:15px}.pf-est-it small{display:block;color:var(--mute);font-size:13px;margin:2px 0 10px}
+.pf-est-st{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 0;min-height:46px}.pf-est-st>*{width:clamp(34px,10vw,46px);height:clamp(34px,10vw,46px);margin:0 -3px;object-fit:contain;filter:drop-shadow(0 2px 3px #0004)}
+.pf-est-st .vazio{display:grid;opacity:.25;filter:grayscale(1)}.pf-est-st .vazio>*{width:100%;height:100%;object-fit:contain}.pf-est-vazia{color:var(--mute);text-align:center}
 .pf-aut-row img{object-fit:contain}.pf-aut-row .gm-txt{width:clamp(30px,8.5vw,40px);height:clamp(30px,8.5vw,40px);margin:2px -1px;font-size:11px;border:2px solid #fff6}
 .pf-aut-prox{margin:16px auto 0;max-width:460px;padding:14px 16px;border:2px solid #f2b136;border-radius:18px;background:color-mix(in srgb,#f2b136 12%,var(--card));font-weight:700;font-size:17px;line-height:1.5}
 .pf-aut-prox img,.pf-aut-prox .gm-txt{width:32px;height:32px;vertical-align:middle;margin:0 2px}.pf-aut-prox .gm-txt{display:inline-grid;font-size:10px}.pf-aut-prox[hidden]{display:none}
@@ -259,6 +272,23 @@ body.dragging .drawer,body.dragging .shade{transition:none}
 @keyframes promoPulse{50%{filter:drop-shadow(0 0 7px #ff248a) brightness(1.15)}}
 @keyframes promoIn{from{transform:scale(.7);opacity:0}}
 @media (prefers-reduced-motion:reduce){.promo-buy img,.promo-card{animation:none}}
+
+/* desempenho: o desfoque de fundo é recalculado a cada quadro quando há neve/água/animação por trás e aquece o celular.
+   No mundo, troca por fundos sólidos semitransparentes. */
+#pg-mundo *,#pg-mundo *::before,#pg-mundo *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#pg-mundo .msala{background:#0b0820b3}
+#pg-mundo .msg.top .msg-b{background:#3a3115d9}
+#pg-mundo .msg.top .msg-av{background:#6b6342}
+#pg-mundo .msg.top::after{height:18px;background:linear-gradient(#0b082080,#0000);-webkit-mask-image:none;mask-image:none}
+#pg-mundo .msala-log{overscroll-behavior:contain;touch-action:pan-y;max-height:min(34vh,260px)}
+.msg.top::after{transition:opacity .2s}.msg.top:not(.sob)::after{opacity:0}
+#pg-mundo .mtag{background:#0b082099}
+#pg-mundo .mbtn{background:#0b0820eb}
+#pg-mundo .mfcard,#pg-mundo .mdig{background:#0b0820d9}
+.bposes{display:flex;gap:8px;overflow-x:auto;padding:12px 0 0;flex-wrap:wrap}
+.bpose{display:flex;flex-direction:column;align-items:center;gap:4px;width:78px;padding:6px 4px;border-radius:14px;border:2px solid var(--line);background:var(--panel);color:inherit;font:600 11px/1.2 inherit;cursor:pointer}
+.bpose svg{width:60px;height:58px;display:block}.bpose[aria-checked="true"]{border-color:var(--accent,#a78bfa);background:#a78bfa22}
+.bpose[aria-disabled="true"]{opacity:.45;cursor:not-allowed}.bpose-nota{flex-basis:100%;margin:2px 0 0;font-size:12px;color:var(--mute)}
 </style>
 <style>
 /* ---------- Planetas: nascimento (feixe que desce) e teletransporte */
@@ -324,16 +354,18 @@ html{touch-action:manipulation}
 .msala-on{align-self:flex-start;margin:-2px 0 0 -2px;min-width:22px;height:20px;padding:0 6px;border-radius:99px;background:#8d8e93;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
 .msala-dd{width:18px;height:18px;color:#b9bac0;flex:none}
 .msala-sp{flex:1}
-.msala-log{max-height:min(24vh,190px);overflow:auto;padding:10px 10px 12px;display:flex;flex-direction:column;gap:8px;
+.msala-log{max-height:min(24vh,190px);overflow:auto;padding:0 10px 12px;display:flex;flex-direction:column;gap:8px;
  background:#ffffff1f}
 .msala.min .msala-log{display:none}
-.msg{display:flex;gap:8px;align-items:flex-start}
-.msg-av{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px;background:#7fa7c9}
-.msg-av svg{width:22px;height:22px}
-.msg-b{flex:1;min-width:0;border-radius:16px;padding:8px 12px;background:#dceff7;color:#2b2b2b;font-size:15px;line-height:1.3;box-shadow:0 1px 0 #0000000f}
-.msg-b header{position:static;padding:0;min-height:0;background:none;border:0;box-shadow:none;display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:14px;margin-bottom:2px}
-.msg-b time{font-weight:400;color:#8a8a8a;font-size:13px;white-space:nowrap}
+.msg{display:flex;gap:7.6px;align-items:flex-start}
+.msg-av{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15.2px;background:#7fa7c9}
+.msg-av svg{width:21px;height:21px}
+.msg-b{flex:1;min-width:0;border-radius:15.2px;padding:7.6px 11.4px;background:#fff;color:#2b2b2b;font-size:14.25px;line-height:1.3;box-shadow:0 1px 0 #0000000f}
+.msg-b header{position:static;padding:0;min-height:0;background:none;border:0;box-shadow:none;display:flex;justify-content:space-between;gap:7.6px;font-weight:700;font-size:13.3px;margin-bottom:2px}
+.msg-b time{font-weight:400;color:#8a8a8a;font-size:12.35px;white-space:nowrap}
 .msg-b p{margin:0;padding:0;overflow-wrap:anywhere}
+.msg.top{position:sticky;top:0;z-index:2;flex:none;margin:0 -10px;padding:9.5px 10px 7.6px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.msg.top::after{content:"";position:absolute;left:0;right:0;top:100%;height:26px;pointer-events:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);-webkit-mask-image:linear-gradient(#000,#0000);mask-image:linear-gradient(#000,#0000)}
 .msg.top .msg-av{background:#c3b98f8c;border:1px solid #ffffff3a;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}.msg.top .msg-b{background:#fbe8a62e;border:1px solid #fbe8a659;color:#fff8e0;text-shadow:0 1px 4px #0008;backdrop-filter:blur(12px) saturate(1.3);-webkit-backdrop-filter:blur(12px) saturate(1.3)}.msg.top header{color:#f6dc86}.msg.top time{color:#f3e6b8cc}
 .msg.eu .msg-b{background:#e4f4cf}.msg.eu .msg-av{background:#8fb46a}
 .mclog{display:none!important}
@@ -412,20 +444,20 @@ body:has(#pg-mundo:not([hidden])) #toast{display:none}
   <div class="pf-icr"><button class="pf-ic" id="pfCompart" aria-label="Compartilhar perfil"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button><button class="pf-ic" id="pfBanBtn" aria-label="Adicionar banner"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg></button>
    <button class="pf-ic" data-go="roupas" aria-label="Trocar roupa"><svg viewBox="0 0 24 24"><path d="M8 3l-5 3 2 5 3-1v11h8V10l3 1 2-5-5-3a4 4 0 0 1-8 0z"/></svg></button>
    <button class="pf-ic" id="pfMenu" aria-label="Abrir menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
-  <input type="file" id="pfFile" accept="image/*,video/*" hidden><input type="file" id="pfFotoFile" accept="image/*" hidden>
+  <input type="file" id="pfFile" accept="image/*,video/*" hidden><input type="file" id="pfFotoFile" accept="image/*,.gif" hidden>
  </div>
  <div class="pf-head">
   <div class="pf-id"><div class="pf-nm"><h1 id="pfNome">Jogador</h1><svg class="pf-ver" id="pfVer" hidden viewBox="0 0 24 24" role="img" aria-label="Verificado"><title>Verificado</title><polygon points="12,0.5 14.54,2.53 17.75,2.04 18.93,5.07 21.96,6.25 21.47,9.46 23.5,12 21.47,14.54 21.96,17.75 18.93,18.93 17.75,21.96 14.54,21.47 12,23.5 9.46,21.47 6.25,21.96 5.07,18.93 2.04,17.75 2.53,14.54 0.5,12 2.53,9.46 2.04,6.25 5.07,5.07 6.25,2.04 9.46,2.53" fill="#5ab8f0" stroke="#5ab8f0" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.4 12.4l3.1 3.1 6.2-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pf-user" id="pfUser"></div>
    <div class="pf-niv" id="pfNiv" hidden></div><div class="pf-stats"><div><strong id="pfPecas">0</strong><span>Peças</span></div><div><strong id="pfPlaneta">—</strong><span id="pfPlanetaLbl">Planeta</span></div><div><strong id="pfVisual">—</strong><span>Visual</span></div></div></div>
   <div class="pf-av"><button class="pf-bal" id="pfBal" aria-label="Editar recado"><span id="pfRecado">Café ou chá?</span></button>
-   <div class="pf-foto" id="pfFoto"></div><button class="pf-mais" data-go="roupas" aria-label="Trocar roupa">+</button></div>
+   <div class="pf-foto" id="pfFoto"></div><button class="pf-mais" id="pfMaisFoto" aria-label="Adicionar foto de perfil">+</button></div>
  </div>
  <section class="pf-aut" id="pfAut" hidden aria-label="Autoridade">
   <h3 id="pfAutTit"></h3><div class="pf-aut-chips" id="pfAutChips"></div>
-  <div class="pf-aut-row" id="pfAutRow"></div>
+  <div class="pf-aut-row" id="pfAutRow" role="button" tabindex="0" aria-label="Ver estrelas de cada autoridade"></div>
   <div class="pf-aut-prox" id="pfAutProx" hidden></div>
  </section>
- <div class="wrap pf-body"><div class="perfil-fig" id="pfFig"></div><strong>Vestindo</strong><ul id="pfItens"></ul></div>
+ <div class="wrap pf-body"><div class="perfil-fig" id="pfFig"></div><h3 class="pf-col-tit">Coleção</h3><div class="pf-col" id="pfCol"></div></div>
  <dialog class="pf-dlg" id="pfDlg"><form method="dialog" id="pfForm"><h2>Editar perfil</h2>
   <label>Nome<input id="pfInNome" maxlength="24" required></label>
   <label>Usuário<input id="pfInUser" maxlength="24" pattern="[A-Za-z0-9_.]+" placeholder="konai"></label>
@@ -433,6 +465,7 @@ body:has(#pg-mundo:not([hidden])) #toast{display:none}
   <div class="pf-row"><button type="button" class="btn" id="pfDlgBan">Trocar banner</button><button type="button" class="btn" id="pfDlgSemBan">Remover banner</button></div>
   <div class="pf-row"><button type="button" class="btn" id="pfDlgFoto">Trocar foto</button><button type="button" class="btn" id="pfDlgSemFoto">Usar personagem</button></div>
   <div class="pf-row"><button value="cancel" class="btn" formnovalidate>Cancelar</button><button value="ok" class="btn save" id="pfSalvar">Salvar</button></div></form></dialog>
+ <dialog class="pf-est" id="pfEstDlg" aria-labelledby="pfEstTit"><div class="pf-est-top"><button class="pf-ic" id="pfEstX" aria-label="Voltar ao perfil"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div><h2 id="pfEstTit">Autoridades</h2><p id="pfEstSub"></p></div></div><div class="pf-est-lista" id="pfEstLista"></div></dialog>
 </div>
 <dialog class="pf-dlg pz-dlg" id="pzDlg"><h2>Autoridade</h2>
  <div class="gm-eu" id="gmEu"></div>
@@ -447,11 +480,21 @@ body:has(#pg-mundo:not([hidden])) #toast{display:none}
   <label>Nome<input id="gmEvNome" maxlength="60" placeholder="Festa de fim de ano"></label>
   <label>Pedra<select id="gmEvPedra"></select></label><label>Quantidade<input id="gmEvQtd" type="number" min="1" max="10" value="1"></label>
   <label>Dura (horas)<input id="gmEvHoras" type="number" min="1" value="24"></label><label>Máx. de resgates (vazio = sem limite)<input id="gmEvMax" type="number" min="1"></label>
+  <label>Item de coleção (opcional)<select id="gmEvItem"><option value="">Nenhum</option></select></label>
   <button class="btn" id="gmEvOk">Criar código</button></fieldset>
+ <fieldset id="gmDonoCol" hidden><legend>Item de coleção (Dono)</legend>
+  <label>Nome<input id="gmColNome" maxlength="40" placeholder="Coroa de Natal"></label>
+  <label>Descrição<input id="gmColDesc" maxlength="120" placeholder="Evento de Natal 2026"></label>
+  <label>Raridade<select id="gmColRar"><option>comum</option><option>rara</option><option>épica</option><option>lendária</option><option>mítica</option></select></label>
+  <label>Imagem (PNG com fundo transparente)<input id="gmColImg" type="file" accept="image/png,image/webp,image/jpeg,image/gif"></label>
+  <button class="btn" id="gmColOk">Criar item</button></fieldset>
  <fieldset id="gmDonoRec" hidden><legend>Recompensa oficial (Dono)</legend>
   <label>@usuário<input id="gmRUser" autocapitalize="none"></label><label>Pedra<select id="gmRPedra"></select></label>
   <label>Quantidade<input id="gmRQtd" type="number" min="1" max="10" value="1"></label><label>Motivo<input id="gmRMot" maxlength="80"></label>
   <button class="btn" id="gmROk">Dar recompensa</button></fieldset>
+ <fieldset id="gmDonoTirar" hidden><legend>Tirar pontos (Dono)</legend>
+  <label>@usuário<input id="gmTUser" autocapitalize="none"></label><label>Pontos<input id="gmTQtd" type="number" min="1" value="1"></label><label>Motivo<input id="gmTMot" maxlength="80"></label>
+  <button class="btn" id="gmTOk">Tirar pontos</button></fieldset>
  <fieldset id="gmCompra" hidden><legend>Lançar compra (Dono)</legend>
   <label>@usuário<input id="gmCUser" autocapitalize="none" placeholder="ex.: konai"></label>
   <label>Valor pago (R$)<input id="gmCValor" type="number" min="1" step="0.01" inputmode="decimal"></label>
@@ -478,7 +521,7 @@ body:has(#pg-mundo:not([hidden])) #toast{display:none}
  <div class="mportal" id="mPortal" aria-hidden="true"></div>
  <div class="mbeam" id="mBeam" aria-hidden="true"></div>
  <div class="mland" id="mLand" aria-hidden="true"></div>
- <div id="mCN1" data-cn="1" hidden></div><div id="mCN2" data-cn="2" hidden></div><div id="mCN3" data-cn="3" hidden></div>
+ <div id="mBoneco" hidden></div><div id="mBonecoNeve" hidden></div><div id="mMorro" hidden></div><div id="mFonte" hidden></div><div id="mBau" hidden></div><div id="mCN1" data-cn="1" hidden></div><div id="mCN2" data-cn="2" hidden></div><div id="mCN3" data-cn="3" hidden></div>
  <div class="mprop" id="mCama" hidden><img id="mCamaImg" alt="Cama Bimbo do Amor" src="assets/cama_bimbo_amor/cama_bimbo_amor_base_001_800.webp" draggable="false"><img id="mCamaLado" class="mlado" alt="" hidden draggable="false" src="assets/cama_bimbo_amor/cama_bimbo_amor_2_ocupantes_001_800.webp"></div>
  <div class="mstage" id="mStage"><div class="mshadow" id="mShadow"></div><div class="mhero" id="mHero"></div><div class="mtag" id="mTag">Jogador</div><div class="mfala" id="mFala" aria-hidden="true"></div><div class="mdig" id="mDig" aria-hidden="true"><i></i><i></i><i></i></div></div>
  <div class="mdust" id="mDust" aria-hidden="true"></div>
@@ -526,6 +569,7 @@ body:has(#pg-mundo:not([hidden])) #toast{display:none}
   <div class="nav"><button id="up" aria-label="Traje anterior">◀</button><div class="dots" id="dots"></div><button id="down" aria-label="Próximo traje">▶</button></div>
  </div>
 
+ <div class="bposes" id="bposes" role="radiogroup" aria-label="Pose do corpo"></div>
  <div class="tabs" role="tablist" id="tabs"></div>
  <div class="grid" id="grid"></div>
 </div>
@@ -587,7 +631,7 @@ function load(){
   for(const g of c.variantGroups||[]){const ids=g.itemIds.filter(id=>BY[id]);if(ids.length)VG[g.id]={...g,itemIds:ids}}
   // todo jogador começa com o personagem base; só nasce com o traje depois de salvar a aparência
   try{SAVED=JSON.parse(localStorage.getItem('armario-aparencia-salva'))}catch(e){SAVED=null}
-  if(SAVED){VSEL=SAVED.variants||{};POSE=SAVED.poses||{}}
+  if(SAVED){VSEL=SAVED.variants||{};POSE=SAVED.poses||{};if(BPOSES.some(b=>b.id===SAVED.basePose))BPOSE=SAVED.basePose}
   // pré-carrega as texturas das variantes para trocar sem piscar
   for(const it of ITEMS)for(const v of it.variants||[])for(const f of v.files){const im=new Image();im.src=f.src}
   for(const g of Object.values(VG))for(const id of g.itemIds)for(const f of BY[id].files||[]){const im=new Image();im.src=f.src}
@@ -620,10 +664,10 @@ function equip(n,id){const it=BY[id];
  if(it.allowedWithGroup)for(const [g,ok] of Object.entries(it.allowedWithGroup))for(const w of inGroup(n,g))if(!ok.includes(w))n.delete(w);
 }
 function save(){updateSaveBtn()}   // mudanças não salvas não alteram a aparência de nascimento
-const lookKey=()=>JSON.stringify({w:[...worn].sort(),p:Object.fromEntries([...worn].filter(id=>BY[id].poseOptions).map(id=>[id,poseOf(BY[id])]))});
+const lookKey=()=>JSON.stringify({b:BPOSE,w:[...worn].sort(),p:Object.fromEntries([...worn].filter(id=>BY[id].poseOptions).map(id=>[id,poseOf(BY[id])]))});
 let savedKey=null;
 function saveLook(){
- const data={worn:[...worn],variants:VSEL,poses:POSE,savedAt:new Date().toISOString()};
+ const data={worn:[...worn],variants:VSEL,poses:POSE,basePose:BPOSE,savedAt:new Date().toISOString()};
  try{localStorage.setItem('armario-aparencia-salva',JSON.stringify(data));SAVED=data;savedKey=lookKey();toast('Aparência salva. Você vai nascer com esse visual.')}
  catch(e){toast('Não deu para salvar neste navegador.')}
  updateSaveBtn();
@@ -708,8 +752,22 @@ const FX={
    o+=`<circle class="du" cx="${x}" cy="${y}" r="${2.4+(n%3)*1.3}" fill="url(#fxStar)" style="--d:${(2+(n%5)*.45).toFixed(2)}s;--dl:${(-n*.27).toFixed(2)}s;--x:${(Math.cos(ang)*rad).toFixed(0)}px;--y:${(Math.sin(ang)*rad-60).toFixed(0)}px"/>`}});
   return `<g class="fx">${o}</g>`}};
 // personagem montado para um conjunto de IDs (membro base some quando a peça substitui o slot)
+// base_aprovada_v2 (aprovada pelo proprietário em 13/12/2026): é o corpo de quem está sem itens equipados.
+// As roupas/itens atuais foram feitos para a v1 e não servem na v2 (legacyClothesAutoFit:false); para não quebrar
+// compras nem o encaixe, quem veste algum item da v1 continua sendo montado na base_aprovada_v1.
+// poses da base v2 (pacote personagem_v2_tres_poses_individuais): trocam só pernas e tronco; cabeça e pés são os da v2.
+// Só valem com o corpo sem itens: as roupas atuais não têm versão para essas poses, então não são deformadas.
+const BPOSE_NEUTRA='pose_neutra_v2_001';
+const BPOSES=[{id:BPOSE_NEUTRA,nome:'Neutra',dir:null},{id:'pose_duas_maos_bolso_001',nome:'Mãos no bolso',dir:'duas_maos_bolso'},{id:'pose_uma_mao_bolso_001',nome:'Uma mão no bolso',dir:'uma_mao_bolso'},{id:'pose_maos_atras_001',nome:'Mãos atrás',dir:'maos_atras'}];
+let BPOSE=BPOSE_NEUTRA;
+const bposeArq=(id,k)=>{const b=BPOSES.find(x=>x.id===id);return b&&b.dir&&(k==='pernas'||k==='tronco')?`base_v2/poses/${b.dir}/${k}.png`:`base_v2/base_v2_${k}.png`};
+function figureV2(label){
+ const p=['pes','pernas','tronco','cabeca'].map(k=>`<image href="${bposeArq(BPOSE,k)}" x="0" y="0" width="1128" height="1394"/>`).join('');
+ return `<svg viewBox="0 0 1128 1394" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(label)}"><ellipse cx="536" cy="1384" rx="230" ry="18" fill="var(--floor)" opacity=".55"/>${p}</svg>`;
+}
 function figure(set,label){
  const on=ITEMS.filter(i=>set.has(i.id));
+ if(!on.length)return figureV2(label);
  const fs=on.flatMap(i=>filesOf(i,set));
  const img=src=>`<image href="${esc(src)}" x="0" y="0" width="1128" height="1394"/>`;
  const BASE={feet:'base/base_alinhada_pes.png',legs:'base/base_alinhada_pernas.png',torso:'base/base_alinhada_tronco.png',head:'base/base_alinhada_cabeca.png'};
@@ -768,7 +826,10 @@ function onSnap(){
  refreshCurrent();renderTabs();renderGrid();updateSaveBtn();$('undo').disabled=!hist.length;$('clear').disabled=!worn.size;
 }
 function renderTabs(){$('tabs').innerHTML=CATS.map(c=>`<button class="tab" role="tab" aria-selected="${c.id===cat}" data-cat="${esc(c.id)}">${esc(c.name)}</button>`).join('')}
+function renderBPoses(){const el=$('bposes');if(!el)return;const livre=!worn.size;
+ el.innerHTML=BPOSES.map(b=>`<button class="bpose" role="radio" aria-checked="${b.id===BPOSE}" data-bpose="${b.id}"${livre?'':' aria-disabled="true"'}><svg viewBox="300 380 540 520" aria-hidden="true">${['pernas','tronco'].map(k=>`<image href="${bposeArq(b.id,k)}" x="0" y="0" width="1128" height="1394"/>`).join('')}</svg><span>${b.nome}</span></button>`).join('')+(livre?'':'<p class="bpose-nota">Poses do corpo novo: tire as roupas para usar (elas ainda não têm versão para essas poses).</p>')}
 function renderGrid(){
+ renderBPoses();
  const seen=new Set();
  const list=ITEMS.filter(i=>i.category===cat).filter(i=>{if(!i.variantGroup||!VG[i.variantGroup])return true;if(seen.has(i.variantGroup))return false;seen.add(i.variantGroup);return true});
  const thumb=it=>`<svg viewBox="300 100 520 420" aria-hidden="true">${thumbFiles(it).map(f=>`<image href="${esc(f.src)}" x="0" y="0" width="1128" height="1394"/>`).join('')}</svg>`;
@@ -783,6 +844,9 @@ function renderGrid(){
 }
 function render(){refreshCurrent();renderTabs();renderGrid();updateSaveBtn();$('undo').disabled=!hist.length;$('clear').disabled=!worn.size}
 
+$('bposes').addEventListener('click',e=>{const b=e.target.closest('[data-bpose]');if(!b)return;
+ if(worn.size){toast('Tire as roupas para usar as poses do corpo novo: elas ainda não têm versão para essas poses.');return}
+ BPOSE=b.dataset.bpose;refreshCurrent();renderBPoses();save()});
 $('grid').addEventListener('click',e=>{
  const ps=e.target.closest('[data-pose]');
  if(ps){const it=BY[ps.dataset.item],o=it.poseOptions.find(o=>o.id===ps.dataset.pose),n=new Set(worn);
@@ -908,9 +972,9 @@ $('pfDlgSemBan').onclick=async()=>{if(window.LUMI_MIDIA&&LUMI_MIDIA.logado()){tr
 $('pfFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
  if(window.LUMI_MIDIA&&LUMI_MIDIA.logado()){if(f.size>50e6){alert('Arquivo grande demais (máx. 50 MB).');return}pfEnviando(true);try{const r=await LUMI_MIDIA.enviar('banner',f);PF_MID.banner=r.path;PF_MID.banner_video=r.video}catch(x){alert('Não consegui salvar o banner: '+x.message)}pfEnviando(false);banMostrar();return}
  if(f.size>60e6){alert('Arquivo grande demais (máx. 60 MB).');return}await banGravar(f);banMostrar()};
-$('pfFotoFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(!(window.LUMI_MIDIA&&LUMI_MIDIA.logado())){alert('Entre na sua conta para salvar a foto de perfil.');return}
+$('pfFotoFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(!f.type.startsWith('image/')){alert('A foto de perfil aceita imagem ou GIF, não vídeo.');return}if(f.type==='image/gif'&&f.size>10e6){alert('GIF grande demais (máx. 10 MB).');return}if(!(window.LUMI_MIDIA&&LUMI_MIDIA.logado())){alert('Entre na sua conta para salvar a foto de perfil.');return}
  pfEnviando(true);try{const r=await LUMI_MIDIA.enviar('foto',f);PF_MID.foto=r.path}catch(x){alert('Não consegui salvar a foto: '+x.message)}pfEnviando(false);perfil(PF_VISTO)};
-$('pfDlgFoto').onclick=()=>$('pfFotoFile').click();
+$('pfDlgFoto').onclick=$('pfMaisFoto').onclick=()=>$('pfFotoFile').click();
 $('pfDlgSemFoto').onclick=async()=>{if(!(window.LUMI_MIDIA&&LUMI_MIDIA.logado()))return;try{await LUMI_MIDIA.remover('foto');PF_MID.foto=null}catch(x){alert(x.message);return}perfil(PF_VISTO)};
 function pfEnviando(on){$('pfBan').classList.toggle('enviando',on)}
 function fotoConta(){return PF_MID.foto&&window.LUMI_MIDIA?`<img src="${esc(LUMI_MIDIA.url(PF_MID.foto))}" alt="Foto de perfil" style="width:100%;height:100%;object-fit:cover;display:block">`:fotoHeroi()}
@@ -933,29 +997,40 @@ let pfInv=null,pfPontas=0;
 function pfAutoridade(titulo,ordem,prox,inv,pontas){pfInv=inv||null;pfPontas=pontas||0;const box=$('pfAut'),L=window.LUMI_NIVEIS||[];box.hidden=false;
  $('pfAutTit').textContent=titulo&&titulo!=='Jogador'?titulo:'Novato';const total=L.length,feitos=L.filter(n=>n.ordem<=(ordem||0));
  const atual=feitos[feitos.length-1];$('pfAutChips').innerHTML=(atual?`<span>${esc(atual.nome)}</span>`:'<span>Novato</span>')+(total?`<span>${feitos.length} de ${total} pedras</span>`:'');
- const pinv=pfInv||null;const temAlgo=(pinv&&Object.values(pinv).some(q=>q>0))||(pfPontas%5)>0;$('pfAutRow').innerHTML=(temAlgo?'':NOVATO_IMG)+(pinv?L.slice().reverse().flatMap(n=>Array(Math.min(5,pinv[n.id]||0)).fill(gmIcone({id:n.id,nome:n.nome,gema:n.gema_arquivo,cor:n.cor},46).replace('<img','<img title="'+esc(n.nome)+'"'))).join('')+((pfPontas%5)?lumiEstrelaParcial(pfPontas%5,46):''):feitos.map(n=>gmIcone({id:n.id,nome:n.nome,gema:n.gema_arquivo,cor:n.cor},46)).join(''));
+ const pinv=pfInv||null;const temAlgo=(pinv&&Object.values(pinv).some(q=>q>0))||(pfPontas%5)>0;$('pfAutRow').innerHTML=(temAlgo?'':NOVATO_IMG)+(pinv?((pfPontas%5)?lumiEstrelaParcial(pfPontas%5,46):'')+L.flatMap(n=>Array(Math.min(5,pinv[n.id]||0)).fill(gmIcone({id:n.id,nome:n.nome,gema:n.gema_arquivo,cor:n.cor},46).replace('<img','<img title="'+esc(n.nome)+'"'))).join(''):feitos.map(n=>gmIcone({id:n.id,nome:n.nome,gema:n.gema_arquivo,cor:n.cor},46)).join(''));
+ PF_EST={linhas:L.map(n=>({nome:n.nome,cor:n.cor,valor:n.valor,img:gmIcone({id:n.id,nome:n.nome,gema:n.gema_arquivo,cor:n.cor},46),qtd:pinv?(pinv[n.id]||0):(n.ordem<=(ordem||0)?1:0)})),pontas:pinv?pfPontas%5:0};
  const px=$('pfAutProx');if(prox&&prox.id){const n=L.find(x=>x.id===prox.id);px.hidden=false;px.innerHTML=`Para ganhar ${n?gmIcone({nome:n.nome,gema:n.gema_arquivo,cor:n.cor},32):''} ${esc(prox.nome)} você precisa de <span style="color:#f2b136">${prox.faltam_pontos} pontos</span>`}else px.hidden=true}
 // prévia na página de edição (sem servidor): autoridade máxima do Dono com as pedras do pacote gemas_game
 const GEMAS_PREVIA=[['ruby','Rubi'],['aquamarine','Água-marinha'],['sapphire','Safira'],['emerald','Esmeralda'],['amethyst','Ametista'],['topaz','Topázio'],['onyx','Ônix'],['diamond','Diamante']];
 // prévia na página de edição (sem servidor): simulação de 3 pontos de autoridade
 let PREVIA_PONTOS=3;
 // regra: 5 pontos = 1 bronze; 3 bronze = 1 prata; 3 prata = 1 ouro; 4 ouro = 1 ouro grande
-const PREVIA_PEDRAS=[['bronze','Bronze',5],['prata','Prata',15],['ouro','Ouro',45],['ouro_grande','Ouro grande',180],['rubi','Rubi',900]].map(([f,nm,valor])=>({f,nm,valor}));
+const PREVIA_PEDRAS=[['bronze','Bronze',5,'Novato'],['prata','Prata',15,'Novato'],['ouro','Ouro',45,'Pai'],['ouro_grande','Ouro grande',180,'Pai'],['rubi','Rubi',900,'Pai']].map(([f,nm,valor,tit])=>({f,nm,valor,tit}));
 // 5 ouro grande = 1 rubi; máximo por enquanto: 5 rubis (a próxima estrela entra depois)
 const PREVIA_MAX=5*900;
 function pfAutPrevia(){const p=PREVIA_PONTOS;let resto=p;const qtd=PREVIA_PEDRAS.map(()=>0);
  for(let i=PREVIA_PEDRAS.length-1;i>=0;i--){qtd[i]=Math.floor(resto/PREVIA_PEDRAS[i].valor);resto-=qtd[i]*PREVIA_PEDRAS[i].valor}
  const pt=resto,topo=qtd.map((q,i)=>q?i:-1).filter(i=>i>=0).pop(),src=x=>LUMI_METAL[x.f]||`assets/gemas/128/${x.f}.png`;
- $('pfAut').hidden=false;$('pfAutTit').textContent=topo>=0?PREVIA_PEDRAS[topo].nm:'Novato';$('pfAutChips').hidden=false;
+ $('pfAut').hidden=false;$('pfAutTit').textContent=p>=60?'Pai':'Novato';$('pfAutChips').hidden=false;
  $('pfAutChips').innerHTML=`<span>${p} ponto${p===1?'':'s'} de autoridade</span><span>${pt}/5 pontas</span>`;
- $('pfAutRow').innerHTML=(p?'':NOVATO_IMG)+PREVIA_PEDRAS.map((x,i)=>Array(Math.min(qtd[i],12)).fill(`<img src="${src(x)}" alt="" title="${x.nm}" width="46" height="46">`).join('')).reverse().join('')+(pt?lumiEstrelaParcial(pt,46):'');
+ $('pfAutRow').innerHTML=(p?'':NOVATO_IMG)+(pt?lumiEstrelaParcial(pt,46):'')+PREVIA_PEDRAS.map((x,i)=>Array(Math.min(qtd[i],12)).fill(`<img src="${src(x)}" alt="" title="${x.nm}" width="46" height="46">`).join('')).join('');
+ PF_EST={linhas:PREVIA_PEDRAS.map((x,i)=>({nome:x.nm,valor:x.valor,img:`<img src="${src(x)}" alt="" width="46" height="46">`,qtd:qtd[i]})),pontas:pt};
  let t=$('pfTeste');if(!t){t=document.createElement('div');t.id='pfTeste';t.className='pf-teste';t.innerHTML='<span>Testar pontos:</span><button type="button" data-d="-1" aria-label="Menos 1 ponto">−</button><b id="pfTesteN"></b><button type="button" data-d="1" aria-label="Mais 1 ponto">+</button><button type="button" data-d="5" aria-label="Mais 5 pontos" style="width:auto;padding:0 10px;border-radius:18px;font-size:14px">+5</button><button type="button" data-d="45" aria-label="Mais 45 pontos" style="width:auto;padding:0 10px;border-radius:18px;font-size:14px">+45</button><button type="button" data-d="180" aria-label="Mais 180 pontos" style="width:auto;padding:0 10px;border-radius:18px;font-size:14px">+180</button>';$('pfAutChips').after(t);t.onclick=e=>{const b=e.target.closest('button');if(!b)return;PREVIA_PONTOS=Math.min(PREVIA_MAX,Math.max(0,PREVIA_PONTOS+ +b.dataset.d));pfAutPrevia()}}
  $('pfTesteN').textContent=p;for(const b of t.querySelectorAll('button'))b.disabled=+b.dataset.d>0?p>=PREVIA_MAX:p<=0;
  const prox=p>=PREVIA_MAX?null:PREVIA_PEDRAS.find((x,i)=>i>topo)||PREVIA_PEDRAS[PREVIA_PEDRAS.length-1],falta=prox?prox.valor-(p%prox.valor):0,px=$('pfAutProx');
  if(prox){px.hidden=false;px.innerHTML=`Para ganhar <img src="${src(prox)}" alt="" width="32" height="32"> ${prox.nm} você precisa de <span style="color:#f2b136">${falta} ponto${falta===1?'':'s'}</span>`}else{px.hidden=false;px.innerHTML=`Você chegou ao máximo por enquanto: 5 <img src="${LUMI_METAL.ouro_grande}" alt="" width="32" height="32"> Ouro grande`}}
+// tela Autoridades: cada nome com as suas estrelas embaixo (abre ao tocar nas estrelas do perfil)
+let PF_EST={linhas:[],pontas:0};
+function pfEstAbrir(){const E=PF_EST,L=E.linhas;let topo=-1;L.forEach((l,i)=>{if(l.qtd)topo=i});
+ $('pfEstSub').textContent=$('pfAutTit').textContent;
+ $('pfEstLista').innerHTML=L.length?L.map((l,i)=>{const pt=i===0?E.pontas:0;return `<section class="pf-est-it${i===topo?' on':''}"${l.cor?` style="--c:${esc(l.cor)}"`:''}><h3>${esc(l.nome)}${l.qtd?` <b>×${l.qtd}</b>`:''}</h3><small>${l.valor?'Vale '+Number(l.valor).toLocaleString('pt-BR')+' ponto'+(l.valor==1?'':'s'):''}${pt?` · ${pt}/5 pontos para a próxima`:''}</small><div class="pf-est-st">${l.qtd?Array(Math.min(l.qtd,15)).fill(l.img).join(''):pt?'':`<span class="vazio">${l.img}</span>`}${pt?lumiEstrelaParcial(pt,46):''}</div></section>`}).join(''):'<p class="pf-est-vazia">Ainda sem autoridades para mostrar.</p>';
+ $('pfEstDlg').showModal()}
+$('pfAutRow').onclick=pfEstAbrir;$('pfAutRow').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pfEstAbrir()}};
+$('pfEstX').onclick=()=>$('pfEstDlg').close();
 function pfNivel(n){const el=$('pfNiv');if(!n){el.hidden=true;return}el.hidden=false;el.innerHTML=gmIcone(n,24)+'<span>'+esc(n.nome)+'</span>';el.title='Nível '+n.nome+(n.raridade?' · '+n.raridade:'')}
 function pfModo(alheio){for(const id of ['pfEdit','pfBanBtn','pfMenu'])$(id).hidden=alheio;for(const b of document.querySelectorAll('.pf-mais,.pf-icr [data-go=roupas]'))b.hidden=alheio;$('pfBal').disabled=alheio;$('pfCompart').hidden=alheio;$('pfVoltar').hidden=!alheio}
-function pfItens(ids){return ids.length?ids.map(id=>`<li>${esc(BY[id].name||id)}</li>`).join(''):'<li>Nada equipado (base)</li>'}
+const COL_COR={comum:'#9aa3b2',rara:'#3f8cff','épica':'#a35cff','lendária':'#f5a623','mítica':'#ff3d6e'};let PF_COL=[];
+function pfColecao(lista,alheio){const L=Array.isArray(lista)?lista:[];$('pfCol').innerHTML=L.length?L.map(i=>`<div class="pf-col-it" style="--c:${COL_COR[i.raridade]||'#a98bff'}" title="${esc(i.descricao||i.nome)}">${i.imagem&&window.LUMI_COLECAO?`<img src="${esc(LUMI_COLECAO.url(i.imagem))}" alt="">`:'<span class="ph" aria-hidden="true">🎁</span>'}<b>${esc(i.nome)}</b><small>${esc(i.raridade)}</small></div>`).join(''):`<div class="pf-col-vazia">${alheio?'Ainda sem itens na coleção.':'Sua coleção está vazia. Participe dos eventos para ganhar itens.'}</div>`}
 function pfVisual(ids){const sk=SKINS.find(k=>{const l=k.itemIds||k.items||[];return ids.length&&l.length&&l.every(i=>ids.includes(i))});return ids.length?(sk?sk.name:'Próprio'):'Base'}
 async function perfil(alvo){
  if(alvo&&alvo!==PF.user){PF_VISTO=alvo;pfModo(true);$('pfMedia').innerHTML='';$('pfNome').textContent='Carregando…';$('pfUser').textContent='@'+alvo;$('pfVer').toggleAttribute('hidden',true);$('pfBal').hidden=true;$('pfFig').innerHTML='';$('pfFoto').innerHTML='';$('pfItens').innerHTML='';
@@ -966,20 +1041,20 @@ async function perfil(alvo){
   $('pfNome').textContent=d.nome;$('pfUser').textContent='@'+d.usuario;$('pfVer').toggleAttribute('hidden',!d.verificado);
   $('pfRecado').textContent=d.recado||'';$('pfBal').hidden=!d.recado;
   banMostrar(d.banner&&window.LUMI_MIDIA?banRemoto(LUMI_MIDIA.url(d.banner),d.banner_video):null);$('pfFig').innerHTML=__arm.figura(ids,d.nome);$('pfFoto').innerHTML=d.foto&&window.LUMI_MIDIA?`<img src="${esc(LUMI_MIDIA.url(d.foto))}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`:__arm.figura(ids,d.nome).replace('viewBox="0 0 1128 1394"','viewBox="299 90 500 500"').replace('preserveAspectRatio="xMidYMid meet"','preserveAspectRatio="xMidYMid slice"');
-  pfNivel(null);pfAutoridade(d.cargo,d.nivel&&d.nivel.ordem,null,d.inventario||{},d.pontas||0);$('pfPecas').textContent=ids.length;$('pfPlaneta').textContent=d.cargo;$('pfPlanetaLbl').textContent='Cargo';$('pfVisual').textContent=pfVisual(ids);$('pfItens').innerHTML=pfItens(ids);return}
+  pfNivel(null);pfAutoridade(d.cargo,d.nivel&&d.nivel.ordem,null,d.inventario||{},d.pontas||0);$('pfPecas').textContent=ids.length;$('pfPlaneta').textContent=d.cargo;$('pfPlanetaLbl').textContent='Cargo';$('pfVisual').textContent=pfVisual(ids);pfColecao(d.colecao,true);return}
  PF_VISTO=null;pfModo(false);$('pfPlanetaLbl').textContent='Planeta';
  const sv=SAVED&&Array.isArray(SAVED.worn)?SAVED.worn.filter(id=>BY[id]):[];
  $('pfFig').innerHTML=window.__arm?__arm.heroi():'';$('pfFoto').innerHTML=fotoConta();
  $('pfNome').textContent=PF.nome;$('pfUser').textContent=PF.user?'@'+PF.user:'Sem @usuário';$('pfRecado').textContent=PF.recado;$('pfBal').hidden=!PF.recado;
  $('pfVer').toggleAttribute('hidden',!(window.LUMI_EU&&LUMI_EU.cargo&&LUMI_EU.cargo.dono));pfNivel(null);{const A=window.LUMI_AUT,L=window.LUMI_NIVEIS||[];if(!A&&!/netlify\.app$/.test(location.hostname))pfAutPrevia();else pfAutoridade(A&&A.titulo,A&&(L.find(n=>n.id===A.nivelId)||{}).ordem,A&&A.proximo,A&&A.inventario,A&&A.pontas)}
  $('pfPlaneta').textContent=($('mName')?.textContent||'—').trim();$('pfPecas').textContent=sv.length;
- $('pfVisual').textContent=pfVisual(sv);$('pfItens').innerHTML=pfItens(sv);banMostrar();
+ $('pfVisual').textContent=pfVisual(sv);pfColecao(PF_COL,false);banMostrar();
  if(window.LUMI_SINCRONIZAR)LUMI_SINCRONIZAR(PF.recado,sv)}
 $('pfCompart').onclick=async()=>{if(!PF.user){alert('Escolha um @usuário no lápis primeiro.');return}const u=location.origin+location.pathname+'#perfil/'+encodeURIComponent(PF.user);
  try{if(navigator.share)await navigator.share({title:PF.nome+' no Lumi',url:u});else{await navigator.clipboard.writeText(u);alert('Link copiado: '+u)}}catch(e){}};
 $('pfVoltar').onclick=()=>history.length>1?history.back():go('mundo');
 $('drBusca').addEventListener('submit',e=>{e.preventDefault();const v=$('drBuscaIn').value.trim().replace(/^@/,'').toLowerCase();if(v){$('drBuscaIn').value='';go('perfil/'+v)}});
-addEventListener('lumi:perfil',e=>{const d=e.detail||{};PF_MID={banner:d.banner||null,banner_video:!!d.banner_video,foto:d.foto||null};PF.nome=d.nome||PF.nome;PF.user=d.usuario||'';PF.recado=d.recado||'';pfSalvarLocal();pfAplicarNome();if(page==='perfil')perfil(PF_VISTO)});
+addEventListener('lumi:perfil',e=>{const d=e.detail||{};PF_COL=d.colecao||[];PF_MID={banner:d.banner||null,banner_video:!!d.banner_video,foto:d.foto||null};PF.nome=d.nome||PF.nome;PF.user=d.usuario||'';PF.recado=d.recado||'';pfSalvarLocal();pfAplicarNome();if(page==='perfil')perfil(PF_VISTO)});
 addEventListener('lumi:autoridade',()=>{if(page==='perfil')perfil(PF_VISTO)});
 addEventListener('lumi:conectado',()=>{if(page==='perfil')perfil(PF_VISTO)});
 function menu(open){if(open){$('drFoto').innerHTML=typeof fotoConta==='function'?fotoConta():fotoHeroi();$('drNome').textContent=nome()}document.body.classList.toggle('menu-open',open);$('drawer').style.transform='';$('shade').style.opacity='';
@@ -1016,8 +1091,8 @@ $('vtry').onclick=()=>{if(trying){trying=null;renderVault();return}
 // tela Planetas: desenha o personagem com a aparência salva (sem visual salvo, o personagem base)
 window.__arm={abrirLoja(skinId){const j=Math.max(0,COLS.findIndex(c=>c.id===skinId));go('roupas');openVault();vgo(j,false);requestAnimationFrame(()=>scrollTo(0,0))},heroi(){const sv=SAVED&&Array.isArray(SAVED.worn)?SAVED:null;
  const set=sv?normalize(new Set(sv.worn.filter(id=>BY[id]))):new Set();
- return withPoses(sv?sv.poses:{},()=>figure(set,'Seu personagem'))},
- figura(ids,nome){const set=normalize(new Set((ids||[]).filter(id=>BY[id])));return figure(set,'Personagem de '+(nome||'jogador'))}};
+ const kb=BPOSE;BPOSE=sv&&BPOSES.some(b=>b.id===sv.basePose)?sv.basePose:BPOSE_NEUTRA;try{return withPoses(sv?sv.poses:{},()=>figure(set,'Seu personagem'))}finally{BPOSE=kb}},
+ figura(ids,nome){const set=normalize(new Set((ids||[]).filter(id=>BY[id])));const kb=BPOSE;BPOSE=BPOSE_NEUTRA;try{return figure(set,'Personagem de '+(nome||'jogador'))}finally{BPOSE=kb}}};
 window.__vest={get worn(){return [...worn]},get cur(){return cur},go:goTo,
  // prêmio da Loteria: veste o traje no visual atual; só vira aparência de nascimento depois de Salvar roupa
  equipSkin(skinId){const k=SKINS.find(x=>x.id===skinId);if(!k)return false;go('roupas');
@@ -1036,8 +1111,15 @@ load().then(()=>{
 <link rel="stylesheet" href="nexus/nexus.css">
 <script src="nexus/nexus.js"></script>
 <script src="caca_niquel.js"></script>
+<script src="bau.js"></script>
+<script src="fonte.js"></script>
+<script src="neve.js"></script>
+<script src="flocos.js"></script>
+<script src="cenario_glacius.js"></script>
+<script src="boneco_neve.js"></script>
 <script src="mundo.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <script src="prisao.js"></script>
+
 </body>
 </html>

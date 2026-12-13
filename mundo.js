@@ -20,6 +20,21 @@
   // 3 máquinas lado a lado: 1 e 3 podem dar jackpot (alternando a vez no servidor); a 2 nunca dá jackpot
   const CACA_NIQUEL = { id: 'prop_caca_niquel_cinza_001', maquinas: [{ n: 1, wx: -1.0, jackpot: true }, { n: 2, wx: -1.55, jackpot: false }, { n: 3, wx: -2.1, jackpot: true }] };
   const cns = {};
+  // prop_bau_tesouro_001: baú do tesouro em todos os planetas, menos na Prisão (depois da cama)
+  const BAU = { id: 'prop_bau_tesouro_001', wx: 1.85 };
+  let bau = null;
+  // prop_fonte_desejos_001: Fonte dos Desejos em todos os planetas, menos na Prisão (depois do baú); ciclo por jogador e planeta
+  const FONTE = { id: 'prop_fonte_desejos_001', wx: 2.6 };
+  let fonte = null;
+  // prop_morro_neve_001: Morro de Neve em todos os planetas, menos na Prisão (depois das 3 máquinas)
+  const MORRO = { id: 'prop_morro_neve_001', wx: -2.75 };
+  let morro = null;
+  // boneco de teste para as bolas de neve (depois do Morro de Neve)
+  const BONECO = { wx: -3.4 };
+  // prop_boneco_neve_001: Boneco de Neve personalizável, só no planeta de inverno (LumiBonecoNeve.PLANETAS)
+  const BONECO_NEVE = { id: 'prop_boneco_neve_001', wx: 3.35 };
+  let bonecoNeve = null;
+  let boneco = null;
   const PROPS = Object.fromEntries(PLANETAS.filter(p => p.id !== 'prisao').map(p => [p.id, [CAMA]]));
   const GY = 0.16; // altura do chão a partir de baixo (fração da tela)
   const RM = matchMedia('(prefers-reduced-motion: reduce)');
@@ -104,21 +119,26 @@
     const s = Math.min(W, H) / 700, gy = H * (1 - GY), r = rnd(p.id.length * 7919 + 13);
     MUNDO_S = { p, s, gy, tiles: '', stiles: '' };
     const R = W * 2.2, lx = W * .78, ly = H * .2, lr = Math.min(W, H) * .12;
-    $('mSky').setAttribute('viewBox', `0 0 ${W} ${H}`);
-    $('mSky').setAttribute('preserveAspectRatio', 'none');
+    // desempenho: o céu fica em 4 camadas SVG; só estrelas e cenário se movem com a câmera (translate na GPU),
+    // sem repintar o céu inteiro (com filtros de desfoque) a cada quadro
+    camadasCeu();
+    for (const id of ['mSky', 'mStarsSvg', 'mFrenteSvg', 'mDecoSvg']) { $(id).setAttribute('viewBox', `0 0 ${W} ${H}`); $(id).setAttribute('preserveAspectRatio', 'none'); }
     $('mSky').innerHTML = `<defs>
       <linearGradient id="mCeu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.ceu[0]}"/><stop offset=".62" stop-color="${p.ceu[1]}"/><stop offset="1" stop-color="${p.ceu[2]}"/></linearGradient>
+    </defs><rect width="${W}" height="${H}" fill="url(#mCeu)"/>`;
+    $('mStarsSvg').innerHTML = '<g id="mStars"></g>';
+    $('mFrenteSvg').innerHTML = `<defs>
       <linearGradient id="mChao" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.chao[0]}"/><stop offset="1" stop-color="${p.chao[1]}"/></linearGradient>
       <radialGradient id="mLua" cx=".35" cy=".35"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="${p.lua}"/><stop offset="1" stop-color="${p.ceu[1]}"/></radialGradient>
-      <linearGradient id="mCr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dcff"/><stop offset="1" stop-color="${p.pc}"/></linearGradient>
-      <filter id="mBl"><feGaussianBlur stdDeviation="${8 * s}"/></filter><filter id="mGl"><feGaussianBlur stdDeviation="${3 * s}"/></filter>
     </defs>
-    <rect width="${W}" height="${H}" fill="url(#mCeu)"/><g id="mStars"></g>
     <circle cx="${lx}" cy="${ly}" r="${lr}" fill="url(#mLua)" opacity=".95"/>
     <ellipse cx="${lx}" cy="${ly}" rx="${lr * 1.8}" ry="${lr * .35}" fill="none" stroke="${p.lua}" stroke-width="${3 * s}" opacity=".55" transform="rotate(-18 ${lx} ${ly})"/>
     <ellipse cx="${W / 2}" cy="${gy - H * .015 + R}" rx="${R * 1.3}" ry="${R}" fill="url(#mChao)"/>
-    <ellipse cx="${W / 2}" cy="${gy - H * .015 + R}" rx="${R * 1.3}" ry="${R}" fill="none" stroke="${p.pc}" stroke-width="${2 * s}" opacity=".5"/>
-    <g id="mDeco"></g>`;
+    <ellipse cx="${W / 2}" cy="${gy - H * .015 + R}" rx="${R * 1.3}" ry="${R}" fill="none" stroke="${p.pc}" stroke-width="${2 * s}" opacity=".5"/>`;
+    $('mDecoSvg').innerHTML = `<defs>
+      <linearGradient id="mCr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dcff"/><stop offset="1" stop-color="${p.pc}"/></linearGradient>
+      <filter id="mBl"><feGaussianBlur stdDeviation="${8 * s}"/></filter><filter id="mGl"><feGaussianBlur stdDeviation="${3 * s}"/></filter>
+    </defs><g id="mDeco"></g>`;
     const pg = $('pg-mundo').style; pg.setProperty('--pc', p.pc); pg.setProperty('--dc', p.poeira); pg.setProperty('--gy', GY * 100 + '%');
     $('mName').textContent = p.nome; $('mSub').textContent = p.sub; salaTopico(p);
     desenharMundo();
@@ -131,6 +151,17 @@
     for (let i = 0; i < 70; i++) { const x = t * W + r() * W, y = r() * gy * .85, rr = (r() * 1.4 + .3) * Math.max(1, s * .8); g += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr.toFixed(2)}" fill="#fff" opacity="${(.3 + r() * .7).toFixed(2)}"/>`; }
     return g;
   }
+  // desempenho: objetos do mundo andam com translate (GPU), sem recalcular o layout a cada quadro da câmera
+  const TRANSLATE = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('translate', '1px 0');
+  function posX(el, x) { if (TRANSLATE) { if (el.style.left !== '0px') el.style.left = '0px'; el.style.translate = x.toFixed(1) + 'px 0'; } else el.style.left = x + 'px'; }
+  function camadasCeu() {
+    if ($('mDecoSvg')) return;
+    let ant = $('mSky');
+    for (const id of ['mStarsSvg', 'mFrenteSvg', 'mDecoSvg']) {
+      const v = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); v.id = id; v.setAttribute('class', 'msky'); v.setAttribute('aria-hidden', 'true');
+      v.style.cssText = 'overflow:visible;pointer-events:none' + (id === 'mFrenteSvg' ? '' : ';will-change:translate'); ant.after(v); ant = v;
+    }
+  }
   function desenharMundo() {
     if (!MUNDO_S) return;
     const { p, s, gy } = MUNDO_S;
@@ -138,22 +169,38 @@
     if (MUNDO_S.tiles !== key) { MUNDO_S.tiles = key; let g = ''; for (let t = t0; t <= t1; t++) g += deco(p, gy, s, rnd((t + 5000) * 104729 + p.id.length), t * W); $('mDeco').innerHTML = g; }
     const cs = CAM * PAR, u0 = Math.floor(cs / W) - 1, sk = u0 + ':' + p.id;
     if (MUNDO_S.stiles !== sk) { MUNDO_S.stiles = sk; let g = ''; for (let t = u0; t <= u0 + 3; t++) g += estrelas(t); $('mStars').innerHTML = g; }
-    $('mDeco').setAttribute('transform', `translate(${-CAM},0)`);
-    $('mStars').setAttribute('transform', `translate(${-cs},0)`);
-    const pg = $('pg-mundo').style; pg.setProperty('--mx', (WX - CAM) + 'px'); pg.setProperty('--my', MY + 'px');
+    if (TRANSLATE) { $('mDecoSvg').style.translate = (-CAM).toFixed(1) + 'px 0'; $('mStarsSvg').style.translate = (-cs).toFixed(1) + 'px 0'; }
+    else { $('mDeco').setAttribute('transform', `translate(${-CAM},0)`); $('mStars').setAttribute('transform', `translate(${-cs},0)`); }
+    // desempenho: as variáveis da câmera vão só no personagem e na poeira (no #pg-mundo inteiro recalculava o estilo de tudo a cada quadro)
+    for (const id of ['mStage', 'mDust']) { const st = $(id).style; if (TRANSLATE) st.translate = (WX - CAM).toFixed(1) + 'px ' + MY.toFixed(1) + 'px'; else { st.setProperty('--mx', (WX - CAM) + 'px'); st.setProperty('--my', MY + 'px'); } }
+    // portal, feixe e marca no chão acompanham o personagem quando a tela é arrastada
+    if (TRANSLATE) for (const id of ['mPortal', 'mBeam', 'mLand']) { const e = $(id); if (e) e.style.translate = (WX - CAM).toFixed(1) + 'px 0'; }
     const cama = (PROPS[atual.id] || [])[0], el = $('mCama');
-    el.hidden = !cama; if (cama) el.style.left = (W / 2 + cama.wx * W - CAM) + 'px';
+    el.hidden = !cama; if (cama) posX(el, W / 2 + cama.wx * W - CAM);
     const temCN = atual.id !== 'prisao';
+    if (window.LumiFlocos) LumiFlocos.planeta(atual.id); // neve caindo no planeta de neve
+    if (window.LumiCenarioGlacius) LumiCenarioGlacius.planeta(atual.id); // cenário animado do planeta de inverno
+    const ebo = $('mBoneco');
+    if (ebo) { if (temCN && !boneco && window.LumiNeve && LumiNeve.boneco) boneco = LumiNeve.boneco(ebo); if (boneco) boneco.garantir(); ebo.hidden = !temCN || !boneco; if (temCN) posX(ebo, W / 2 + BONECO.wx * W - CAM); }
+    const emo = $('mMorro');
+    if (emo) { if (temCN && !morro && window.LumiNeve) morro = LumiNeve.criar(emo); emo.hidden = !temCN || !morro; if (temCN) posX(emo, W / 2 + MORRO.wx * W - CAM); }
+    const ebn = $('mBonecoNeve');
+    if (ebn) { if (!bonecoNeve && window.LumiBonecoNeve) bonecoNeve = LumiBonecoNeve.criar(ebn); const tem = !!bonecoNeve && bonecoNeve.planeta(atual.id); ebn.hidden = !tem; if (tem) posX(ebn, W / 2 + BONECO_NEVE.wx * W - CAM); }
+    const efo = $('mFonte');
+    if (efo) { if (temCN && !fonte && window.LumiFonte) fonte = LumiFonte.criar(efo, { planeta: atual.id }); if (fonte && temCN) fonte.trocarPlaneta(atual.id); efo.hidden = !temCN || !fonte; if (temCN) posX(efo, W / 2 + FONTE.wx * W - CAM); }
+    const ebau = $('mBau');
+    if (ebau) { if (temCN && !bau && window.LumiBau) bau = LumiBau.criar(ebau); ebau.hidden = !temCN || !bau; if (temCN) posX(ebau, W / 2 + BAU.wx * W - CAM); }
     for (const m of CACA_NIQUEL.maquinas) {
       const ecn = $('mCN' + m.n); if (!ecn) continue;
       if (temCN && !cns[m.n] && window.LumiCacaNiquel) cns[m.n] = LumiCacaNiquel.criar(ecn, { maquina: m.n, jackpot: m.jackpot });
-      ecn.hidden = !temCN || !cns[m.n]; if (temCN) ecn.style.left = (W / 2 + m.wx * W - CAM) + 'px';
+      ecn.hidden = !temCN || !cns[m.n]; if (temCN) posX(ecn, W / 2 + m.wx * W - CAM);
     }
   }
   function irCamera(alvo, ms) {
     return new Promise(res => {
-      const c0 = CAM, d = alvo - c0, dur = T(ms); if (Math.abs(d) < 1) { CAM = alvo; desenharMundo(); res(); return; }
-      let t0 = null; const f = t => { if (t0 === null) t0 = t; const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      const c0 = CAM, d = alvo - c0, dur = T(ms), ini = performance.now(); if (Math.abs(d) < 1) { CAM = alvo; desenharMundo(); res(); return; }
+      let t0 = null; const f = t => { if (ultimoMov > ini) { res(); return; } // você arrastou: a câmera para de se mover sozinha
+        if (t0 === null) t0 = t; const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
         CAM = c0 + d * e; desenharMundo(); if (k < 1) requestAnimationFrame(f); else res(); };
       requestAnimationFrame(f);
     });
@@ -196,6 +243,7 @@
   function alto() { return -($('pg-mundo').getBoundingClientRect().height * .66); }
   // nascimento: abdução ao contrário — o feixe desce e larga o personagem no chão
   async function nascer() {
+    nascendo = true; try { // durante o nascimento a tela continua livre para arrastar
     setPos(CAM, 0);
     heroi();
     $('mTag').classList.remove('on');
@@ -216,6 +264,7 @@
     anim($('mFlash'), [{ opacity: 0 }, { opacity: .18 }, { opacity: 0 }], { duration: 260 });
     await fecharFeixe();
     $('mLive').textContent = `Você nasceu em ${atual.nome}.`;
+    } finally { nascendo = false; }
   }
   // partida: o feixe puxa o personagem para cima
   async function partir() {
@@ -408,15 +457,15 @@
   addEventListener('resize', () => { if (!$('mRoda').hidden) layoutRoda(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && $('mPick').classList.contains('on')) fecharLista(); });
 
-  // ---------- deslocamento: toque duplo no chão → pulo em arco até o ponto (mesma escala, sem espelhar)
-  let tap0 = null, arr = null, inercia = 0;
+  // ---------- deslocamento: toque duplo em qualquer ponto livre da tela → pulo em arco até o ponto (mesma escala, sem espelhar)
+  let tap0 = null, arr = null, inercia = 0, ultimoMov = 0, cnEspera = 0, pulando = false, nascendo = false;
   const pg = $('pg-mundo');
   function setPos(x, y) { WX = x; MY = y; desenharMundo(); }
   function alvo(cx, cy) {
     const b = pg.getBoundingClientRect(), sw = $('mStage').getBoundingClientRect().width;
     const chao = b.height * (1 - GY), fundo = b.height * .97;
     const y = cy - b.top, x = cx - b.left;
-    if (y < chao - b.height * .02) return null;               // fora do chão
+    // toque acima do chão (céu, meio da tela): pula para o mesmo ponto na horizontal, na linha do chão
     const fx = Math.min(b.width - sw * .35, Math.max(sw * .35, x)), fy = Math.min(fundo, Math.max(chao, y));
     return { wx: CAM + fx - b.width / 2, dy: fy - chao, px: fx, py: fy };
   }
@@ -428,7 +477,7 @@
     if (busy) return;
     const ddx = t.wx - WX, ddy = t.dy - MY, dist = Math.hypot(ddx, ddy);
     if (dist < 6) return;
-    trava(true); marca(t.px, t.py);
+    trava(true); pulando = true; const ini = performance.now(); marca(t.px, t.py);
     const st = $('mStage'), h = $('mHero'), sh = $('mShadow');
     const dur = T(Math.min(900, 380 + dist * .9)), alt = Math.min(160, 50 + dist * .25);
     const N = 16, kS = [], kH = [], kSh = [];
@@ -446,28 +495,58 @@
       ]);
       setPos(t.wx, t.dy);
       poeira();
-      await irCamera(WX, 650);   // câmera volta a deixar o personagem no meio da tela
-    } finally { trava(false); }
+      // câmera volta a deixar o personagem no meio da tela, a não ser que você tenha arrastado a tela durante o pulo
+      if (ultimoMov < ini) await irCamera(WX, 650);
+    } finally { pulando = false; trava(false); }
+  }
+  // itens interativos: toque duplo faz o personagem pular até o ponto tocado e usar o item ao chegar; toque simples só usa quando já está ao lado
+  function perto(el) {
+    const h = $('mStage').getBoundingClientRect(), r = el.getBoundingClientRect();
+    return Math.max(0, r.left - h.right, h.left - r.right) < h.width * .2;
+  }
+  async function irAte(el, usar, tx, ty) {
+    if (busy) { if (perto(el)) usar(); return; }
+    await pular(alvo(tx, ty)); // já no ponto tocado: não pula, só usa
+    if (el.isConnected && !el.hidden && perto(el)) usar();
   }
   const livre = e => !e.target.closest('button,input,.mpick,.mhud,.mchat,.msala,.mroda') && !$('mPick').classList.contains('on');
-  pg.addEventListener('pointerdown', e => { if (!livre(e)) return; cancelAnimationFrame(inercia); arr = { x: e.clientX, cam: CAM, moveu: false, vx: 0, lx: e.clientX, lt: performance.now() }; });
+  pg.addEventListener('pointerdown', e => { if (!livre(e)) return; cancelAnimationFrame(inercia); clearTimeout(cnEspera); cnEspera = 0; arr = { x: e.clientX, y: e.clientY, d: 0, t0: performance.now(), cn: e.target.closest('[data-cn]'), rolava: performance.now() - ultimoMov < 250, cam: CAM, moveu: false, vx: 0, lx: e.clientX, lt: performance.now() }; });
   pg.addEventListener('pointermove', e => {
-    if (!arr || busy) return;
+    if (!arr) return; arr.d = Math.max(arr.d, Math.hypot(e.clientX - arr.x, e.clientY - arr.y)); if (busy && !pulando && !nascendo) return; // no meio do pulo ou do nascimento a tela continua livre para arrastar
     const dx = e.clientX - arr.x; if (!arr.moveu && Math.abs(dx) < 8) return;
-    arr.moveu = true; CAM = Math.max(-LIM, Math.min(LIM, arr.cam - dx));
+    arr.moveu = true; ultimoMov = performance.now(); CAM = Math.max(-LIM, Math.min(LIM, arr.cam - dx));
     const now = performance.now(); arr.vx = (e.clientX - arr.lx) / Math.max(1, now - arr.lt); arr.lx = e.clientX; arr.lt = now;
-    desenharMundo();
+    desenharMundo(); passandoPor();
   });
   const solta = e => {
     if (!arr) return; const a = arr; arr = null;
     if (a.moveu) {
       let v = -a.vx * 10; if (RM.matches || Math.abs(v) < 1) { parouEm(); return; }
-      const f = () => { v *= .94; CAM = Math.max(-LIM, Math.min(LIM, CAM + v)); desenharMundo(); if (Math.abs(v) > .5) inercia = requestAnimationFrame(f); else parouEm(); };
+      const f = () => { v *= .94; ultimoMov = performance.now(); CAM = Math.max(-LIM, Math.min(LIM, CAM + v)); desenharMundo(); passandoPor(); if (Math.abs(v) > .5) inercia = requestAnimationFrame(f); else parouEm(); };
       inercia = requestAnimationFrame(f); tap0 = null; return;
     }
     if (e.type !== 'pointerup' || !livre(e)) return;
+    if (window.LumiNeve && LumiNeve.mirando() && !deitado) { tap0 = null; LumiNeve.jogarEm(e.clientX, e.clientY); return; }
+    const tq = performance.now(), duplo = tap0 && tq - tap0.t < 350 && Math.hypot(e.clientX - tap0.x, e.clientY - tap0.y) < 40;
+    const tx = e.clientX, ty = e.clientY;
+    // itens: toque duplo pula até o item e usa; toque simples só usa se o personagem já estiver ao lado dele
+    // (confirmado depois de 300 ms sem segundo toque, sem arrastar e sem ser para parar a tela rolando)
+    let item = null;
+    for (const [sel, obj] of [['#mMorro', morro], ['#mBonecoNeve', bonecoNeve], ['#mBoneco', boneco], ['#mBau', bau], ['#mFonte', fonte]]) {
+      const el = e.target.closest(sel); if (el && obj) { item = { el, usar: () => obj.tocar() }; break; }
+    }
     const alvoCN = e.target.closest('[data-cn]');
-    if (alvoCN && cns[alvoCN.dataset.cn] && !deitado) { tap0 = null; cns[alvoCN.dataset.cn].jogar(); return; }
+    if (!item && alvoCN && cns[alvoCN.dataset.cn]) item = { el: alvoCN, usar: () => cns[alvoCN.dataset.cn].jogar(), cn: true };
+    if (item && !deitado) {
+      if (duplo) { tap0 = null; irAte(item.el, item.usar, tx, ty); return; }
+      tap0 = { t: tq, x: tx, y: ty };
+      if (a.d > 10 || tq - a.t0 > 450 || a.rolava || (item.cn && a.cn !== item.el)) return;
+      cnEspera = setTimeout(() => {
+        cnEspera = 0; tap0 = null;
+        if (!busy && item.el.isConnected && perto(item.el)) item.usar(); else $('mLive').textContent = 'Toque duas vezes no item para ir até ele.';
+      }, 300);
+      return;
+    }
     const now = performance.now();
     if (tap0 && now - tap0.t < 350 && Math.hypot(e.clientX - tap0.x, e.clientY - tap0.y) < 40) {
       tap0 = null;
@@ -475,7 +554,7 @@
       if (deitado) { if (!e.target.closest('#mCama')) levantar(); return; }
       if (e.target.closest('#mCama')) { deitar(e.clientX); return; }
       const t = alvo(e.clientX, e.clientY);
-      if (t) pular(t); else { $('mLive').textContent = 'Toque duas vezes no chão para se mover.'; }
+      if (t) pular(t); else { $('mLive').textContent = 'Toque duas vezes na tela para se mover.'; }
     } else tap0 = { t: now, x: e.clientX, y: e.clientY };
   };
   let deitado = false, ladoCama = 1;
@@ -518,18 +597,23 @@
     requestAnimationFrame(() => c.classList.add('on'));
     setTimeout(() => { c.classList.remove('on'); setTimeout(() => c.remove(), 400); }, 6000);
   }
-  // ao parar o arrasto em cima de um personagem, o nome dele entra na caixa de mensagem
-  function parouEm() {
+  // ao arrastar a tela por cima de um personagem, o nome dele entra na caixa de mensagem;
+  // passando por outro, troca para ele. Ao parar, vale o personagem mais perto do meio da tela
+  function mencionarSobre(lim) {
     const sw = $('mStage').getBoundingClientRect().width;
     const alvos = [{ nome: $('mTag').textContent.trim(), wx: WX }]; // outros jogadores entram aqui com o multiplayer
+    const ebo = $('mBoneco'); if (ebo && !ebo.hidden) alvos.push({ nome: 'Boneco de teste', wx: BONECO.wx * W });
     let best = null;
-    for (const a of alvos) { const d = Math.abs(a.wx - CAM); if (d < sw * .6 && (!best || d < best.d)) best = { ...a, d }; }
+    for (const a of alvos) { const d = Math.abs(a.wx - CAM); if (a.nome && d < sw * lim && (!best || d < best.d)) best = { ...a, d }; }
     if (!best) return;
-    const inp = $('mCIn'); let resto = inp.value;
+    const inp = $('mCIn'), nova = '@' + best.nome + ' '; let resto = inp.value;
+    if (nova === mencao && resto.startsWith(mencao)) return; // já está com esse nome
     if (mencao && resto.startsWith(mencao)) resto = resto.slice(mencao.length);
-    mencao = '@' + best.nome + ' '; inp.value = mencao + resto;
+    mencao = nova; inp.value = mencao + resto;
     $('mLive').textContent = `${best.nome} mencionado no chat.`;
   }
+  const passandoPor = () => mencionarSobre(.35);
+  function parouEm() { mencionarSobre(.6); }
   // ---------- painel da sala (acima do personagem): tópico do planeta + mensagens
   const TOPICOS = { lumi: 'Bem-vindo a Lumi, o planeta natal. Respeito sempre!', glacius: 'Glacius: cuidado com o gelo, tudo escorrega aqui.', ignea: 'Ígnea: lava quente e papo quente.', verdalia: 'Verdália: a floresta é de todos, não pise nos cogumelos.', prisao: 'Planeta Prisão: comportem-se, os guardas estão de olho.', abismo: 'Abismo: fale baixo, as sombras escutam.' };
   const hora = () => new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
@@ -543,7 +627,28 @@
     n.textContent = nome; t.textContent = hora(); p.textContent = texto; h.append(n, t); b.append(h, p); m.append(av, b); log.append(m);
     while (log.children.length > 50) log.children[1]?.remove();
     log.scrollTop = log.scrollHeight;
+    salaFadeRaf();
   }
+  // mensagens que encostam no tópico fixo vão sumindo por trás dele, com desfoque; arrastando para baixo elas voltam
+  let salaRaf = 0;
+  function salaFade() {
+    salaRaf = 0;
+    const log = $('mSalaLog'), top = log && log.querySelector('.msg.top'); if (!top) return;
+    const lim = top.getBoundingClientRect().bottom; let sob = false;
+    const noFim = log.scrollHeight - log.scrollTop - log.clientHeight < 2; // no fim da conversa, a mensagem mais nova fica sempre nítida
+    for (const m of log.children) {
+      if (m === top) continue;
+      const r = m.getBoundingClientRect(), k = noFim && m === log.lastElementChild ? 0 : Math.min(1, Math.max(0, (lim - r.top) / Math.max(24, r.height * .7)));
+      m.style.opacity = k ? (1 - k).toFixed(3) : '';
+      m.style.filter = k ? `blur(${(k * 6).toFixed(1)}px)` : '';
+      m.style.visibility = k >= 1 ? 'hidden' : '';
+      if (k > 0) sob = true;
+    }
+    top.classList.toggle('sob', sob); // a sombra embaixo do tópico só aparece quando há mensagem passando por trás dele
+  }
+  function salaFadeRaf() { if (!salaRaf) salaRaf = requestAnimationFrame(salaFade); }
+  $('mSalaLog').addEventListener('scroll', salaFadeRaf, { passive: true });
+  addEventListener('resize', salaFadeRaf);
   function salaTopico(p) { $('mSalaLog').innerHTML = ''; salaMsg('Tópico', '⭐ ' + (TOPICOS[p.id] || p.sub) + ' ⭐', 'top'); }
   $('mSalaMenu').onclick = () => $('handle').click();
   $('mSalaMsg').onclick = () => abrirChat(true);
