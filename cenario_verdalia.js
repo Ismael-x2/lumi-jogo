@@ -1,7 +1,7 @@
 // cenario_verdalia_002 — cenário vertical fixo e animado da Verdália (pacote verdalia_pronto_integracao_v2).
 // Arte 1086×1448 (3:4) inteira na tela com "contain": escala = min(A/1086, B/1448), centralizada na horizontal, sem cortar nem esticar;
 // na vertical, o chão do jogo cai no meio da clareira (walk_zone_reference), sempre com o cenário inteiro dentro da tela.
-// Fundo em <img> (desenhado uma vez); por cima, um canvas 1086×1448 com as 8 sequências do manifesto, os 2 patches
+// Fundo em <img> (desenhado uma vez); por cima, um canvas 1086×1448 com as 8 sequências do manifesto (164 quadros em 8 atlas sem perda), os 2 patches
 // de fundo e as 2 borboletas, na mesma escala e origem. A cena não acompanha a câmera: o personagem anda por cima.
 // Liga ao entrar em Verdália, chama dispose ao sair (cancela o loop, libera imagens). Pausa fora da tela e com a aba oculta.
 (() => {
@@ -25,7 +25,7 @@
   // mesmo algoritmo do automation.js do pacote (mesmos quadros, posições, ciclos e borboletas), sem redesenhar o fundo
   function iniciar(cfg) {
     const [W0, H0] = cfg.base_scene.canvas, url = f => A + f;
-    const arqs = [...new Set([...cfg.layers.flatMap(l => l.frames), ...cfg.static_patches.map(l => l.file), ...cfg.butterflies.map(l => l.file)])];
+    const arqs = [...new Set([...cfg.layers.map(l => l.atlas.file), ...cfg.static_patches.map(l => l.file), ...cfg.butterflies.map(l => l.file)])];
     const imgs = new Map(); let raf = 0, morto = false, t0 = null, ultimo = -Infinity, pausadoEm = null;
     const pronto = Promise.all(arqs.map(f => new Promise(ok => { const i = new Image(); i.decoding = 'async'; i.onload = i.onerror = () => ok(); i.src = url(f); imgs.set(f, i); })));
     const cv = document.createElement('canvas'); cv.width = W0; cv.height = H0;
@@ -34,7 +34,11 @@
     const img = f => { const i = imgs.get(f); return i && i.naturalWidth ? i : null; };
     function pintar(t) {
       ctx.clearRect(0, 0, W0, H0);
-      for (const l of cfg.layers) { const i = img(l.frames[Math.floor((t % l.duration) / l.duration * l.frames.length)]); if (i) ctx.drawImage(i, ...l.position, ...l.size); }
+      for (const l of cfg.layers) { // quadro k do atlas (grade cols×rows, quadros do pacote sem alteração)
+        const a = l.atlas, i = img(a.file); if (!i) continue;
+        const k = Math.min(a.count - 1, Math.floor((t % l.duration) / l.duration * a.count)), [w, h] = a.frameSize;
+        ctx.drawImage(i, (k % a.cols) * w, Math.floor(k / a.cols) * h, w, h, ...l.position, ...l.size);
+      }
       for (const l of cfg.static_patches) { const i = img(l.file); if (i) ctx.drawImage(i, ...l.position, ...l.size); }
       for (const b of cfg.butterflies) {
         const i = img(b.file); if (!i) continue;

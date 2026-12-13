@@ -653,6 +653,24 @@
   function salaTopico(p) { $('mSalaLog').innerHTML = ''; salaMsg('Tópico', '⭐ ' + (TOPICOS[p.id] || p.sub) + ' ⭐', 'top'); }
   $('mSalaMenu').onclick = () => $('handle').click();
   $('mSalaMsg').onclick = () => abrirChat(true);
+  // caixa do painel: o texto é digitado aqui mesmo e enviado com Enter ou com a setinha
+  $('mSalaDig').addEventListener('submit', e => {
+    e.preventDefault(); const t = $('mSalaIn').value.trim(); if (!t) return; $('mSalaIn').value = ''; digitando(false); painelEmoji(false); enviar(t);
+  });
+  $('mSalaIn').addEventListener('input', () => digitando(!!$('mSalaIn').value.trim()));
+  $('mSalaIn').addEventListener('focus', () => { painelEmoji(false); travarAltura(true); });
+  $('mSalaIn').addEventListener('blur', () => { digitando(false); travarAltura(false); });
+  // emojis: o botão dentro da caixa abre a lista; tocar num emoji o coloca no texto (onde estava o cursor), sem enviar
+  const EMOJIS = ['😀','😂','🤣','😊','😍','😘','😎','🤩','😉','😜','🤔','😮','😢','😭','😡','🥶','🥳','😴','🤗','🙄','😈','👍','👎','👏','🙌','🙏','💪','👋','✌️','❤️','💔','🔥','⭐','✨','🎉','🎁','💎','💰','❄️','⛄','🌙','👑','💀','👻','🚀','🌍'];
+  $('mSalaEmo').innerHTML = EMOJIS.map(c => `<button type="button" aria-label="Inserir ${c}">${c}</button>`).join('');
+  function painelEmoji(on) { $('mSalaEmo').hidden = !on; $('mSalaEmoBtn').setAttribute('aria-expanded', String(on)); }
+  $('mSalaEmoBtn').onclick = () => painelEmoji($('mSalaEmo').hidden);
+  $('mSalaEmo').onclick = e => {
+    const b = e.target.closest('button'), inp = $('mSalaIn'); if (!b) return;
+    const c = b.textContent; if (inp.value.length + c.length > inp.maxLength) return;
+    const i = inp.selectionStart ?? inp.value.length, f = inp.selectionEnd ?? i;
+    inp.setRangeText(c, i, f, 'end'); digitando(true); // a lista fica aberta para escolher mais de um
+  };
   $('mSalaMin').onclick = () => { const s = $('mSala'), min = !s.classList.toggle('min'); $('mSalaMin').setAttribute('aria-expanded', String(min)); };
   // balão "digitando" ao lado do personagem enquanto há texto sendo escrito (some logo que você para de teclar)
   let digT = 0;
@@ -679,11 +697,13 @@
   $('mChatBtn').onclick = () => abrirChat(true);
   $('mChatX').onclick = () => abrirChat(false);
   $('mChat').addEventListener('submit', e => {
-    e.preventDefault(); const t = $('mCIn').value.trim(); if (!t) return; $('mCIn').value = ''; digitando(false);
+    e.preventDefault(); const t = $('mCIn').value.trim(); if (!t) return; $('mCIn').value = ''; digitando(false); enviar(t);
+  });
+  function enviar(t) {
     const li = document.createElement('p'), b = document.createElement('b'); b.textContent = $('mTag').textContent; li.append(b, t);
     const log = $('mCLog'); log.append(li); while (log.children.length > 40) log.firstChild.remove(); log.scrollTop = log.scrollHeight;
-         cardLive(b.textContent, t); salaMsg(b.textContent, t, 'eu');
-  });
+    cardLive(b.textContent, t); salaMsg(b.textContent, t, 'eu');
+  }
   addEventListener('keydown', e => { if (e.key === 'Escape' && !$('mChat').hidden) abrirChat(false); });
   pg.addEventListener('pointerup', solta); pg.addEventListener('pointercancel', solta);
   pg.addEventListener('dblclick', e => e.preventDefault());
