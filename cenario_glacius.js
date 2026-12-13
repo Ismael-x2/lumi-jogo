@@ -20,14 +20,19 @@
   const pct = (v, t) => (v / t * 100).toFixed(4) + '%';
   const n2 = i => String(i).padStart(2, '0');
   let raiz = null, quadro = null, ativo = false, anims = [], cache = [], naTela = true, io = null, timers = [];
+  // o fundo, os primeiros quadros e as luzes começam a carregar assim que o jogo abre: já estão prontos quando o personagem nasce em Glacius
+  const FUNDO = A + 'cenario_vertical.png', PRE = [];
+  function preCarregar(src) { const i = new Image(); i.decoding = 'async'; i.src = src; PRE.push(i); return (i.decode ? i.decode() : new Promise((ok, erro) => { i.onload = ok; i.onerror = erro; })).catch(() => {}); }
+  const fundoPronto = preCarregar(FUNDO);
+  fundoPronto.then(() => { for (const c of SEQ) for (let k = 0; k < 2; k++) preCarregar(A + `${c.id}/frame_${n2(k + 1)}.png`); for (const l of LUZES) preCarregar(A + `luzes/${l[0]}.png`); });
 
   function caixa([x, y], [w, h]) { const d = document.createElement('div'); d.style.cssText = `position:absolute;left:${pct(x, W0)};top:${pct(y, H0)};width:${pct(w, W0)};height:${pct(h, H0)}`; return d; }
   function img(src) { const i = document.createElement('img'); i.alt = ''; i.decoding = 'async'; i.draggable = false; i.src = src; i.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block'; return i; }
-  function medir() { // contain: cenário inteiro visível, sem cortar nem esticar
+  function medir() { // cover: cenário preenche a tela inteira (sem faixas), sem esticar; preso embaixo para o chão ficar no lugar
     if (!raiz || !quadro) return;
-    const a = raiz.clientWidth, b = raiz.clientHeight, s = Math.min(a / W0, b / H0);
+    const a = raiz.clientWidth, b = raiz.clientHeight, s = Math.max(a / W0, b / H0);
     quadro.style.width = (W0 * s).toFixed(1) + 'px'; quadro.style.height = (H0 * s).toFixed(1) + 'px';
-    quadro.style.left = ((a - W0 * s) / 2).toFixed(1) + 'px'; quadro.style.top = ((b - H0 * s) / 2).toFixed(1) + 'px';
+    quadro.style.left = ((a - W0 * s) / 2).toFixed(1) + 'px'; quadro.style.top = (b - H0 * s).toFixed(1) + 'px';
   }
   // quadros com interpolação usando só 2 imagens na tela (pouca memória): o próximo quadro aparece de 0 a 1 por cima
   // do atual (opacidade na GPU); ao terminar, trocam de papel e a de baixo recebe o quadro seguinte já carregado
@@ -67,11 +72,18 @@
     const pg = document.getElementById('pg-mundo'), ref = document.getElementById('mDecoSvg') || document.getElementById('mSky');
     if (!pg || !ref) return false;
     raiz = document.createElement('div'); raiz.id = 'mCenario'; raiz.setAttribute('aria-hidden', 'true');
-    raiz.style.cssText = `position:absolute;inset:0;overflow:hidden;pointer-events:none;contain:strict;background:${MARGEM}`;
+    raiz.style.cssText = `position:absolute;inset:0;overflow:hidden;pointer-events:none;contain:strict;background:${MARGEM};opacity:0;transition:opacity .25s`;
     quadro = document.createElement('div'); quadro.style.cssText = 'position:absolute';
-    quadro.append(img(A + 'cenario_vertical.png')); raiz.append(quadro);
+    quadro.append(img(FUNDO)); raiz.append(quadro);
     ref.after(raiz); // acima do céu desenhado, abaixo da neve, objetos e personagens
-    medir(); SEQ.forEach(sequencia); LUZES.forEach(luz);
+    medir();
+    const esta = raiz;
+    fundoPronto.then(() => { // só aparece com o fundo já carregado: nada de tela escura enquanto a imagem chega
+      if (!ativo || raiz !== esta) return;
+      medir(); raiz.style.opacity = '1';
+      setTimeout(() => { if (raiz === esta) svgsDoCeu(false); }, 260);
+      SEQ.forEach(sequencia); LUZES.forEach(luz);
+    });
     if ('IntersectionObserver' in window) { io = new IntersectionObserver(es => { naTela = es[es.length - 1].isIntersecting; for (const a of anims) naTela ? a.play() : a.pause(); }); io.observe(raiz); }
     return true;
   }
@@ -83,9 +95,8 @@
     if (quer === ativo) return;
     if (!quer) return desmontar();
     ativo = true; if (!montar()) { ativo = false; return; }
-    svgsDoCeu(false);
   }
   addEventListener('resize', medir);
   addEventListener('orientationchange', medir);
-  window.LumiCenarioGlacius = { planeta };
+  window.LumiCenarioGlacius = { planeta, pronto: id => id === PLANETA ? fundoPronto : Promise.resolve() };
 })();

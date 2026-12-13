@@ -28,7 +28,7 @@
   .neve-boneco[hidden]{display:none}
   .neve-alvo{position:absolute;inset:0;pointer-events:none}.neve-alvo>svg{width:100%;height:100%;display:block;overflow:visible}
   .neve-sombra{position:absolute;left:50%;bottom:-1.5%;width:52%;height:5%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(#000c,#0000 70%);opacity:.7;pointer-events:none}
-  .neve-tag{position:absolute;left:50%;top:calc(100% + 10px);transform:translateX(-50%);padding:5px 14px;border-radius:99px;background:#ffffff1c;border:1px solid #ffffff45;color:#fff;font:700 14px Rubik,system-ui,sans-serif;white-space:nowrap;text-shadow:0 1px 6px #000a;pointer-events:none}
+  .neve-tag{position:absolute;left:50%;top:calc(100% + 3px);transform:translateX(-50%);padding:3px 12px;border-radius:99px;background:#ffffff1c;border:1px solid #ffffff45;color:#fff;font:700 12.5px Rubik,system-ui,sans-serif;white-space:nowrap;text-shadow:0 1px 6px #000a;pointer-events:none}
   @keyframes neveToast{0%{opacity:0;transform:translate(-50%,8px)}12%{opacity:1;transform:translate(-50%,0)}85%{opacity:1}100%{opacity:0}}
   @keyframes neveBlob{from{transform:translate(-50%,-50%) scale(.4);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
   @media (prefers-reduced-motion:reduce){.neve-blob{animation:none}}`;

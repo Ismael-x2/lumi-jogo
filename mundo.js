@@ -250,6 +250,8 @@
     const h = $('mHero'), sh = $('mShadow');
     h.getAnimations().forEach(a => a.cancel()); sh.getAnimations().forEach(a => a.cancel());
     h.style.opacity = 0;
+    // espera o cenário do planeta carregar antes do feixe descer (no máximo 3 s)
+    await Promise.race([window.LumiCenarioGlacius && LumiCenarioGlacius.pronto ? LumiCenarioGlacius.pronto(atual.id) : null, new Promise(r => setTimeout(r, 3000))]);
     await abrirFeixe(true);
     const y = alto();
     anim(sh, [{ opacity: 0, transform: 'translateX(-50%) scale(.15)' }, { opacity: .75, transform: 'translateX(-50%) scale(1)' }], { duration: 1900, easing: 'cubic-bezier(.3,.1,.25,1)' });
@@ -341,10 +343,8 @@
   const TIPO = { lumi: 'Natal', glacius: 'Congelado', ignea: 'Vulcânico', verdalia: 'Natureza', prisao: 'Prisão', abismo: 'Sombrio' };
   let nexus = null;
   function efeitoAvatar(on) {
-    const h = $('mHero'); h.querySelector('.nx-fx')?.remove(); if (!on) return;
-    const im = document.createElement('img'); im.className = 'nx-fx'; im.src = 'nexus/assets/efeito_teletransporte.png'; im.alt = '';
-    im.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen';
-    h.append(im); if (!RM.matches) im.animate([{ opacity: 0, filter: 'brightness(1)' }, { opacity: 1, filter: 'brightness(1.6)' }, { opacity: .8, filter: 'brightness(1.2)' }], { duration: 900, iterations: Infinity, direction: 'alternate' });
+    // o arco de teletransporte em volta do personagem foi retirado; a viagem usa só o feixe e o salto de estrelas
+    $('mHero').querySelector('.nx-fx')?.remove();
   }
   function iniciarNexus() {
     if (nexus || typeof window.createNexus !== 'function') return !!nexus;
@@ -658,6 +658,22 @@
   function digitando(on) { clearTimeout(digT); $('mDig').classList.toggle('on', on && !deitado); if (on) digT = setTimeout(() => $('mDig').classList.remove('on'), 900); }
   $('mCIn').addEventListener('input', () => digitando(!!$('mCIn').value.trim()));
   $('mCIn').addEventListener('blur', () => digitando(false));
+  // teclado aberto: o mundo mantém a altura de antes (o cenário não encolhe nem corta); só a caixa do chat sobe acima do teclado
+  let altTravada = 0, solTrava = 0;
+  function ajustarChat() {
+    if (!altTravada) return;
+    const vv = window.visualViewport, vis = vv ? vv.height + vv.offsetTop : innerHeight;
+    $('mChat').style.bottom = Math.max(0, Math.round(altTravada - vis)) + 'px';
+  }
+  function travarAltura(on) {
+    clearTimeout(solTrava);
+    if (on) { if (!altTravada) { altTravada = pg.clientHeight; pg.style.bottom = 'auto'; pg.style.height = altTravada + 'px'; } ajustarChat(); return; }
+    solTrava = setTimeout(() => { altTravada = 0; pg.style.bottom = ''; pg.style.height = ''; $('mChat').style.bottom = ''; }, 400); // espera o teclado fechar
+  }
+  $('mCIn').addEventListener('focus', () => travarAltura(true));
+  $('mCIn').addEventListener('blur', () => travarAltura(false));
+  if (window.visualViewport) { visualViewport.addEventListener('resize', ajustarChat); visualViewport.addEventListener('scroll', ajustarChat); }
+  addEventListener('resize', ajustarChat);
   function abrirChat(on) { $('mChat').hidden = !on; $('mBar').hidden = on; if (on) $('mCIn').focus({ preventScroll: true }); else digitando(false); }
   $('mChatBtn').onclick = () => abrirChat(true);
   $('mChatX').onclick = () => abrirChat(false);
