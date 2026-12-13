@@ -180,6 +180,7 @@
     const temCN = atual.id !== 'prisao';
     if (window.LumiFlocos) LumiFlocos.planeta(atual.id); // neve caindo no planeta de neve
     if (window.LumiCenarioGlacius) LumiCenarioGlacius.planeta(atual.id); // cenário animado do planeta de inverno
+    if (window.LumiCenarioVerdalia) LumiCenarioVerdalia.planeta(atual.id); // cenário animado da floresta (Verdália)
     const ebo = $('mBoneco');
     if (ebo) { if (temCN && !boneco && window.LumiNeve && LumiNeve.boneco) boneco = LumiNeve.boneco(ebo); if (boneco) boneco.garantir(); ebo.hidden = !temCN || !boneco; if (temCN) posX(ebo, W / 2 + BONECO.wx * W - CAM); }
     const emo = $('mMorro');
