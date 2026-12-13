@@ -758,7 +758,7 @@ const FX={
 // poses da base v2 (pacote personagem_v2_tres_poses_individuais): trocam só pernas e tronco; cabeça e pés são os da v2.
 // Só valem com o corpo sem itens: as roupas atuais não têm versão para essas poses, então não são deformadas.
 const BPOSE_NEUTRA='pose_neutra_v2_001';
-const BPOSES=[{id:BPOSE_NEUTRA,nome:'Neutra',dir:null},{id:'pose_duas_maos_bolso_001',nome:'Mãos no bolso',dir:'duas_maos_bolso'},{id:'pose_uma_mao_bolso_001',nome:'Uma mão no bolso',dir:'uma_mao_bolso'},{id:'pose_maos_atras_001',nome:'Mãos atrás',dir:'maos_atras',corpo:true}];
+const BPOSES=[{id:BPOSE_NEUTRA,nome:'Neutra',dir:null},{id:'pose_duas_maos_bolso_001',nome:'Mãos no bolso',dir:'duas_maos_bolso',corpo:true},{id:'pose_uma_mao_bolso_001',nome:'Uma mão no bolso',dir:'uma_mao_bolso',corpo:true},{id:'pose_maos_atras_001',nome:'Mãos atrás',dir:'maos_atras',corpo:true}];
 let BPOSE=BPOSE_NEUTRA;
 const bposeArq=(id,k)=>{const b=BPOSES.find(x=>x.id===id);return b&&b.dir&&(k==='pernas'||k==='tronco')?`base_v2/poses/${b.dir}/${k}.png`:`base_v2/base_v2_${k}.png`};
 // pose entregue como corpo inteiro (um PNG no mesmo canvas 1128x1394): desenha só ela, sem empilhar peças da base.
