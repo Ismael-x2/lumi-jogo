@@ -1288,10 +1288,11 @@ window.__arm={
  abrirLoja(skinId){const j=Math.max(0,COLS.findIndex(c=>c.id===skinId));go('roupas');openVault();vgo(j,false);requestAnimationFrame(()=>scrollTo(0,0))},heroi(){const sv=SAVED&&Array.isArray(SAVED.worn)?SAVED:null;
  const set=sv?normalize(new Set(sv.worn.filter(id=>BY[id]))):new Set();
  const kb=BPOSE,ks=V4S;BPOSE=sv&&BPOSES.some(b=>b.id===sv.basePose)?sv.basePose:BPOSE_NEUTRA;V4S=sv?(sv.v4||(sv.v3Skin?{setId:sv.v3Skin,equipped:{}}:null)):null;try{return withPoses(sv?sv.poses:{},()=>figure(set,'Seu personagem'))}finally{BPOSE=kb;V4S=ks}},
- // visuais do carrossel da criação: corpo base nas poses aprovadas + conjuntos do corpo novo liberados (Guardião só no ambiente de teste)
- looksIniciais(){const L=L4(),out=BPOSES.map(b=>({id:'base:'+b.id,nome:'Básico · '+b.nome,visual:{itens:[],pose:b.id}}));
+ // visuais do carrossel da criação: só skins completas, na pose do personagem base (neutra); sem skin liberada, o corpo base na mesma pose (Guardião só no ambiente de teste)
+ looksIniciais(){const L=L4(),out=[];
   if(L&&v4Itens().length){const set=L.cfg&&L.cfg.legacySet&&L.cfg.legacySet.id||'skin_guardiao_azul_001';
-   for(const b of BPOSES){try{L.V.checkState(v4Estado(b.id,{setId:set,equipped:{}}),L.cat,v4Posse(),v4Opts());out.push({id:'set:'+b.id,nome:'Guardião Azul · '+b.nome,visual:{itens:[set],pose:b.id}})}catch(e){}}}
+   try{L.V.checkState(v4Estado(BPOSE_NEUTRA,{setId:set,equipped:{}}),L.cat,v4Posse(),v4Opts());out.push({id:'set:'+BPOSE_NEUTRA,nome:'Guardião Azul',visual:{itens:[set],pose:BPOSE_NEUTRA}})}catch(e){}}
+  if(!out.length)out.push({id:'base:'+BPOSE_NEUTRA,nome:'Básico',visual:{itens:[],pose:BPOSE_NEUTRA}});
   return out.map(l=>({...l,svg:this.figuraV4(l.visual,'')}))},
  // o visual escolhido na criação vira a aparência salva (nasce com ele)
  salvarLookInicial(vis){const s=(vis.itens||[]).find(x=>x.startsWith('skin_')),pose=BPOSES.some(b=>b.id===vis.pose)?vis.pose:BPOSE_NEUTRA;

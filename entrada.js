@@ -52,7 +52,8 @@
   const $ = s => el.querySelector(s);
 
   async function api(corpo, jwt) {
-    const r = await fetch(cfg.url + '/functions/v1/lumi-acesso', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: cfg.chave, ...(jwt ? { Authorization: 'Bearer ' + jwt } : {}) }, body: JSON.stringify(corpo) });
+    // na prévia do artifact (claude.ai) o navegador bloqueia conexões com outros servidores: o Supabase só responde no site publicado
+    const r = await fetch(cfg.url + '/functions/v1/lumi-acesso', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: cfg.chave, ...(jwt ? { Authorization: 'Bearer ' + jwt } : {}) }, body: JSON.stringify(corpo) }).catch(() => { throw new Error(/claude\.ai|claudeusercontent/.test(location.hostname + document.referrer) ? 'A prévia do Claude não deixa o jogo falar com o servidor. Crie o personagem no site do jogo (lumi-jogo.netlify.app).' : 'Sem conexão com o servidor. Confira a internet e tente de novo.'); });
     let d = {}; try { d = await r.json(); } catch (e) {}
     if (!r.ok || d.erro) throw new Error(d.erro || 'Sem conexão com o servidor. Tente de novo.');
     return d;
