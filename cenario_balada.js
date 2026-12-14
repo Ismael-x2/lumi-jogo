@@ -195,7 +195,7 @@
 <div class="bn-lin" style="margin-top:6px"><button id="bnGerRemover">Remover DJ</button><button id="bnGerPainel" hidden>Painel de música</button></div><p class="bn-err" id="bnGerErro" role="alert"></p>`;
     const p = document.createElement('dialog'); p.className = 'bn-dlg'; p.id = 'bnPainel';
     p.innerHTML = `<button class="bn-x" data-fecha aria-label="Fechar">✕</button><h2>Painel do DJ</h2><p id="bnPSit" role="status"></p>
-<div class="bn-lin"><button id="bnPalco" aria-pressed="false">Subir ao palco</button></div>
+<div class="bn-lin"><button id="bnPalco" aria-pressed="false">Subir ao palco</button><button id="bnGerirAbre" hidden>Gerenciar DJ</button></div>
 <h3>Músicas (catálogo autorizado)</h3><div class="bn-faixas" id="bnFaixas"></div>
 <div class="bn-lin" style="margin-top:6px"><button id="bnAnt">⏮</button><button id="bnTocar">▶ Tocar</button><button id="bnProx">⏭</button></div>
 <label><p>Posição</p><input type="range" id="bnPos" min="0" max="1000" value="0" aria-label="Posição da faixa"></label>
@@ -213,7 +213,9 @@
     $('bnGerSetar').onclick = acao('bnGerErro', () => { const n = $('bnGerNome').value.trim(); if (!n) throw new Error('Digite o @usuário do jogador.'); return LUMI_BALADA.dj(PLANETA, n); });
     $('bnGerRemover').onclick = acao('bnGerErro', () => LUMI_BALADA.dj(PLANETA, ''));
     $('bnGerPainel').onclick = () => { g.close(); abrirPainel(); };
-    $('bnPalco').onclick = acao('bnPErro', () => { palco = !palco; return LUMI_BALADA.presenca(PLANETA, palco, visualDJ()); });
+    // dono que ainda não é o DJ: vira o DJ e sobe ao palco num toque
+    $('bnPalco').onclick = acao('bnPErro', async () => { if (!est.sou_dj) { if (!est.dono) throw new Error('Só o DJ sobe ao palco.'); await LUMI_BALADA.dj(PLANETA, '!eu'); palco = true; } else palco = !palco; return LUMI_BALADA.presenca(PLANETA, palco, visualDJ()); });
+    $('bnGerirAbre').onclick = () => { $('bnPainel').close(); $('bnGerErro').textContent = ''; uiGerir(); $('bnGerir').showModal(); };
     $('bnFaixas').onclick = e => { const b = e.target.closest('[data-faixa]'); if (b) acao('bnPErro', () => LUMI_BALADA.mesa(PLANETA, 'faixa', { faixa: b.dataset.faixa }))(); };
     $('bnTocar').onclick = acao('bnPErro', () => LUMI_BALADA.mesa(PLANETA, est && est.tocando ? 'pausar' : 'tocar'));
     const pular = d => acao('bnPErro', () => { const fx = est.faixas || []; if (!fx.length) throw new Error('Catálogo vazio.'); const i = fx.findIndex(f => est.faixa && f.id === est.faixa.id); return LUMI_BALADA.mesa(PLANETA, 'faixa', { faixa: fx[((i < 0 ? 0 : i + d) % fx.length + fx.length) % fx.length].id }); });
@@ -232,8 +234,9 @@
   function uiPainel() {
     if (!$('bnPainel') || !est) return;
     const f = est.faixa, pode = !!est.pode;
-    $('bnPSit').textContent = (pode ? 'Você é o DJ desta balada.' : 'Painel indisponível: entre na balada como DJ.') + (f ? ` Tocando: ${f.nome}${est.tocando ? '' : ' (pausa)'}.` : ' Nenhuma faixa.');
-    palco = !!est.dj_palco; $('bnPalco').textContent = palco ? 'Descer do palco' : 'Subir ao palco'; $('bnPalco').setAttribute('aria-pressed', String(palco));
+    $('bnPSit').textContent = (est.sou_dj ? 'Você é o DJ desta balada.' : est.dono ? `Você é o dono: a mesa é sua também.${est.dj ? ' DJ: @' + est.dj + '.' : ''}` : 'Painel indisponível: entre na balada como DJ.') + (f ? ` Tocando: ${f.nome}${est.tocando ? '' : ' (pausa)'}.` : ' Nenhuma faixa.');
+    palco = !!(est.sou_dj && est.dj_palco); $('bnPalco').textContent = !est.sou_dj ? 'Ser o DJ e subir ao palco' : palco ? 'Descer do palco' : 'Subir ao palco'; $('bnPalco').setAttribute('aria-pressed', String(palco));
+    $('bnGerirAbre').hidden = !est.dono;
     const fx = est.faixas || [], box = $('bnFaixas');
     const chave = JSON.stringify(fx.map(x => x.id)) + (f ? f.id : '');
     if (box.dataset.k !== chave) { box.dataset.k = chave; box.replaceChildren(...(fx.length ? fx.map(x => { const b = document.createElement('button'); b.dataset.faixa = x.id; b.textContent = '♪ ' + x.nome; b.setAttribute('aria-pressed', String(!!f && f.id === x.id)); return b; }) : [Object.assign(document.createElement('p'), { textContent: 'Catálogo vazio.' })])); }
@@ -241,7 +244,7 @@
     if (document.activeElement !== $('bnPos')) $('bnPos').value = f ? Math.round(posAlvo() / f.duracao * 1000) : 0;
     for (const b of document.querySelectorAll('[data-efeito]')) b.setAttribute('aria-pressed', String(b.dataset.efeito === est.efeito));
     for (const b of document.querySelectorAll('[data-ritmo]')) b.setAttribute('aria-pressed', String(!!est.ativa && b.dataset.ritmo === est.ritmo));
-    for (const b of $('bnPainel').querySelectorAll('button:not([data-fecha])')) b.disabled = !pode;
+    for (const b of $('bnPainel').querySelectorAll('button:not([data-fecha]):not(#bnGerirAbre)')) b.disabled = !pode;
     $('bnPos').disabled = !pode || !f; $('bnParar').disabled = !pode || !est.ativa;
   }
   function uiGerir() {
@@ -252,10 +255,10 @@
   function uiMesa() {
     if (!mesaBtn) return;
     const pode = !!(ativo && est && (est.dono || est.sou_dj));
-    mesaBtn.hidden = !pode; mesaBtn.querySelector('span').textContent = est && est.dono ? 'Administrar mesa' : 'Painel de música';
+    mesaBtn.hidden = !pode; mesaBtn.querySelector('span').textContent = 'Mesa do DJ';
     if (!pode) { for (const id of ['bnGerir', 'bnPainel']) if ($(id) && $(id).open) $(id).close(); return; }
     if (!est.dono && $('bnGerir') && $('bnGerir').open) $('bnGerir').close();
-    if (!est.sou_dj && $('bnPainel') && $('bnPainel').open) $('bnPainel').close(); // DJ trocado/removido: acesso revogado na hora
+    if (!est.sou_dj && !est.dono && $('bnPainel') && $('bnPainel').open) $('bnPainel').close(); // DJ trocado/removido: acesso revogado na hora
     uiGerir(); uiPainel();
   }
 
@@ -296,7 +299,7 @@
     fundoImg.addEventListener('load', medir, { once: true });
     // mesa: botão só para dono/DJ, acima dos personagens e abaixo do chat
     mesaBtn = document.createElement('button'); mesaBtn.className = 'bn-mesa'; mesaBtn.type = 'button'; mesaBtn.hidden = true; mesaBtn.setAttribute('aria-label', 'Mesa de DJ'); mesaBtn.innerHTML = '<span></span>';
-    mesaBtn.onclick = e => { e.stopPropagation(); if (!est) return; if (est.dono) { $('bnGerErro').textContent = ''; uiGerir(); $('bnGerir').showModal(); } else if (est.sou_dj) abrirPainel(); };
+    mesaBtn.onclick = e => { e.stopPropagation(); if (est && (est.dono || est.sou_dj)) abrirPainel(); }; // dono e DJ abrem direto o painel
     somBtn = document.createElement('button'); somBtn.className = 'bn-som'; somBtn.type = 'button'; somBtn.hidden = true;
     somBtn.onclick = e => { e.stopPropagation(); if (!somLigado) ligarSom(); else { uiSom(); $('bnSom').showModal(); } };
     const sala = $('mSala'); pg.insertBefore(mesaBtn, sala || null); pg.append(somBtn);

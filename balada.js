@@ -108,10 +108,10 @@
     if (!B || !B.pronto() || !M || $('pg-mundo').hidden) { est = null; parar(); ui(); return; }
     planeta = M.planeta; const p = planeta;
     try {
-      const C = window.LumiCenarioBalada, dj = p === NOTURNA && est && est.sou_dj && C;
+      const C = window.LumiCenarioBalada, dj = p === NOTURNA && est && (est.sou_dj || est.dono) && C; // DJ e dono mandam presença
       const t0 = Date.now(), r = dj ? await B.presenca(p, C.presencaDJ().palco, C.presencaDJ().visual) : await B.estado(p), t1 = Date.now();
       if (p !== (window.MUNDO && MUNDO.planeta)) return; // trocou de planeta no meio
-      if (p === NOTURNA && r.sou_dj && !(est && est.sou_dj)) return receber(p, r, r.agora_ms - (t0 + t1) / 2, true); // virou DJ: já manda presença
+      if (p === NOTURNA && (r.sou_dj || r.dono) && !(est && (est.sou_dj || est.dono))) return receber(p, r, r.agora_ms - (t0 + t1) / 2, true); // virou DJ: já manda presença
       receber(p, r, r.agora_ms - (t0 + t1) / 2);
     } catch (e) { est = null; ui(); aplicar(); }
   }
@@ -119,7 +119,7 @@
   function receber(p, r, off, deNovo) {
     if (revPlaneta === p && typeof r.revisao === 'number' && r.revisao < revisao && est && est.dj === r.dj) return;
     revPlaneta = p; revisao = typeof r.revisao === 'number' ? r.revisao : -1;
-    offset = off; est = r; ultimoDj = p === NOTURNA && r.sou_dj;
+    offset = off; est = r; ultimoDj = p === NOTURNA && (r.sou_dj || r.dono);
     dispatchEvent(new CustomEvent('lumi-balada-estado', { detail: { planeta: p, est: r, offset } }));
     ui(); aplicar(); if (deNovo) atualizar();
   }
