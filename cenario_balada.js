@@ -117,15 +117,48 @@
   const retomar = () => { if (!ativo) return; if (RM.matches) { ultimoMs = 0; pintar(performance.now()); return; } if (!raf && naTela && !document.hidden) { ultimoMs = 0; raf = requestAnimationFrame(loop); } };
 
   // ---------- DJ no palco (avatar real equipado: o meu, ou o visual público do DJ salvo pelo servidor)
+  // teletransporte pista <-> mesa (o meu personagem): some num feixe de luz num lugar e aparece no outro
+  let euPalco = null, tpVez = 0, tpAndando = false, palcoVis = false; // palcoVis: visitante na mesa, vale também depois de voltar à festa ao vivo
+  function feixeTp(el) {
+    const pg = $('pg-mundo'); if (!el || !pg) return;
+    const r = el.getBoundingClientRect(), b = pg.getBoundingClientRect(); if (!r.width || !r.height) return;
+    const f = document.createElement('div'); f.className = 'bn-tp'; f.setAttribute('aria-hidden', 'true');
+    Object.assign(f.style, { left: (r.left - b.left + r.width / 2).toFixed(1) + 'px', top: (r.top - b.top - r.height * .12).toFixed(1) + 'px', width: Math.max(36, r.width * .42).toFixed(1) + 'px', height: (r.height * 1.12).toFixed(1) + 'px' });
+    for (let i = 0; i < 12; i++) { const p = document.createElement('i'); p.style.left = (10 + Math.random() * 80).toFixed(1) + '%'; p.style.animationDelay = (Math.random() * .5).toFixed(2) + 's'; f.append(p); }
+    pg.insertBefore(f, $('mSala') || null);
+    f.animate([{ opacity: 0, transform: 'translateX(-50%) scaleY(0)' }, { opacity: 1, transform: 'translateX(-50%) scaleY(1)', offset: .35 }, { opacity: 1, transform: 'translateX(-50%) scaleY(1)', offset: .7 }, { opacity: 0, transform: 'translateX(-50%) scaleX(.15) scaleY(1)' }], { duration: 1150, easing: 'ease-in-out', fill: 'forwards' }).finished.catch(() => {}).then(() => f.remove());
+  }
+  function tpSai(el) {
+    feixeTp(el);
+    const a = el.animate([{ opacity: 1, filter: 'brightness(1)' }, { opacity: 1, filter: 'brightness(2.6) saturate(.4)', offset: .45 }, { opacity: 0, filter: 'brightness(4) saturate(.2) blur(3px)' }], { duration: 650, easing: 'ease-in', fill: 'forwards' });
+    return a.finished.catch(() => {}).then(() => a);
+  }
+  function tpEntra(el) {
+    el.style.opacity = ''; feixeTp(el);
+    el.animate([{ opacity: 0, filter: 'brightness(4) saturate(.2) blur(3px)' }, { opacity: 1, filter: 'brightness(2.2) saturate(.6)', offset: .5 }, { opacity: 1, filter: 'brightness(1)' }], { duration: 700, easing: 'ease-out' });
+  }
   function desenharDJ() {
     if (!djEl) return;
-    const no = est && est.dj_palco, eu = no && est.sou_dj;
+    const fixo = !local && palcoVis && visitante(); // voltou à festa ao vivo: só a tela muda, o personagem continua na mesa
+    const no = fixo || (est && est.dj_palco), eu = fixo || (no && est && est.sou_dj);
     const chave = no ? (eu ? 'eu:' + JSON.stringify(window.__arm && __arm.danca ? __arm.danca() : null) : 'dj:' + JSON.stringify(est.dj_visual) + est.dj) : '';
-    document.getElementById('pg-mundo').classList.toggle('bal-dj-palco', !!eu);
-    if (chave === djChave) return; djChave = chave;
-    if (!no || !window.__arm) { djEl.innerHTML = ''; return; }
-    djEl.innerHTML = eu ? __arm.heroi() : (__arm.figuraV4 ? __arm.figuraV4(est.dj_visual, est.dj) : __arm.figura([], est.dj));
-    const sv = djEl.querySelector('svg'); if (sv) { sv.setAttribute('width', DJ.w); sv.setAttribute('height', DJ.h); sv.querySelector('ellipse')?.remove(); }
+    const souEu = !!eu, pg = $('pg-mundo'), heroi = $('mHero');
+    const tp = euPalco !== null && souEu !== euPalco && !!heroi && !RM.matches; euPalco = souEu;
+    const pinta = () => {
+      if (!djEl || chave === djChave) return; djChave = chave;
+      if (!no || !window.__arm) { djEl.innerHTML = ''; return; }
+      djEl.innerHTML = eu ? __arm.heroi() : (__arm.figuraV4 ? __arm.figuraV4(est.dj_visual, est.dj) : __arm.figura([], est.dj));
+      const sv = djEl.querySelector('svg'); if (sv) { sv.setAttribute('width', DJ.w); sv.setAttribute('height', DJ.h); sv.querySelector('ellipse')?.remove(); }
+    };
+    if (!tp) { if (!tpAndando) pg.classList.toggle('bal-dj-palco', souEu); pinta(); return; }
+    const vez = ++tpVez, fim = () => { if (vez === tpVez) tpAndando = false; }; tpAndando = true;
+    if (souEu) { // sobe: some da pista e aparece atrás da mesa
+      pinta(); djEl.style.opacity = '0';
+      tpSai(heroi).then(a => { if (vez === tpVez && djEl) { pg.classList.add('bal-dj-palco'); tpEntra(djEl); } a.cancel(); fim(); });
+    } else { // desce: some da mesa e volta à pista
+      const d = djEl;
+      tpSai(d).then(a => { if (vez === tpVez && djEl === d) { pinta(); pg.classList.remove('bal-dj-palco'); tpEntra(heroi); } a.cancel(); d.style.opacity = ''; fim(); });
+    }
   }
   function desenharTelao() {
     if (!telao) return;
@@ -174,6 +207,11 @@
     if ($('bnCss')) return;
     const st = document.createElement('style'); st.id = 'bnCss';
     st.textContent = `#pg-mundo.bal-dj-palco #mStage{visibility:hidden}
+.bn-tp{position:absolute;z-index:6;pointer-events:none;transform:translateX(-50%);transform-origin:50% 100%;border-radius:999px 999px 40% 40%;background:linear-gradient(to top,#fff,#ffc6f5e6 12%,#ff6ae699 45%,#79faff44 80%,transparent);box-shadow:0 0 28px #ff6ae6aa,0 0 70px #79faff66;mix-blend-mode:screen}
+.bn-tp::after{content:"";position:absolute;left:50%;bottom:-6%;width:170%;height:12%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,#fff,#ff6ae6aa 55%,transparent)}
+.bn-tp i{position:absolute;bottom:0;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 6px #79faff;opacity:0;animation:bnTpSobe .8s ease-out forwards}
+@keyframes bnTpSobe{0%{bottom:0;opacity:0}20%{opacity:1}100%{bottom:100%;opacity:0}}
+@media (prefers-reduced-motion:reduce){.bn-tp{display:none}}
 .bn-mesa{position:absolute;z-index:6;background:transparent;border:0;border-radius:14px;cursor:pointer;padding:0}.bn-mesa:focus-visible{outline:2px solid #79faff}.bn-mesa[hidden]{display:none}
 .bn-mesa span{position:absolute;left:50%;bottom:-6px;transform:translate(-50%,100%);white-space:nowrap;background:#190e35dd;border:1px solid #d77fff;border-radius:99px;padding:4px 10px;color:#fff;font:600 12px/1.2 system-ui}
 .bn-telao{position:absolute;left:470px;top:858px;transform:translateX(-50%);max-width:640px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:10px 22px;border-radius:99px;background:#140a2bcc;border:2px solid #d77fff;color:#fff;font:700 26px/1.2 system-ui;text-shadow:0 0 10px #ff5fe0}.bn-telao[hidden]{display:none}
@@ -214,7 +252,7 @@
     $('bnGerRemover').onclick = acao('bnGerErro', () => LUMI_BALADA.dj(PLANETA, ''));
     $('bnGerPainel').onclick = () => { g.close(); abrirPainel(); };
     // dono que ainda não é o DJ: vira o DJ e sobe ao palco num toque
-    $('bnPalco').onclick = acao('bnPErro', async () => { if (local) { palco = !palco; return localMuda({ dj_palco: palco }); } if (!est.sou_dj) { if (!est.dono) throw new Error('Só o DJ sobe ao palco.'); await LUMI_BALADA.dj(PLANETA, '!eu'); palco = true; } else palco = !palco; return LUMI_BALADA.presenca(PLANETA, palco, visualDJ()); });
+    $('bnPalco').onclick = acao('bnPErro', async () => { if (local) { palco = palcoVis = !palco; return localMuda({ dj_palco: palco }); } if (!est.sou_dj) { if (!est.dono) throw new Error('Só o DJ sobe ao palco.'); await LUMI_BALADA.dj(PLANETA, '!eu'); palco = true; } else palco = !palco; return LUMI_BALADA.presenca(PLANETA, palco, visualDJ()); });
     $('bnAoVivo').onclick = () => { $('bnPainel').close(); sairLocal(); };
     $('bnGerirAbre').onclick = () => { $('bnPainel').close(); $('bnGerErro').textContent = ''; uiGerir(); $('bnGerir').showModal(); };
     $('bnFaixas').onclick = e => { const b = e.target.closest('[data-faixa]'); if (b) acao('bnPErro', () => M.mesa('faixa', { faixa: b.dataset.faixa }))(); };
@@ -276,11 +314,11 @@
   function entrarLocal() {
     if (local) return; local = true;
     const base = est || {}, fx = base.faixas && base.faixas.length ? base.faixas : [{ id: 'tema_lumi_001', nome: 'Tema do Lumi', arquivo: 'audio/musica_tema_001.wav', duracao: 6.015375, repetir: true }];
-    est = { ...base, dono: false, sou_dj: true, pode: true, dj: 'você', dj_presente: true, dj_palco: false, faixas: fx, efeito: base.efeito || 'festa', ativa: false, confete_ms: null, local: true };
-    palco = false; localMuda({});
+    est = { ...base, dono: false, sou_dj: true, pode: true, dj: 'você', dj_presente: true, dj_palco: palcoVis, faixas: fx, efeito: base.efeito || 'festa', ativa: false, confete_ms: null, local: true };
+    palco = palcoVis; localMuda({});
   }
   function sairLocal() {
-    if (!local) return; local = false; est = null; djChave = '';
+    if (!local) return; local = false; est = null; djChave = null; // força redesenhar: sem isso a mesa vazia não limpava o personagem
     if (window.LUMI_DANCA && LUMI_DANCA.local) LUMI_DANCA.local(null); // volta à festa ao vivo (o estado do servidor chega em seguida)
     if (ativo) { desenharDJ(); desenharTelao(); uiMesa(); sincronizar(); }
   }
@@ -354,6 +392,7 @@
   function desmontar() {
     if (local) { local = false; est = null; if (window.LUMI_DANCA && LUMI_DANCA.local) LUMI_DANCA.local(null); }
     ativo = false; if (raf) cancelAnimationFrame(raf); raf = 0;
+    euPalco = null; tpVez++; tpAndando = false; palcoVis = false; document.querySelectorAll('.bn-tp').forEach(e => e.remove());
     audio.pause(); abafarTema(false); confetes = [];
     if (io) io.disconnect(); io = null; if (ro) ro.disconnect(); ro = null; naTela = true;
     for (const id of ['bnGerir', 'bnPainel', 'bnSom']) if ($(id) && $(id).open) $(id).close();
