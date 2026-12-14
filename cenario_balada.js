@@ -160,12 +160,14 @@
       tpSai(d).then(a => { if (vez === tpVez && djEl === d) { pinta(); pg.classList.remove('bal-dj-palco'); tpEntra(heroi); } a.cancel(); d.style.opacity = ''; fim(); });
     }
   }
+  // telão só com o DJ atrás da mesa: desceu do palco ou saiu da balada, o nome dele e a música somem; voltou, aparecem de novo
   function desenharTelao() {
     if (!telao) return;
-    const dj = est && est.dj, f = est && est.faixa;
-    telao.hidden = !dj;
+    const naMesa = !!(est && est.dj_palco) || (!local && palcoVis && visitante()), dj = est && est.dj, f = est && est.faixa;
+    const mostra = naMesa && !!(dj || local);
+    if (telao.hidden === mostra) { telao.hidden = !mostra; if (mostra && !RM.matches) telao.animate([{ opacity: 0, transform: 'translateX(-50%) scale(.9)' }, { opacity: 1, transform: 'translateX(-50%) scale(1)' }], { duration: 350, easing: 'ease-out' }); }
     // texto como texto (nunca HTML)
-    telao.textContent = dj ? `🎧 ${est.local ? 'Você é o DJ' : 'DJ @' + dj}${f ? ' · ♪ ' + f.nome + (est.tocando ? '' : ' (pausa)') : ''}${est.dj_presente ? '' : ' · fora da pista'}` : '';
+    telao.textContent = mostra ? `🎧 ${local || !dj ? 'Você é o DJ' : 'DJ @' + dj}${f ? ' · ♪ ' + f.nome + (est.tocando ? '' : ' (pausa)') : ''}` : '';
   }
 
   // ---------- som sincronizado pelo relógio do servidor
