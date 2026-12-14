@@ -282,6 +282,17 @@
 
   // baú do tesouro: tempo e prêmio no servidor (um ciclo por jogador)
   window.LUMI_BONECO = { logado: () => !!(sb && eu), estado: (p, s) => rpc('lumi_boneco_estado', { p_planeta: p, p_slot: s }), salvar: (p, s, e) => rpc('lumi_boneco_salvar', { p_planeta: p, p_slot: s, p_estado: e }) };
+  // u.c (moeda comprada): saldo e pacotes vêm do servidor; o Pix é criado pela função lumi-uc-pix e o crédito só pelo webhook
+  window.LUMI_UC = {
+    logado: () => !!(sb && eu),
+    saldo: () => rpc('lumi_uc_saldo'),
+    status: id => rpc('lumi_uc_recarga_status', { p_id: id }),
+    async pix(pacoteId) {
+      const { data, error } = await sb.functions.invoke('lumi-uc-pix', { body: { pacote_id: pacoteId } });
+      if (error) { let m = 'Não deu para gerar o Pix agora.'; try { const j = await error.context.json(); if (j && j.erro) m = j.erro; } catch (e) {} throw new Error(m); }
+      return data;
+    },
+  };
   window.LUMI_NEVE = { logado: () => !!(sb && eu), estado: () => rpc('lumi_neve_estado'), coletar: () => rpc('lumi_neve_coletar'), jogar: () => rpc('lumi_neve_jogar') };
   window.LUMI_FONTE = { logado: () => !!(sb && eu), estado: p => rpc('lumi_fonte_estado', { p_planeta: p }), coletar: p => rpc('lumi_fonte_coletar', { p_planeta: p }) };
   window.LUMI_BAU = { logado: () => !!(sb && eu), estado: () => rpc('lumi_bau_estado'), coletar: () => rpc('lumi_bau_coletar') };
@@ -404,6 +415,7 @@
     try { mostrarProgresso(await rpc('lumi_minha_autoridade')); } catch (e) {}
     window.LUMI_EU = { id: d.user_id, cargo: p.eu };
     window.dispatchEvent(new Event('lumi:conectado'));
+    try { const s = await rpc('lumi_uc_saldo'); if (window.LumiSaldo) LumiSaldo.definir(s.uc); } catch (e) {}
     if ($('drSair')) $('drSair').hidden = false;
     await atualizar();
     clearInterval(poll); poll = setInterval(atualizar, 20000);

@@ -160,6 +160,10 @@ body[data-page=perfil] .tab-handle{display:none}
 .pf-col-it{padding:10px 8px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);text-align:center;display:grid;gap:4px;justify-items:center;box-shadow:0 0 0 1px color-mix(in srgb,var(--c,#a98bff) 35%,transparent)}
 .pf-col-it img,.pf-col-it .ph{width:64px;height:64px;object-fit:contain;display:grid;place-items:center;font-size:34px}.pf-col-it b{font-size:13px}.pf-col-it small{font-size:10px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;color:var(--c)}
 .pf-col-vazia{grid-column:1/-1;padding:18px;border-radius:16px;border:1.5px dashed var(--line);color:var(--mute);text-align:center;font-size:14px}.pf-body .perfil-fig{display:none}
+.rec-pac{display:grid;gap:8px;margin:8px 0}.rec-pac button{display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:0 16px;border-radius:14px;border:2px solid var(--acc);background:var(--accbg);color:var(--ink);font:600 16px/1 inherit;cursor:pointer}.rec-pac button:disabled{opacity:.5;cursor:wait}
+.rec-pix{display:grid;justify-items:center;gap:8px;margin:6px 0}.rec-pix img{border-radius:12px;background:#fff;padding:6px}.rec-val{margin:0;font-weight:700}
+.rec-cola{display:flex;gap:6px;width:100%}.rec-cola input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--panel);color:var(--ink);font-size:13px}
+.rec-aviso{margin:0;color:var(--mute);font-size:14px}.rec-ok{color:#2f9e44;font-weight:700}.rec-msg{margin:6px 0;color:#d9480f;font-size:14px}.rec-nota{margin:8px 0 0;color:var(--mute);font-size:12px}
 .pf-dlg{border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);width:min(92vw,380px);padding:18px}.pf-dlg::backdrop{background:#0a061299}
 .pf-dlg h2{margin:0 0 10px;font-size:20px}.pf-dlg label{display:grid;gap:4px;margin:0 0 10px;font-size:14px;color:var(--mute)}
 .pf-dlg input{font:16px Rubik,sans-serif;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}.pf-row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px}
@@ -518,7 +522,14 @@ body:has(#pg-mundo:not([hidden])) #toast{display:none}
   <div class="pf-row"><button type="button" class="btn" id="pfDlgFoto">Trocar foto</button><button type="button" class="btn" id="pfDlgSemFoto">Usar personagem</button></div>
   <div class="pf-row"><button value="cancel" class="btn" formnovalidate>Cancelar</button><button value="ok" class="btn save" id="pfSalvar">Salvar</button></div></form></dialog>
  <dialog class="pf-est" id="pfEstDlg" aria-labelledby="pfEstTit"><div class="pf-est-top"><button class="pf-ic" id="pfEstX" aria-label="Voltar ao perfil"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div><h2 id="pfEstTit">Autoridades</h2><p id="pfEstSub"></p></div></div><div class="pf-aut-prox" id="pfEstProx" hidden></div><div class="pf-est-lista" id="pfEstLista"></div></dialog>
- <dialog class="pf-dlg" id="pfRecDlg" aria-labelledby="pfRecTit"><form method="dialog"><h2 id="pfRecTit">Recarregar u.c</h2><p style="margin:0 0 6px;color:var(--mute)">A recarga ainda não está disponível. Em breve você poderá adicionar u.c à sua conta por aqui.</p><div class="pf-row"><button class="btn">Fechar</button></div></form></dialog>
+ <dialog class="pf-dlg" id="pfRecDlg" aria-labelledby="pfRecTit"><form method="dialog"><h2 id="pfRecTit">Recarregar u.c</h2>
+  <div id="recPac" class="rec-pac"></div>
+  <div id="recPix" class="rec-pix" hidden><img id="recQr" alt="QR Code do Pix" width="220" height="220"><p class="rec-val" id="recVal"></p>
+   <div class="rec-cola"><input id="recCod" readonly aria-label="Código Pix copia e cola"><button type="button" class="btn" id="recCopiar">Copiar</button></div>
+   <p class="rec-aviso" id="recSit" role="status" aria-live="polite">Aguardando o pagamento…</p></div>
+  <p class="rec-msg" id="recMsg" role="alert" hidden></p>
+  <p class="rec-nota">Pagamento por Pix pelo Mercado Pago. O saldo entra sozinho assim que o banco confirma. u.c não vira fichas.</p>
+  <div class="pf-row"><button class="btn" id="recFechar">Fechar</button></div></form></dialog>
  <script>
  (() => { // saldo do jogador: começa em 0 para quem acabou de entrar; LumiSaldo.definir(n) atualiza menu e perfil
   const $ = id => document.getElementById(id); let v = 0;
@@ -529,7 +540,49 @@ body:has(#pg-mundo:not([hidden])) #toast{display:none}
   }
   window.LumiSaldo = { definir, valor: () => v };
   definir(0);
-  $('pfRecarga').onclick = () => $('pfRecDlg').showModal();
+  // recarga: escolhe o pacote, recebe o Pix (QR + copia e cola) e acompanha até o servidor creditar
+  const brl = c => (c / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  let espera = 0, pend = null;
+  const msg = t => { $('recMsg').textContent = t || ''; $('recMsg').hidden = !t; };
+  function parar() { clearInterval(espera); espera = 0; }
+  async function abrir() {
+    parar(); pend = null; msg(''); $('recPix').hidden = true; $('recPac').hidden = false; $('recPac').innerHTML = '';
+    $('pfRecDlg').showModal();
+    const U = window.LUMI_UC;
+    if (!U || !U.logado()) { msg('Entre na sua conta para recarregar.'); return; }
+    try {
+      const s = await U.saldo(); definir(s.uc);
+      if (!s.pacotes.length) { msg('Nenhum pacote disponível agora.'); return; }
+      for (const p of s.pacotes) {
+        const b = document.createElement('button'); b.type = 'button';
+        const q = document.createElement('span'); q.textContent = p.uc.toLocaleString('pt-BR') + ' u.c';
+        const v = document.createElement('span'); v.textContent = brl(p.preco_centavos);
+        b.append(q, v); b.onclick = () => gerar(p, b); $('recPac').append(b);
+      }
+    } catch (e) { msg(e.message || 'Não deu para carregar os pacotes.'); }
+  }
+  async function gerar(p, b) {
+    msg(''); for (const x of $('recPac').children) x.disabled = true;
+    try {
+      const r = await window.LUMI_UC.pix(p.id); pend = r.recarga_id;
+      $('recPac').hidden = true; $('recPix').hidden = false;
+      $('recQr').hidden = !r.qr_code_base64; if (r.qr_code_base64) $('recQr').src = 'data:image/png;base64,' + r.qr_code_base64;
+      $('recCod').value = r.qr_code; $('recVal').textContent = `${p.uc.toLocaleString('pt-BR')} u.c por ${brl(p.preco_centavos)}`;
+      $('recSit').className = 'rec-aviso'; $('recSit').textContent = 'Aguardando o pagamento… (o Pix vale 30 minutos)';
+      espera = setInterval(conferir, 4000);
+    } catch (e) { msg(e.message); for (const x of $('recPac').children) x.disabled = false; }
+  }
+  async function conferir() {
+    if (!pend || document.hidden) return;
+    try {
+      const s = await window.LUMI_UC.status(pend);
+      if (s.status === 'aprovada') { parar(); definir(s.saldo); $('recSit').className = 'rec-aviso rec-ok'; $('recSit').textContent = `Pagamento confirmado! +${s.uc} u.c na sua conta.`; }
+      else if (s.status !== 'pendente') { parar(); $('recSit').textContent = 'Esse Pix não foi pago (expirou ou foi cancelado). Você pode gerar outro.'; }
+    } catch (e) {}
+  }
+  $('recCopiar').onclick = async () => { try { await navigator.clipboard.writeText($('recCod').value); $('recCopiar').textContent = 'Copiado!'; } catch (e) { $('recCod').select(); } setTimeout(() => { $('recCopiar').textContent = 'Copiar'; }, 1500); };
+  $('pfRecDlg').addEventListener('close', parar);
+  $('pfRecarga').onclick = abrir;
  })();
  </script>
 </div>
