@@ -132,7 +132,7 @@
     const dj = est && est.dj, f = est && est.faixa;
     telao.hidden = !dj;
     // texto como texto (nunca HTML)
-    telao.textContent = dj ? `🎧 DJ @${dj}${f ? ' · ♪ ' + f.nome + (est.tocando ? '' : ' (pausa)') : ''}${est.dj_presente ? '' : ' · fora da pista'}` : '';
+    telao.textContent = dj ? `🎧 ${est.local ? 'Você é o DJ' : 'DJ @' + dj}${f ? ' · ♪ ' + f.nome + (est.tocando ? '' : ' (pausa)') : ''}${est.dj_presente ? '' : ' · fora da pista'}` : '';
   }
 
   // ---------- som sincronizado pelo relógio do servidor
@@ -194,7 +194,7 @@
 <div class="bn-lin"><input type="text" id="bnGerNome" placeholder="@usuário ou nome do jogador" aria-label="Jogador para ser DJ" autocomplete="off"><button id="bnGerSetar">Setar DJ</button></div>
 <div class="bn-lin" style="margin-top:6px"><button id="bnGerRemover">Remover DJ</button><button id="bnGerPainel" hidden>Painel de música</button></div><p class="bn-err" id="bnGerErro" role="alert"></p>`;
     const p = document.createElement('dialog'); p.className = 'bn-dlg'; p.id = 'bnPainel';
-    p.innerHTML = `<button class="bn-x" data-fecha aria-label="Fechar">✕</button><h2>Painel do DJ</h2><p id="bnPSit" role="status"></p>
+    p.innerHTML = `<button class="bn-x" data-fecha aria-label="Fechar">✕</button><h2>Painel do DJ</h2><p id="bnPSit" role="status"></p><p id="bnLocal" hidden style="padding:8px 10px;border-radius:12px;background:#ffcf4a18;border:1px solid #ffcf4a55;color:#ffe6a0">🎧 Modo visitante: o que você muda aqui vale só na sua tela. Entre na conta para comandar a festa de todos.</p><div class="bn-lin" id="bnLocalSair" hidden style="margin-bottom:6px"><button id="bnAoVivo">Voltar à festa ao vivo</button></div>
 <div class="bn-lin"><button id="bnPalco" aria-pressed="false">Subir ao palco</button><button id="bnGerirAbre" hidden>Gerenciar DJ</button></div>
 <h3>Músicas (catálogo autorizado)</h3><div class="bn-faixas" id="bnFaixas"></div>
 <div class="bn-lin" style="margin-top:6px"><button id="bnAnt">⏮</button><button id="bnTocar">▶ Tocar</button><button id="bnProx">⏭</button></div>
@@ -209,22 +209,23 @@
 <input type="range" id="bnVol" min="0" max="1" step=".01" aria-label="Volume"><div class="bn-lin" style="margin-top:8px"><button id="bnMudo"></button></div>`;
     document.body.append(g, p, s);
     for (const d of [g, p, s]) d.addEventListener('click', e => { if (e.target.closest('[data-fecha]')) d.close(); });
-    const acao = (erro, f) => async () => { $(erro).textContent = ''; try { aplicarEstado(await f()); } catch (e) { $(erro).textContent = e.message; } };
+    const acao = (erro, f) => async () => { $(erro).textContent = ''; try { const r = await f(); aplicarEstado(r); } catch (e) { $(erro).textContent = e.message; } };
     $('bnGerSetar').onclick = acao('bnGerErro', () => { const n = $('bnGerNome').value.trim(); if (!n) throw new Error('Digite o @usuário do jogador.'); return LUMI_BALADA.dj(PLANETA, n); });
     $('bnGerRemover').onclick = acao('bnGerErro', () => LUMI_BALADA.dj(PLANETA, ''));
     $('bnGerPainel').onclick = () => { g.close(); abrirPainel(); };
     // dono que ainda não é o DJ: vira o DJ e sobe ao palco num toque
-    $('bnPalco').onclick = acao('bnPErro', async () => { if (!est.sou_dj) { if (!est.dono) throw new Error('Só o DJ sobe ao palco.'); await LUMI_BALADA.dj(PLANETA, '!eu'); palco = true; } else palco = !palco; return LUMI_BALADA.presenca(PLANETA, palco, visualDJ()); });
+    $('bnPalco').onclick = acao('bnPErro', async () => { if (local) { palco = !palco; return localMuda({ dj_palco: palco }); } if (!est.sou_dj) { if (!est.dono) throw new Error('Só o DJ sobe ao palco.'); await LUMI_BALADA.dj(PLANETA, '!eu'); palco = true; } else palco = !palco; return LUMI_BALADA.presenca(PLANETA, palco, visualDJ()); });
+    $('bnAoVivo').onclick = () => { $('bnPainel').close(); sairLocal(); };
     $('bnGerirAbre').onclick = () => { $('bnPainel').close(); $('bnGerErro').textContent = ''; uiGerir(); $('bnGerir').showModal(); };
-    $('bnFaixas').onclick = e => { const b = e.target.closest('[data-faixa]'); if (b) acao('bnPErro', () => LUMI_BALADA.mesa(PLANETA, 'faixa', { faixa: b.dataset.faixa }))(); };
-    $('bnTocar').onclick = acao('bnPErro', () => LUMI_BALADA.mesa(PLANETA, est && est.tocando ? 'pausar' : 'tocar'));
-    const pular = d => acao('bnPErro', () => { const fx = est.faixas || []; if (!fx.length) throw new Error('Catálogo vazio.'); const i = fx.findIndex(f => est.faixa && f.id === est.faixa.id); return LUMI_BALADA.mesa(PLANETA, 'faixa', { faixa: fx[((i < 0 ? 0 : i + d) % fx.length + fx.length) % fx.length].id }); });
+    $('bnFaixas').onclick = e => { const b = e.target.closest('[data-faixa]'); if (b) acao('bnPErro', () => M.mesa('faixa', { faixa: b.dataset.faixa }))(); };
+    $('bnTocar').onclick = acao('bnPErro', () => M.mesa(est && est.tocando ? 'pausar' : 'tocar'));
+    const pular = d => acao('bnPErro', () => { const fx = est.faixas || []; if (!fx.length) throw new Error('Catálogo vazio.'); const i = fx.findIndex(f => est.faixa && f.id === est.faixa.id); return M.mesa('faixa', { faixa: fx[((i < 0 ? 0 : i + d) % fx.length + fx.length) % fx.length].id }); });
     $('bnAnt').onclick = pular(-1); $('bnProx').onclick = pular(1);
-    $('bnPos').onchange = acao('bnPErro', () => LUMI_BALADA.mesa(PLANETA, 'buscar', { pos: (est.faixa ? est.faixa.duracao : 0) * $('bnPos').value / 1000 }));
-    $('bnEfeitos').onclick = e => { const b = e.target.closest('[data-efeito]'); if (b) acao('bnPErro', () => LUMI_BALADA.mesa(PLANETA, 'efeito', { efeito: b.dataset.efeito }))(); };
-    $('bnConfete').onclick = acao('bnPErro', () => LUMI_BALADA.mesa(PLANETA, 'confete'));
-    $('bnRitmos').onclick = e => { const b = e.target.closest('[data-ritmo]'); if (b) acao('bnPErro', () => LUMI_BALADA.ligar(PLANETA, b.dataset.ritmo))(); };
-    $('bnParar').onclick = acao('bnPErro', () => LUMI_BALADA.desligar(PLANETA));
+    $('bnPos').onchange = acao('bnPErro', () => M.mesa('buscar', { pos: (est.faixa ? est.faixa.duracao : 0) * $('bnPos').value / 1000 }));
+    $('bnEfeitos').onclick = e => { const b = e.target.closest('[data-efeito]'); if (b) acao('bnPErro', () => M.mesa('efeito', { efeito: b.dataset.efeito }))(); };
+    $('bnConfete').onclick = acao('bnPErro', () => M.mesa('confete'));
+    $('bnRitmos').onclick = e => { const b = e.target.closest('[data-ritmo]'); if (b) acao('bnPErro', () => M.ligar(b.dataset.ritmo))(); };
+    $('bnParar').onclick = acao('bnPErro', () => M.desligar());
     const vol = e => { volume = +e.target.value; if (volume > 0) mudo = false; aplicarVolume(); salvarSom(); uiSom(); };
     $('bnVol').oninput = vol; $('bnVolP').oninput = vol;
     $('bnMudo').onclick = () => { mudo = !mudo; aplicarVolume(); salvarSom(); uiSom(); atualizarSomBtn(); };
@@ -234,9 +235,10 @@
   function uiPainel() {
     if (!$('bnPainel') || !est) return;
     const f = est.faixa, pode = !!est.pode;
-    $('bnPSit').textContent = (est.sou_dj ? 'Você é o DJ desta balada.' : est.dono ? `Você é o dono: a mesa é sua também.${est.dj ? ' DJ: @' + est.dj + '.' : ''}` : 'Painel indisponível: entre na balada como DJ.') + (f ? ` Tocando: ${f.nome}${est.tocando ? '' : ' (pausa)'}.` : ' Nenhuma faixa.');
+    $('bnLocal').hidden = $('bnLocalSair').hidden = !local;
+    $('bnPSit').textContent = (local ? 'Você está na mesa.' : est.sou_dj ? 'Você é o DJ desta balada.' : est.dono ? `Você é o dono: a mesa é sua também.${est.dj ? ' DJ: @' + est.dj + '.' : ''}` : 'Painel indisponível: entre na balada como DJ.') + (f ? ` Tocando: ${f.nome}${est.tocando ? '' : ' (pausa)'}.` : ' Nenhuma faixa.');
     palco = !!(est.sou_dj && est.dj_palco); $('bnPalco').textContent = !est.sou_dj ? 'Ser o DJ e subir ao palco' : palco ? 'Descer do palco' : 'Subir ao palco'; $('bnPalco').setAttribute('aria-pressed', String(palco));
-    $('bnGerirAbre').hidden = !est.dono;
+    $('bnGerirAbre').hidden = !est.dono || local;
     const fx = est.faixas || [], box = $('bnFaixas');
     const chave = JSON.stringify(fx.map(x => x.id)) + (f ? f.id : '');
     if (box.dataset.k !== chave) { box.dataset.k = chave; box.replaceChildren(...(fx.length ? fx.map(x => { const b = document.createElement('button'); b.dataset.faixa = x.id; b.textContent = '♪ ' + x.nome; b.setAttribute('aria-pressed', String(!!f && f.id === x.id)); return b; }) : [Object.assign(document.createElement('p'), { textContent: 'Catálogo vazio.' })])); }
@@ -254,20 +256,58 @@
   }
   function uiMesa() {
     if (!mesaBtn) return;
-    const pode = !!(ativo && est && (est.dono || est.sou_dj));
+    const pode = !!(ativo && ((est && (est.dono || est.sou_dj)) || visitante()));
     mesaBtn.hidden = !pode; mesaBtn.querySelector('span').textContent = 'Mesa do DJ';
-    if (!pode) { for (const id of ['bnGerir', 'bnPainel']) if ($(id) && $(id).open) $(id).close(); return; }
+    if (!est) return; if (!pode) { for (const id of ['bnGerir', 'bnPainel']) if ($(id) && $(id).open) $(id).close(); return; }
     if (!est.dono && $('bnGerir') && $('bnGerir').open) $('bnGerir').close();
     if (!est.sou_dj && !est.dono && $('bnPainel') && $('bnPainel').open) $('bnPainel').close(); // DJ trocado/removido: acesso revogado na hora
     uiGerir(); uiPainel();
   }
 
+  // ---------- modo visitante: a mesa funciona só na tela de quem está sem conta (não mexe na festa dos outros)
+  let local = false;
+  const visitante = () => !window.LUMI_EU;
+  function localMuda(m) {
+    const agora = Date.now() + offset;
+    est = { ...est, ...m, agora_ms: agora, revisao: (est.revisao || 0) + 1 };
+    if (window.LUMI_DANCA && LUMI_DANCA.local) LUMI_DANCA.local(est);
+    return est;
+  }
+  function entrarLocal() {
+    if (local) return; local = true;
+    const base = est || {}, fx = base.faixas && base.faixas.length ? base.faixas : [{ id: 'tema_lumi_001', nome: 'Tema do Lumi', arquivo: 'audio/musica_tema_001.wav', duracao: 6.015375, repetir: true }];
+    est = { ...base, dono: false, sou_dj: true, pode: true, dj: 'você', dj_presente: true, dj_palco: false, faixas: fx, efeito: base.efeito || 'festa', ativa: false, confete_ms: null, local: true };
+    palco = false; localMuda({});
+  }
+  function sairLocal() {
+    if (!local) return; local = false; est = null; djChave = '';
+    if (window.LUMI_DANCA && LUMI_DANCA.local) LUMI_DANCA.local(null); // volta à festa ao vivo (o estado do servidor chega em seguida)
+    if (ativo) { desenharDJ(); desenharTelao(); uiMesa(); sincronizar(); }
+  }
+  const pos0 = () => posAlvo();
+  const M = {
+    mesa: async (acao, o = {}) => {
+      if (!local) return LUMI_BALADA.mesa(PLANETA, acao, o);
+      const agora = Date.now() + offset;
+      if (acao === 'faixa') { const f = (est.faixas || []).find(x => x.id === o.faixa); if (!f) throw new Error('Faixa fora do catálogo.'); return localMuda({ faixa: f, posicao_seg: 0, faixa_em_ms: agora, tocando: true }); }
+      if (!est.faixa && acao !== 'efeito' && acao !== 'confete') throw new Error('Escolha uma faixa.');
+      if (acao === 'tocar') return localMuda({ posicao_seg: pos0(), faixa_em_ms: agora, tocando: true });
+      if (acao === 'pausar') return localMuda({ posicao_seg: pos0(), faixa_em_ms: agora, tocando: false });
+      if (acao === 'buscar') return localMuda({ posicao_seg: Math.max(0, Math.min(est.faixa.duracao, o.pos)), faixa_em_ms: agora });
+      if (acao === 'efeito') return localMuda({ efeito: o.efeito });
+      if (acao === 'confete') return localMuda({ confete_ms: agora });
+      throw new Error('Comando inválido.');
+    },
+    ligar: async r => local ? localMuda({ ativa: true, inicio_ms: Date.now() + offset, ritmo: r }) : LUMI_BALADA.ligar(PLANETA, r),
+    desligar: async () => local ? localMuda({ ativa: false }) : LUMI_BALADA.desligar(PLANETA),
+  };
+
   // ---------- estado do servidor
   let revVista = -1;
   function aplicarEstado(r, off) {
     if (!r) return;
-    if (typeof off === 'number') offset = off; else if (typeof r.agora_ms === 'number') offset = r.agora_ms - Date.now();
-    if (typeof r.revisao === 'number' && r.revisao < revVista && est && est.dj === r.dj) return; // revisão velha
+    if (typeof off === 'number') offset = off; else if (typeof r.agora_ms === 'number' && !r.local) offset = r.agora_ms - Date.now();
+    if (!r.local && typeof r.revisao === 'number' && r.revisao < revVista && est && est.dj === r.dj) return; // revisão velha
     revVista = typeof r.revisao === 'number' ? r.revisao : revVista;
     const confAntes = est && est.confete_ms;
     est = r;
@@ -277,7 +317,7 @@
     }
   }
   function visualDJ() { const ids = window.__arm && __arm.danca ? __arm.danca() : null; let pose = 'neutra'; try { pose = (JSON.parse(localStorage.getItem('armario-aparencia-salva') || '{}').basePose) || 'neutra'; } catch (e) {} return { itens: ids || [], pose }; }
-  addEventListener('lumi-balada-estado', e => { if (e.detail && e.detail.planeta === PLANETA) aplicarEstado(e.detail.est, e.detail.offset); else if (ativo) { est = null; uiMesa(); sincronizar(); } });
+  addEventListener('lumi-balada-estado', e => { if (local) return; if (e.detail && e.detail.planeta === PLANETA) aplicarEstado(e.detail.est, e.detail.offset); else if (ativo) { est = null; uiMesa(); sincronizar(); } });
 
   // ---------- montar / desmontar
   function montar() {
@@ -299,19 +339,20 @@
     fundoImg.addEventListener('load', medir, { once: true });
     // mesa: botão só para dono/DJ, acima dos personagens e abaixo do chat
     mesaBtn = document.createElement('button'); mesaBtn.className = 'bn-mesa'; mesaBtn.type = 'button'; mesaBtn.hidden = true; mesaBtn.setAttribute('aria-label', 'Mesa de DJ'); mesaBtn.innerHTML = '<span></span>';
-    mesaBtn.onclick = e => { e.stopPropagation(); if (est && (est.dono || est.sou_dj)) abrirPainel(); }; // dono e DJ abrem direto o painel
+    mesaBtn.onclick = e => { e.stopPropagation(); if (!est && !visitante()) return; if (visitante()) { entrarLocal(); aplicarEstado(est); } if (est && (est.dono || est.sou_dj)) abrirPainel(); }; // dono e DJ abrem direto o painel
     somBtn = document.createElement('button'); somBtn.className = 'bn-som'; somBtn.type = 'button'; somBtn.hidden = true;
     somBtn.onclick = e => { e.stopPropagation(); if (!somLigado) ligarSom(); else { uiSom(); $('bnSom').showModal(); } };
     const sala = $('mSala'); pg.insertBefore(mesaBtn, sala || null); pg.append(somBtn);
     medir();
     if ('ResizeObserver' in window) { ro = new ResizeObserver(medir); ro.observe(raiz); }
     if ('IntersectionObserver' in window) { io = new IntersectionObserver(es => { naTela = es[es.length - 1].isIntersecting; retomar(); }); io.observe(raiz); }
-    if (est) { desenharDJ(); desenharTelao(); uiMesa(); sincronizar(); }
-    retomar();
+    if (est) { desenharDJ(); desenharTelao(); sincronizar(); }
+    uiMesa(); retomar();
     return true;
   }
   function svgsDoCeu(mostrar) { for (const id of ['mStarsSvg', 'mFrenteSvg', 'mDecoSvg']) { const e = $(id); if (e) e.style.visibility = mostrar ? '' : 'hidden'; } }
   function desmontar() {
+    if (local) { local = false; est = null; if (window.LUMI_DANCA && LUMI_DANCA.local) LUMI_DANCA.local(null); }
     ativo = false; if (raf) cancelAnimationFrame(raf); raf = 0;
     audio.pause(); abafarTema(false); confetes = [];
     if (io) io.disconnect(); io = null; if (ro) ro.disconnect(); ro = null; naTela = true;

@@ -85,7 +85,7 @@
   function heroi() { const h = $('mHero'); return h && !$('pg-mundo').hidden ? h : null; }
   function desenhar() {
     raf = 0;
-    if (!est || !est.ativa || !quadros || RM.matches || (planeta === NOTURNA && est.sou_dj)) return parar();
+    if (!est || !est.ativa || !quadros || RM.matches || (planeta === NOTURNA && est.sou_dj && (est.dj_palco || !est.local))) return parar();
     const agora = Date.now() + offset, idx = D.frameIndex(agora, est.inicio_ms, est.ritmo, 16);
     if (idx !== quadroAtual) { quadroAtual = idx; svgAtual = svg(quadros[idx].svg); const h = heroi(); if (h) h.innerHTML = svgAtual; }
     raf = requestAnimationFrame(desenhar);
@@ -96,7 +96,7 @@
   }
   const NOTURNA = 'balada'; // na Balada Noturna o DJ fica atrás da mesa: não entra na dança coletiva
   async function aplicar() {
-    if (!est || !est.ativa || RM.matches || (planeta === NOTURNA && est.sou_dj)) { parar(); return; }
+    if (!est || !est.ativa || RM.matches || (planeta === NOTURNA && est.sou_dj && (est.dj_palco || !est.local))) { parar(); return; }
     if (!preparando) preparando = preparar().catch(e => { console.warn('[balada]', e.message); return null; }).finally(() => { preparando = null; });
     const q = await preparando; if (!q) { parar(); return; }
     if (!raf) raf = requestAnimationFrame(desenhar);
@@ -104,6 +104,7 @@
 
   // estado do servidor (planeta atual)
   async function atualizar() {
+    if (localEst) return; // mesa no modo visitante: a festa local não é sobrescrita
     const B = window.LUMI_BALADA, M = window.MUNDO;
     if (!B || !B.pronto() || !M || $('pg-mundo').hidden) { est = null; parar(); ui(); return; }
     planeta = M.planeta; const p = planeta;
@@ -116,7 +117,9 @@
     } catch (e) { est = null; ui(); aplicar(); }
   }
   let revisao = -1, revPlaneta = null;
+  let localEst = null; // modo visitante da mesa (só na tela de quem está sem conta)
   function receber(p, r, off, deNovo) {
+    if (localEst) return;
     if (revPlaneta === p && typeof r.revisao === 'number' && r.revisao < revisao && est && est.dj === r.dj) return;
     revPlaneta = p; revisao = typeof r.revisao === 'number' ? r.revisao : -1;
     offset = off; est = r; ultimoDj = p === NOTURNA && (r.sou_dj || r.dono);
@@ -188,6 +191,7 @@
     addEventListener('storage', e => { if (e.key === 'armario-aparencia-salva') { soltar(); aplicar(); } });
   }
   addEventListener('pagehide', saiuDaNoturna);
-  window.LUMI_DANCA = { quadroDe, _estado: () => ({ est, dancando: !!svgAtual, quadro: quadroAtual, chave }), refazer: () => { soltar(); aplicar(); } };
+  function local(e) { localEst = e; if (e) { if (window.MUNDO) planeta = MUNDO.planeta; est = e; ui(); aplicar(); } else { est = null; parar(); atualizar(); } }
+  window.LUMI_DANCA = { quadroDe, local, _estado: () => ({ est, dancando: !!svgAtual, quadro: quadroAtual, chave }), refazer: () => { soltar(); aplicar(); } };
   (document.readyState === 'loading' ? addEventListener('DOMContentLoaded', iniciar) : setTimeout(iniciar, 0));
 })();
