@@ -636,11 +636,7 @@ body:has(#pg-mundo:not([hidden])) #toast{display:none}
  <filter id="fxGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
  <filter id="fxCaboLuz" x="-20%" y="-20%" width="140%" height="140%"><feComponentTransfer result="b"><feFuncR type="linear" slope="1.9"/><feFuncG type="linear" slope="1.9"/><feFuncB type="linear" slope="1.9"/></feComponentTransfer><feGaussianBlur in="b" stdDeviation="7" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="b"/></feMerge></filter>
 </defs></svg>
-<div class="promo" id="promo" hidden role="dialog" aria-modal="true" aria-label="Nova coleção Pato Juliette">
- <div class="promo-card"><img class="promo-art" src="assets/cards/ui_lancamento_pato_magnata_juliette_001.webp" alt="Nova coleção: Pato Juliette">
-  <button class="promo-buy" id="promoBuy" aria-label="Comprar: ver na loja"><img src="assets/cards/botao_comprar.png" alt=""></button>
-  <button class="promo-x" id="promoX" aria-label="Fechar">✕</button></div>
-</div>
+
 <section class="vault" id="vault" hidden aria-label="VAULT — Cofre Lendário">
  <div class="vwrap">
   <div class="vtop"><button class="vback" id="closeVault">◀ Armário</button><h2 class="vtitle">VAULT<small>Cofre Lendário</small></h2></div>
@@ -839,9 +835,10 @@ function v4Camada(f){const L=L4(),a=L&&L.atlas[f];if(!a)return `<image href="${V
  return `<clipPath id="${id}"><rect x="${a.dx}" y="${a.dy}" width="${a.w}" height="${a.h}"/></clipPath><image href="vestuario_v4/atlas_${a.a}.png" x="${a.dx-a.sx}" y="${a.dy-a.sy}" width="${W}" height="${H}" clip-path="url(#${id})"/>`}
 function v4Miniatura(f){const L=L4(),a=L&&L.atlas[f];const W=a?a.W:1128,H=a?a.H:1394;
  return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${a?v4Camada(f):`<image href="${V4_ARQ[f]||'vestuario_v4/'+f}" x="0" y="0" width="${W}" height="${H}"/>`}</svg>`}
-function v4Svg(id){const L=L4();if(!L||v4Vazio(V4S))return null;
+function v4Svg(id){const L=L4();if(!L||v4Vazio(V4S)||!v4Itens().length)return null;
  try{return L.V.renderPlan(v4Estado(id),L.cat,v4Posse(),v4Opts()).layers.map(l=>v4Camada(l.file)).join('')}catch(e){console.warn('[vestuário v4]',e.message);return null}}
-addEventListener('lumi-vestuario-v4',()=>{try{const L=L4();if(!v4Vazio(V4S))try{L.V.checkState(v4Estado(BPOSE),L.cat,v4Posse(),v4Opts())}catch(e){V4S=null}refreshCurrent();renderV4()}catch(e){}});
+addEventListener('lumi-vestuario-v4',()=>{try{const L=L4();if(!v4Itens().length)V4S=null; // sem peças no catálogo: nem o conjunto antigo salvo aparece
+ if(!v4Vazio(V4S))try{L.V.checkState(v4Estado(BPOSE),L.cat,v4Posse(),v4Opts())}catch(e){V4S=null}refreshCurrent();renderV4()}catch(e){}});
 function figureV2(label){
  const p=v4Svg(BPOSE)||bposeCamadas(BPOSE).map(f=>`<image href="${f}" x="0" y="0" width="1128" height="1394"/>`).join('');
  return `<svg viewBox="0 0 1128 1394" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(label)}"><ellipse cx="536" cy="1384" rx="230" ry="18" fill="var(--floor)" opacity=".55"/>${p}</svg>`;
@@ -914,6 +911,7 @@ function renderV4(){const el=$('v3skins');if(!el)return;const L=L4(),its=v4Itens
  el.innerHTML=`<button class="v3skin" aria-pressed="${st.setId===L.cfg.legacySet.id}" data-v4set="${esc(L.cfg.legacySet.id)}">${v4Miniatura(L.cfg.legacySet.thumbnail)}<span>Guardião Azul<br><small>conjunto</small>${teste('teste')}</span></button>`
   +its.map(i=>`<button class="v3skin" aria-pressed="${st.equipped&&st.equipped[i.slot]===i.id}" data-v4item="${esc(i.id)}">${v4Miniatura(i.thumbnail)}<span>${esc(i.name)}${teste(i.status)}</span></button>`).join('');el.hidden=false}
 function renderGrid(){
+ $('openVault').hidden=!COLS.length;$('tabs').hidden=$('grid').hidden=!ITEMS.length; // sem catálogo antigo: sem VAULT, abas e grade vazias
  renderBPoses();renderV4();
  const seen=new Set();
  const list=ITEMS.filter(i=>i.category===cat).filter(i=>{if(!i.variantGroup||!VG[i.variantGroup])return true;if(seen.has(i.variantGroup))return false;seen.add(i.variantGroup);return true});
@@ -1008,7 +1006,7 @@ function renderVault(){
 }
 function buildVReel(){$('vreel').innerHTML=COLS.map((col,j)=>`<button class="vcol" data-v="${j}" style="--vacc:${esc(col.theme.accent)}">${withPoses(col.poses,()=>figure(colSet(col),col.name))}<span>${esc(col.name)}</span></button>`).join('')}
 function vgo(j,smooth=true){vi=Math.max(0,Math.min(COLS.length-1,j));trying=null;renderVault();const c=$('vreel').children[vi];if(c)c.scrollIntoView({behavior:smooth?'smooth':'instant',inline:'center',block:'nearest'})}
-function openVault(){$('vault').hidden=false;for(const x of document.querySelectorAll('.wrap'))x.hidden=true;if(!$('vreel').children.length)buildVReel();renderVault();vgo(vi,false);if(location.hash!=='#vault')history.replaceState(null,'','#vault');scrollTo(0,0)}
+function openVault(){if(!COLS.length){go('roupas');return}$('vault').hidden=false;for(const x of document.querySelectorAll('.wrap'))x.hidden=true;if(!$('vreel').children.length)buildVReel();renderVault();vgo(vi,false);if(location.hash!=='#vault')history.replaceState(null,'','#vault');scrollTo(0,0)}
 function closeVault(){go('roupas')}
 $('openVault').onclick=openVault;$('closeVault').onclick=closeVault;
 // ---------- música em loop com transição suave (crossfade) entre o fim e o começo

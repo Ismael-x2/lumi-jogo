@@ -712,29 +712,13 @@
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (!$('pg-mundo').hidden) { cenario(atual); if (!busy) { CAM = WX; desenharMundo(); } } }, 150); });
 
   // ao abrir a tela: na primeira vez o personagem nasce; depois só redesenha com o visual salvo
-  // card de lançamento (ui_lancamento_pato_magnata_juliette_001): aparece uma vez por sessão depois de nascer
-  const PROMO = { id: 'ui_lancamento_pato_magnata_juliette_001', skinId: 'skin_pato_magnata_001', headItemId: 'item_pato_magnata_cabeca_juliette_002' };
-  function promo() {
-    let visto = false; try { visto = sessionStorage.getItem('promo:' + PROMO.id) === '1'; sessionStorage.setItem('promo:' + PROMO.id, '1'); } catch (e) {}
-    if (visto || $('pg-mundo').hidden) return;
-    const el = $('promo'); el.hidden = false; $('promoBuy').focus({ preventScroll: true });
-  }
-  const fecharPromo = () => { $('promo').hidden = true; };
-  $('promoX').onclick = fecharPromo;
-  $('promo').addEventListener('click', e => { if (e.target.id === 'promo') fecharPromo(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && !$('promo').hidden) fecharPromo(); });
-  $('promoBuy').onclick = () => {
-    fecharPromo();
-    // evento para o fluxo de compra real (servidor); aqui só abre a loja na coleção
-    dispatchEvent(new CustomEvent('game:buy-skin', { detail: { cardId: PROMO.id, skinId: PROMO.skinId, headItemId: PROMO.headItemId } }));
-    if (window.__arm && __arm.abrirLoja) __arm.abrirLoja(PROMO.skinId);
-  };
+  // card de lançamento do Pato Juliette removido em 14/12/2026 junto com as skins antigas
   window.MUNDO = {
     show(on) {
       if (!on) { fecharLista(); abrirChat(false); return; }
       requestAnimationFrame(() => {
         cenario(atual);
-        if (!nasceu) { nasceu = true; renascer().then(promo); }
+        if (!nasceu) { nasceu = true; renascer(); }
         else if (!busy) { heroi(); $('mTag').classList.add('on'); $('mHero').style.opacity = 1; $('mShadow').style.opacity = .75; $('mShadow').style.transform = 'translateX(-50%) scale(1)'; }
       });
     },
