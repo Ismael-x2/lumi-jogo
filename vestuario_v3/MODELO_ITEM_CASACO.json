@@ -1,0 +1,127 @@
+{
+  "id": "item_casaco_preto_001",
+  "name": "Casaco preto (modelo de cadastro, sem arte)",
+  "slot": "casaco",
+  "group": "superior",
+  "revision": 1,
+  "status": "pending",
+  "compatibleBaseModels": [
+    "base_aprovada_v2"
+  ],
+  "thumbnail": "roupas/item_casaco_preto_001/miniatura_neutra.png",
+  "variants": {
+    "neutra": {
+      "parts": [
+        {
+          "member": "tronco",
+          "file": "roupas/item_casaco_preto_001/neutra/tronco.png",
+          "z": 40
+        },
+        {
+          "member": "braco_esquerdo",
+          "file": "roupas/item_casaco_preto_001/neutra/braco_esquerdo.png",
+          "z": 41
+        },
+        {
+          "member": "braco_direito",
+          "file": "roupas/item_casaco_preto_001/neutra/braco_direito.png",
+          "z": 41
+        },
+        {
+          "member": "mao_esquerda",
+          "file": "roupas/item_casaco_preto_001/neutra/mao_esquerda.png",
+          "z": 42
+        },
+        {
+          "member": "mao_direita",
+          "file": "roupas/item_casaco_preto_001/neutra/mao_direita.png",
+          "z": 42
+        }
+      ]
+    },
+    "duas_maos_bolso": {
+      "parts": [
+        {
+          "member": "tronco",
+          "file": "roupas/item_casaco_preto_001/duas_maos_bolso/tronco.png",
+          "z": 40
+        },
+        {
+          "member": "braco_esquerdo",
+          "file": "roupas/item_casaco_preto_001/duas_maos_bolso/braco_esquerdo.png",
+          "z": 41
+        },
+        {
+          "member": "braco_direito",
+          "file": "roupas/item_casaco_preto_001/duas_maos_bolso/braco_direito.png",
+          "z": 41
+        },
+        {
+          "member": "mao_esquerda",
+          "hidden": true
+        },
+        {
+          "member": "mao_direita",
+          "hidden": true
+        }
+      ],
+      "pocketProfile": "v2_pocket_standard"
+    },
+    "uma_mao_bolso": {
+      "parts": [
+        {
+          "member": "tronco",
+          "file": "roupas/item_casaco_preto_001/uma_mao_bolso/tronco.png",
+          "z": 40
+        },
+        {
+          "member": "braco_esquerdo",
+          "file": "roupas/item_casaco_preto_001/uma_mao_bolso/braco_esquerdo.png",
+          "z": 41
+        },
+        {
+          "member": "braco_direito",
+          "file": "roupas/item_casaco_preto_001/uma_mao_bolso/braco_direito.png",
+          "z": 41
+        },
+        {
+          "member": "mao_esquerda",
+          "hidden": true
+        },
+        {
+          "member": "mao_direita",
+          "file": "roupas/item_casaco_preto_001/uma_mao_bolso/mao_direita.png",
+          "z": 42
+        }
+      ],
+      "pocketProfile": "v2_pocket_standard"
+    },
+    "maos_atras": {
+      "parts": [
+        {
+          "member": "tronco",
+          "file": "roupas/item_casaco_preto_001/maos_atras/tronco.png",
+          "z": 40
+        },
+        {
+          "member": "braco_esquerdo",
+          "file": "roupas/item_casaco_preto_001/maos_atras/braco_esquerdo.png",
+          "z": 41
+        },
+        {
+          "member": "braco_direito",
+          "file": "roupas/item_casaco_preto_001/maos_atras/braco_direito.png",
+          "z": 41
+        },
+        {
+          "member": "mao_esquerda",
+          "hidden": true
+        },
+        {
+          "member": "mao_direita",
+          "hidden": true
+        }
+      ]
+    }
+  }
+}

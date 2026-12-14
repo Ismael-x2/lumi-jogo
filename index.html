@@ -796,8 +796,16 @@ const bposeArq=(id,k)=>{const b=BPOSES.find(x=>x.id===id);return b&&b.dir&&(k===
 const bposeCamadas=(id,thumb)=>{const b=BPOSES.find(x=>x.id===id);
  if(b&&b.dir&&b.corpo)return [`base_v2/poses/${b.dir}/corpo.png`];
  return (thumb?['pernas','tronco']:['pes','pernas','tronco','cabeca']).map(k=>bposeArq(id,k));};
+// Vestiário V3 (vestuario_v3/, contrato CONTRATO_ROUPAS_V3.md): o resolvedor por membros decide as camadas do corpo v2.
+// Pose do jogo -> chave canônica do V3; as 3 poses de corpo inteiro do pacote são byte a byte as mesmas já instaladas.
+const v3Pose=id=>{const b=BPOSES.find(x=>x.id===id);return b&&b.dir||'neutra'};
+const V3_ARQ={'base/duas_maos_bolso.png':'base_v2/poses/duas_maos_bolso/corpo.png','base/uma_mao_bolso.png':'base_v2/poses/uma_mao_bolso/corpo.png','base/maos_atras.png':'base_v2/poses/maos_atras/corpo.png'};
+const v3Estado=id=>({baseId:'base_aprovada_v2',pose:v3Pose(id),equipped:{},revision:0}); // catálogo V3 ainda vazio: nenhuma peça V3 equipada
+function v3Camadas(id){const L=window.LumiVestuarioV3;if(!L)return null;
+ try{return L.V.renderPlan(v3Estado(id),L.cat,new Set()).layers.map(l=>V3_ARQ[l.file]||'vestuario_v3/'+l.file)}catch(e){console.warn('[vestuário v3]',e.message);return null}}
+addEventListener('lumi-vestuario-v3',()=>{try{refreshCurrent()}catch(e){}});
 function figureV2(label){
- const p=bposeCamadas(BPOSE).map(f=>`<image href="${f}" x="0" y="0" width="1128" height="1394"/>`).join('');
+ const p=(v3Camadas(BPOSE)||bposeCamadas(BPOSE)).map(f=>`<image href="${f}" x="0" y="0" width="1128" height="1394"/>`).join('');
  return `<svg viewBox="0 0 1128 1394" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(label)}"><ellipse cx="536" cy="1384" rx="230" ry="18" fill="var(--floor)" opacity=".55"/>${p}</svg>`;
 }
 function figure(set,label){
@@ -881,6 +889,7 @@ function render(){refreshCurrent();renderTabs();renderGrid();updateSaveBtn();$('
 
 $('bposes').addEventListener('click',e=>{const b=e.target.closest('[data-bpose]');if(!b)return;
  if(worn.size){toast('Tire as roupas para usar as poses do corpo novo: elas ainda não têm versão para essas poses.');return}
+ const L3=window.LumiVestuarioV3;if(L3){try{L3.V.change(v3Estado(BPOSE),{type:'pose',pose:v3Pose(b.dataset.bpose)},L3.cat,new Set())}catch(er){toast('Essa pose ainda não tem versão de todas as peças vestidas.');return}} // não troca a pose se faltar variante
  BPOSE=b.dataset.bpose;refreshCurrent();renderBPoses();save()});
 $('grid').addEventListener('click',e=>{
  const ps=e.target.closest('[data-pose]');
@@ -1157,6 +1166,13 @@ load().then(()=>{
 <script src="assets/cenario_verdalia/manifesto.js"></script>
 <script src="cenario_verdalia.js"></script>
 <script src="boneco_neve.js"></script>
+<script type="module">
+// vestiário V3 por membros e poses: carrega o resolvedor e o catálogo validado (vazio até haver roupas aprovadas)
+import cfg from './vestuario_v3/config.mjs';
+import catalogo from './vestuario_v3/catalogo.mjs';
+import * as V from './vestuario_v3/vestuario.mjs';
+try{window.LumiVestuarioV3={cfg,V,cat:V.indexCatalog(catalogo)};dispatchEvent(new Event('lumi-vestuario-v3'))}catch(e){console.error('[vestuário v3] catálogo inválido:',e.message)}
+</script>
 <script src="emojis.js"></script>
 <script src="mundo.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>

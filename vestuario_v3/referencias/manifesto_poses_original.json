@@ -1,0 +1,92 @@
+{
+  "canvas": [
+    1128,
+    1394
+  ],
+  "format": "PNG RGBA",
+  "origin": "top_left",
+  "anchor_reference": [
+    537,
+    1392
+  ],
+  "renderMode": "full_body",
+  "scale_runtime": 1,
+  "position_runtime": [
+    0,
+    0
+  ],
+  "base": "base_aprovada_v2",
+  "bounds_convention": "alpha > 8/255; xmax and ymax exclusive",
+  "base_bounds": [
+    321,
+    163,
+    751,
+    1391
+  ],
+  "poses": [
+    {
+      "file": "pose_01_duas_maos_no_bolso.png",
+      "original_sha256": "debc4fc95d3e3eec44bd6d9cf1825737cb78e7120ce6bf79392f95d63190800f",
+      "output_sha256": "31928e2b0d927e0888a0fe58a8d16c35afa34179a45be7a29d2c834d591eedc6",
+      "scale_uniforme": 0.9024211298606016,
+      "alpha_bounds_before_gt8": [
+        312,
+        13,
+        773,
+        1376
+      ],
+      "alpha_bounds_after_gt8": [
+        328,
+        162,
+        746,
+        1392
+      ],
+      "height": 1230,
+      "center_x": 537.0,
+      "reference_unchanged": false
+    },
+    {
+      "file": "pose_02_uma_mao_no_bolso.png",
+      "original_sha256": "bd93f85f041b34cb4b10f450cf5d93550822c67d7a91b91bfd15d0b3b54a5a48",
+      "output_sha256": "03262100348f03f0a08368864de71d4fb898a560fb219dd214ba12229259a4cd",
+      "scale_uniforme": 0.9017595307917888,
+      "alpha_bounds_before_gt8": [
+        312,
+        11,
+        773,
+        1375
+      ],
+      "alpha_bounds_after_gt8": [
+        329,
+        162,
+        746,
+        1392
+      ],
+      "height": 1230,
+      "center_x": 537.5,
+      "reference_unchanged": false
+    },
+    {
+      "file": "pose_03_maos_para_tras.png",
+      "original_sha256": "fb393dc9d3ff2b9712e44e685078af6f851d61a67d59b1341ad70ee37f3fea07",
+      "output_sha256": "fb393dc9d3ff2b9712e44e685078af6f851d61a67d59b1341ad70ee37f3fea07",
+      "scale_uniforme": 1.0,
+      "alpha_bounds_before_gt8": [
+        345,
+        162,
+        732,
+        1393
+      ],
+      "alpha_bounds_after_gt8": [
+        345,
+        162,
+        732,
+        1393
+      ],
+      "height": 1231,
+      "center_x": 538.5,
+      "reference_unchanged": true
+    }
+  ],
+  "notes": "Pose 03 preservada byte a byte. Poses 01/02: somente escala uniforme, translacao e descarte de pixels alfa desconectados da silhueta; nenhuma recoloracao ou redesenho. Nao inclui camadas de roupa. Teste no runtime pendente."
+}

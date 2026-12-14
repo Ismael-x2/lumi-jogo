@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "baseModel": {
+    "id": "base_candidata_v2",
+    "proposedApprovedId": "base_aprovada_v2",
+    "name": "Nova base frontal sem brinco",
+    "type": "baseModel",
+    "style": "chibi",
+    "canvas": {
+      "width": 1128,
+      "height": 1394
+    },
+    "origin": "top_left",
+    "coordinateUnit": "logical_px",
+    "anchor": {
+      "x": 536,
+      "y": 1392
+    },
+    "files": {
+      "body": "base/base_v2_montagem.png",
+      "preview": "base/base_v2_montagem.png"
+    },
+    "parts": [
+      {
+        "id": "base_candidata_v2_feet",
+        "slot": "feet",
+        "legacySlot": "pes",
+        "files": {
+          "sprite": "base/base_v2_pes.png"
+        },
+        "renderMode": "replace",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "scale": 1,
+        "rotation": 0,
+        "layerOrder": 0,
+        "alphaBounds": [
+          366,
+          1277,
+          706,
+          1392
+        ]
+      },
+      {
+        "id": "base_candidata_v2_legs",
+        "slot": "legs",
+        "legacySlot": "pernas",
+        "files": {
+          "sprite": "base/base_v2_pernas.png"
+        },
+        "renderMode": "replace",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "scale": 1,
+        "rotation": 0,
+        "layerOrder": 1,
+        "alphaBounds": [
+          369,
+          729,
+          710,
+          1277
+        ]
+      },
+      {
+        "id": "base_candidata_v2_torso",
+        "slot": "torso",
+        "legacySlot": "tronco",
+        "files": {
+          "sprite": "base/base_v2_tronco.png"
+        },
+        "renderMode": "replace",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "scale": 1,
+        "rotation": 0,
+        "layerOrder": 2,
+        "alphaBounds": [
+          319,
+          398,
+          753,
+          908
+        ]
+      },
+      {
+        "id": "base_candidata_v2_head",
+        "slot": "head",
+        "legacySlot": "cabeca",
+        "files": {
+          "sprite": "base/base_v2_cabeca.png"
+        },
+        "renderMode": "replace",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "scale": 1,
+        "rotation": 0,
+        "layerOrder": 3,
+        "alphaBounds": [
+          422,
+          161,
+          657,
+          417
+        ]
+      }
+    ],
+    "renderOrder": [
+      "feet",
+      "legs",
+      "torso",
+      "head"
+    ],
+    "immutable": true,
+    "revision": 1,
+    "status": "pending",
+    "poseId": "pose_neutra_v2_001"
+  },
+  "fileIntegrity": {
+    "base/base_v2_pes.png": {
+      "sha256": "9da25aed3df59540645ccb81c423b234020bce92144bb480e208faa8a853b87c",
+      "alphaBounds": [
+        366,
+        1277,
+        706,
+        1392
+      ]
+    },
+    "base/base_v2_pernas.png": {
+      "sha256": "5296e9ba549e33506a16bba8e2dc26207be0033e678c5680cf75166ad988b80b",
+      "alphaBounds": [
+        369,
+        729,
+        710,
+        1277
+      ]
+    },
+    "base/base_v2_tronco.png": {
+      "sha256": "09ca1965dbd26ed391cd6a522ce895761fd2bb83ed41990a3571e507b98cd763",
+      "alphaBounds": [
+        319,
+        398,
+        753,
+        908
+      ]
+    },
+    "base/base_v2_cabeca.png": {
+      "sha256": "4aa518c39eb274eadf12da8716a8d3fac32c68a4ae3336c1e37148f58b3dcc76",
+      "alphaBounds": [
+        422,
+        161,
+        657,
+        417
+      ]
+    },
+    "base/base_v2_montagem.png": {
+      "sha256": "b3f0e56444ff25b77eddb4be2f507cfbf05f4c56018583c1e90b0036aebdf4e5",
+      "alphaBounds": [
+        319,
+        161,
+        753,
+        1392
+      ]
+    }
+  },
+  "anchors": {
+    "topo_cabeca": [
+      536,
+      164
+    ],
+    "queixo": [
+      536,
+      414
+    ],
+    "pescoco": [
+      536,
+      444
+    ],
+    "ombro_esquerda_imagem": [
+      395,
+      494
+    ],
+    "ombro_direita_imagem": [
+      681,
+      494
+    ],
+    "cotovelo_esquerda_imagem": [
+      373,
+      655
+    ],
+    "cotovelo_direita_imagem": [
+      708,
+      655
+    ],
+    "pulso_esquerda_imagem": [
+      349,
+      812
+    ],
+    "pulso_direita_imagem": [
+      722,
+      812
+    ],
+    "cintura": [
+      536,
+      744
+    ],
+    "quadril": [
+      536,
+      814
+    ],
+    "joelho_esquerda_imagem": [
+      456,
+      1023
+    ],
+    "joelho_direita_imagem": [
+      620,
+      1023
+    ],
+    "tornozelo_esquerda_imagem": [
+      428,
+      1277
+    ],
+    "tornozelo_direita_imagem": [
+      641,
+      1277
+    ],
+    "apoio_pes": [
+      536,
+      1392
+    ]
+  },
+  "anchorStatus": "estimativas visuais; validar com roupas e runtime",
+  "compatibility": {
+    "compatibleBaseModels": [
+      "base_candidata_v2"
+    ],
+    "compatibleSkinIds": [],
+    "compatibilityMode": "explicitOnly",
+    "legacyBase": "base_aprovada_v1",
+    "legacyClothesAutoFit": false
+  },
+  "validation": {
+    "dimensionsChecked": true,
+    "rgbaAlphaChecked": true,
+    "recomposedPixelExact": true,
+    "v1HashesVerified": true,
+    "gameRuntimeTested": false,
+    "garmentFitTested": false,
+    "status": "pending"
+  },
+  "sourceTransform": {
+    "sourceSize": [
+      1024,
+      1536
+    ],
+    "crop": [
+      244,
+      26,
+      765,
+      1503
+    ],
+    "destination": [
+      319,
+      161,
+      434,
+      1231
+    ],
+    "uniformScaleApprox": 0.8334461746784022
+  },
+  "notes": [
+    "Linha de apoio y=1392 (limite inferior exclusivo).",
+    "Sem redesenhar o PNG selecionado. Recortes internos não têm sobreposição e podem precisar de ajuste ao animar juntas.",
+    "As partes não formam rig esquelético. Não publicar antes de validação visual no jogo."
+  ]
+}

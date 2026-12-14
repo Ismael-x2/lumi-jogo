@@ -1,0 +1,7 @@
+neutra: hash original e recomposição sem perda de pixels visíveis OK
+duas_maos_bolso: hash original e recomposição sem perda de pixels visíveis OK
+uma_mao_bolso: hash original e recomposição sem perda de pixels visíveis OK
+maos_atras: hash original e recomposição sem perda de pixels visíveis OK
+Testes Node: passaram.
+Teste do navegador headless: não concluído (timeout).
+Não testado no game/servidor real; catálogo vazio; junções de roupas futuras exigem validação visual.

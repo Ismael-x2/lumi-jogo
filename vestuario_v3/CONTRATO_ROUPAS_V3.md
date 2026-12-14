@@ -1,0 +1,25 @@
+# Contrato oficial de roupas por membros — V3
+
+## Fonte e geometria
+Base aprovada V2, quatro PNGs completos em `base/`, imutáveis. Canvas de cada camada corporal 1128 × 1394, RGBA real, origem (0,0), âncora lógica (536,1392), escala uniforme do avatar inteiro. Não recortar canvas ao exportar, não redesenhar/recolorir pele nem ajustar pose individualmente. Os arquivos aprovados já têm diferenças de 1–2 px de apoio; foram preservados. `membros/` contém partições de pixels visíveis dos originais, não um rig, nem anatomia reconstruída atrás dos bolsos. As divisões de membros são referências aproximadas de costura, não máscaras definitivas de roupa; a montagem integral por grupo/partes foi conferida. Não use os guias com linhas como sprites.
+
+## Item único, variantes invisíveis
+Um ID `item_...` por item comercial (cada cor/skin vendida separadamente tem seu ID). A miniatura de catálogo usa apenas a variante `neutra`. A pose atual do avatar usa a chave canônica `neutra`, `duas_maos_bolso`, `uma_mao_bolso`, `maos_atras`. O mesmo ID de item permanece equipado ao trocar pose; nunca duplique compra, estoque ou miniatura para variantes. Prévia de avatar usa a pose selecionada e o mesmo resolvedor do planeta. Não use a variante neutra como fallback de uma pose incompatível. Braços cruzados ainda não é uma pose criada; cadastrar seu PNG aprovado e todas as variantes antes de disponibilizá-la.
+
+## Substituição por grupos e membros
+- `superior`: tronco, braço esquerdo, braço direito, mão esquerda, mão direita. Camisa/casaco incluem a anatomia e pele que devem ficar visíveis, não somente tecido. Exportar o ombro e a manga com junção perfeita. Desenhar cada pose vestida primeiro, aprovar a montagem, então separar partes sem sobreposições de pele. Mãos ocultas usam `hidden:true` (não inventar uma mão atrás do bolso).
+- `inferior`: cós, perna esquerda e direita; incluir a pele visível em shorts/rasgos. Mãos de bolso são do grupo superior e oclusões podem exigir Z diferente. Perfil de bolso deve corresponder entre superior e inferior. A compatibilidade declarada não substitui teste visual.
+- `pes`: pé esquerdo e direito completos com calçado; manter apoio e âncora, revisar junção com barra da calça.
+- `cabeca`: cabeça completa com cabelo ou rosto aplicado, incluindo a pele/olhos/orelhas necessários. Não empilhar outra cabeça inteira. Chapéus e acessórios podem ser overlays sem substituir região, caso sejam realmente independentes; caso contrário, cadastrar variante composta completa.
+- Esquerda/direita sempre do ponto de vista anatômico do personagem (frente: mão esquerda aparece à direita da tela).
+- Um grupo tem apenas um proprietário por vez. Equipar casaco substitui a camisa do mesmo grupo; para camisa sob casaco aberto, criar variante composta validada (não empilhar duas anatomias). O mesmo vale para duas cabeças. Acessórios de frente/costas independentes podem coexistir, mediante validação visual.
+- Todos os membros do grupo devem ser declarados em `parts`, inclusive os ocultos. O resolvedor retira integralmente o grupo original e monta as peças correspondentes. Partes que precisem ficar atrás do tronco ou na frente da calça usam `z` específico. Sugestão: costas -10, inferior 20, pés 30, superior 40–42, cabeça 60, acessórios 70. Com roupa equipada, acessórios traseiros podem ficar abaixo de todas as partes. A arte deve ser aprovada em conjunto para evitar vazios, cortes ou duplicação nas junções.
+
+## Produção e aprovação
+1. Crie a mesma skin em todas as poses oficiais; preserve material, cor, costuras e detalhes. Cada pose tem caimento próprio.
+2. Salve PNGs em `roupas/<item_id>/<pose_id>/<membro>.png`, com miniatura neutra separada. Use `MODELO_ITEM_CASACO.json` como referência de cadastro; não publicar arquivos fictícios ou item pending.
+3. Verifique todos os PNGs e a montagem em todas as poses e combinações: pescoço, ombros, punhos, mãos, bolsos, cintura, pernas e calçados. Miniatura pode ter canvas próprio; sprites de membros nunca.
+4. Publique o item aprovado com quatro variantes. Se uma nova pose for criada, atualizar catálogos/variantes e a validação do servidor. Não gerar automaticamente arte de roupas; o sistema seleciona arquivos já produzidos e aprovados.
+
+## Integração e persistência
+Salvar baseId, pose, IDs de itens por categoria e revision no servidor; validar identidade e posse, revisão do catálogo, variantes aprovadas, grupos e conflitos. O servidor é autoridade e deve validar mudanças antes de confirmar e sincronizar os clientes. Usar prepareAvatar + commitAvatar, ou createWardrobe como controlador local de exemplo, para só mudar o visual após carregar todas as texturas. Para mudanças do servidor, usar confirmação/revisão e rollback do cliente; não conceder inventário pelo demo. Preservar IDs já cadastrados e não alterar outros sistemas. O estado do V2 anterior (`pose`, `equipped`) é compatível estruturalmente; itens antigos no formato layers precisam de migração manual para parts. Não converter arte automaticamente. O catálogo entregue está vazio, roupas ainda serão criadas.
