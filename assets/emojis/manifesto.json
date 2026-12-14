@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 1,
+  "canvas": [
+    192,
+    192
+  ],
+  "format": "PNG RGBA",
+  "items": [
+    {
+      "id": "emoji_sorriso",
+      "label": "sorriso",
+      "token": ":sorriso:",
+      "file": "emojis/sorriso.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_tranquilo",
+      "label": "tranquilo",
+      "token": ":tranquilo:",
+      "file": "emojis/tranquilo.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_piscadinha",
+      "label": "piscadinha",
+      "token": ":piscadinha:",
+      "file": "emojis/piscadinha.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_risada",
+      "label": "risada",
+      "token": ":risada:",
+      "file": "emojis/risada.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_lingua",
+      "label": "lingua",
+      "token": ":lingua:",
+      "file": "emojis/lingua.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_timido",
+      "label": "timido",
+      "token": ":timido:",
+      "file": "emojis/timido.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_triste",
+      "label": "triste",
+      "token": ":triste:",
+      "file": "emojis/triste.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_surpreso",
+      "label": "surpreso",
+      "token": ":surpreso:",
+      "file": "emojis/surpreso.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_entediado",
+      "label": "entediado",
+      "token": ":entediado:",
+      "file": "emojis/entediado.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_decepcionado",
+      "label": "decepcionado",
+      "token": ":decepcionado:",
+      "file": "emojis/decepcionado.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_desgostoso",
+      "label": "desgostoso",
+      "token": ":desgostoso:",
+      "file": "emojis/desgostoso.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_desconfiado",
+      "label": "desconfiado",
+      "token": ":desconfiado:",
+      "file": "emojis/desconfiado.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_lagrima",
+      "label": "lagrima",
+      "token": ":lagrima:",
+      "file": "emojis/lagrima.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_contrariado",
+      "label": "contrariado",
+      "token": ":contrariado:",
+      "file": "emojis/contrariado.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_chorando",
+      "label": "chorando",
+      "token": ":chorando:",
+      "file": "emojis/chorando.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_coracao_vermelho",
+      "label": "coracao vermelho",
+      "token": ":coracao_vermelho:",
+      "file": "emojis/coracao_vermelho.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_coracao_roxo",
+      "label": "coracao roxo",
+      "token": ":coracao_roxo:",
+      "file": "emojis/coracao_roxo.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_coracao_partido",
+      "label": "coracao partido",
+      "token": ":coracao_partido:",
+      "file": "emojis/coracao_partido.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_diabinho",
+      "label": "diabinho",
+      "token": ":diabinho:",
+      "file": "emojis/diabinho.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_carinho",
+      "label": "carinho",
+      "token": ":carinho:",
+      "file": "emojis/carinho.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_beijo",
+      "label": "beijo",
+      "token": ":beijo:",
+      "file": "emojis/beijo.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_labios",
+      "label": "labios",
+      "token": ":labios:",
+      "file": "emojis/labios.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_apaixonado",
+      "label": "apaixonado",
+      "token": ":apaixonado:",
+      "file": "emojis/apaixonado.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_mandando_beijo",
+      "label": "mandando beijo",
+      "token": ":mandando_beijo:",
+      "file": "emojis/mandando_beijo.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_dentes",
+      "label": "dentes",
+      "token": ":dentes:",
+      "file": "emojis/dentes.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_dentinho",
+      "label": "dentinho",
+      "token": ":dentinho:",
+      "file": "emojis/dentinho.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_rindo_lagrimas",
+      "label": "rindo lagrimas",
+      "token": ":rindo_lagrimas:",
+      "file": "emojis/rindo_lagrimas.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_anjo",
+      "label": "anjo",
+      "token": ":anjo:",
+      "file": "emojis/anjo.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_festa",
+      "label": "festa",
+      "token": ":festa:",
+      "file": "emojis/festa.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_oculos",
+      "label": "oculos",
+      "token": ":oculos:",
+      "file": "emojis/oculos.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_positivo",
+      "label": "positivo",
+      "token": ":positivo:",
+      "file": "emojis/positivo.png",
+      "category": "gestos_objetos"
+    },
+    {
+      "id": "emoji_negativo",
+      "label": "negativo",
+      "token": ":negativo:",
+      "file": "emojis/negativo.png",
+      "category": "gestos_objetos"
+    },
+    {
+      "id": "emoji_ok",
+      "label": "ok",
+      "token": ":ok:",
+      "file": "emojis/ok.png",
+      "category": "gestos_objetos"
+    },
+    {
+      "id": "emoji_forca",
+      "label": "forca",
+      "token": ":forca:",
+      "file": "emojis/forca.png",
+      "category": "gestos_objetos"
+    },
+    {
+      "id": "emoji_maos_juntas",
+      "label": "maos juntas",
+      "token": ":maos_juntas:",
+      "file": "emojis/maos_juntas.png",
+      "category": "gestos_objetos"
+    },
+    {
+      "id": "emoji_rosa",
+      "label": "rosa",
+      "token": ":rosa:",
+      "file": "emojis/rosa.png",
+      "category": "gestos_objetos"
+    },
+    {
+      "id": "emoji_foguete",
+      "label": "foguete",
+      "token": ":foguete:",
+      "file": "emojis/foguete.png",
+      "category": "gestos_objetos"
+    },
+    {
+      "id": "emoji_rubi",
+      "label": "rubi",
+      "token": ":rubi:",
+      "file": "emojis/rubi.png",
+      "category": "gestos_objetos"
+    },
+    {
+      "id": "emoji_fogo",
+      "label": "fogo",
+      "token": ":fogo:",
+      "file": "emojis/fogo.png",
+      "category": "gestos_objetos"
+    },
+    {
+      "id": "emoji_proibido",
+      "label": "proibido",
+      "token": ":proibido:",
+      "file": "emojis/proibido.png",
+      "category": "gestos_objetos"
+    },
+    {
+      "id": "emoji_cerveja",
+      "label": "cerveja",
+      "token": ":cerveja:",
+      "file": "emojis/cerveja.png",
+      "category": "gestos_objetos"
+    },
+    {
+      "id": "emoji_coco",
+      "label": "coco",
+      "token": ":coco:",
+      "file": "emojis/coco.png",
+      "category": "gestos_objetos"
+    },
+    {
+      "id": "emoji_troll",
+      "label": "troll",
+      "token": ":troll:",
+      "file": "emojis/troll.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_implorando",
+      "label": "implorando",
+      "token": ":implorando:",
+      "file": "emojis/implorando.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_fumando",
+      "label": "fumando",
+      "token": ":fumando:",
+      "file": "emojis/fumando.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_gato",
+      "label": "gato",
+      "token": ":gato:",
+      "file": "emojis/gato.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_lagrimas_vermelhas",
+      "label": "lagrimas vermelhas",
+      "token": ":lagrimas_vermelhas:",
+      "file": "emojis/lagrimas_vermelhas.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_sono_azul",
+      "label": "sono azul",
+      "token": ":sono_azul:",
+      "file": "emojis/sono_azul.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_furioso",
+      "label": "furioso",
+      "token": ":furioso:",
+      "file": "emojis/furioso.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_enjoado",
+      "label": "enjoado",
+      "token": ":enjoado:",
+      "file": "emojis/enjoado.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_olhar_de_lado",
+      "label": "olhar de lado",
+      "token": ":olhar_de_lado:",
+      "file": "emojis/olhar_de_lado.png",
+      "category": "expressoes"
+    }
+  ],
+  "chatDisplayPx": 24,
+  "pickerDisplayPx": 44,
+  "scope": "in_game"
+}

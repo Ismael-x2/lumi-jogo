@@ -370,6 +370,12 @@ html{touch-action:manipulation}
 .msala-emo[hidden]{display:none}
 .msala-emo button{height:42px;border:0;border-radius:10px;background:none;font-size:24px;line-height:1;cursor:pointer}
 .msala-emo button:active{background:#ffffff2e}
+.msala-emo{display:block}.msala-emo[hidden]{display:none}
+.msala-emo .emo-lumi{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid #ffffff26}
+.msala-emo .emo-lumi button{height:auto;min-height:48px;padding:2px;display:grid;place-items:center}
+.msala-emo .emo-sis{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:2px}
+img.lumi-emo{display:inline-block;vertical-align:-6px;object-fit:contain;margin:0 1px}
+.msala-emo img.lumi-emo{vertical-align:middle;margin:0}
 .msala-emo button:focus-visible{outline:2px solid #e3f08a}
 .msala-dig #mSalaDig{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 8px 0 4px;border:0;border-radius:22px;background:#fff;color:#8a8a8a;font:400 15px Rubik,system-ui,sans-serif;text-align:left;cursor:text}
   .msala-dig span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1148,6 +1154,7 @@ load().then(()=>{
 <script src="assets/cenario_verdalia/manifesto.js"></script>
 <script src="cenario_verdalia.js"></script>
 <script src="boneco_neve.js"></script>
+<script src="emojis.js"></script>
 <script src="mundo.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <script src="prisao.js"></script>

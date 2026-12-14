@@ -593,7 +593,7 @@
   // cartão ao vivo (estilo live) acima do personagem; mostra as 3 últimas mensagens
   function cardLive(nome, t) {
     const f = $('mFala'), c = document.createElement('div'), b = document.createElement('b');
-    c.className = 'mfcard'; b.textContent = nome; c.append(b, t); f.append(c);
+    c.className = 'mfcard'; b.textContent = nome; c.append(b, window.LumiEmojis ? LumiEmojis.frag(t) : t); f.append(c);
     while (f.children.length > 3) f.firstChild.remove();
     requestAnimationFrame(() => c.classList.add('on'));
     setTimeout(() => { c.classList.remove('on'); setTimeout(() => c.remove(), 400); }, 6000);
@@ -625,7 +625,7 @@
     if (tipo === 'top') av.innerHTML = balao(); else av.textContent = (nome || '?').trim().charAt(0).toUpperCase();
     const b = document.createElement('div'); b.className = 'msg-b';
     const h = document.createElement('header'), n = document.createElement('span'), t = document.createElement('time'), p = document.createElement('p');
-    n.textContent = nome; t.textContent = hora(); p.textContent = texto; h.append(n, t); b.append(h, p); m.append(av, b); log.append(m);
+    n.textContent = nome; t.textContent = hora(); if (window.LumiEmojis) p.append(LumiEmojis.frag(texto)); else p.textContent = texto; h.append(n, t); b.append(h, p); m.append(av, b); log.append(m);
     while (log.children.length > 50) log.children[1]?.remove();
     log.scrollTop = log.scrollHeight;
     salaFadeRaf();
@@ -662,12 +662,15 @@
   $('mSalaIn').addEventListener('blur', () => { digitando(false); travarAltura(false); });
   // emojis: o botão dentro da caixa abre a lista; tocar num emoji o coloca no texto (onde estava o cursor), sem enviar
   const EMOJIS = ['😀','😂','🤣','😊','😍','😘','😎','🤩','😉','😜','🤔','😮','😢','😭','😡','🥶','🥳','😴','🤗','🙄','😈','👍','👎','👏','🙌','🙏','💪','👋','✌️','❤️','💔','🔥','⭐','✨','🎉','🎁','💎','💰','❄️','⛄','🌙','👑','💀','👻','🚀','🌍'];
-  $('mSalaEmo').innerHTML = EMOJIS.map(c => `<button type="button" aria-label="Inserir ${c}">${c}</button>`).join('');
+  $('mSalaEmo').innerHTML = '<div class="emo-lumi" role="group" aria-label="Emojis do Lumi"></div><div class="emo-sis" role="group" aria-label="Outros emojis">' + EMOJIS.map(c => `<button type="button" aria-label="Inserir ${c}">${c}</button>`).join('') + '</div>';
+  if (window.LumiEmojis) $('mSalaEmo').firstChild.append(...LumiEmojis.itens.map(e => { // PNGs do catálogo; o que entra no texto é o token
+    const b = document.createElement('button'); b.type = 'button'; b.dataset.tok = e.token; b.setAttribute('aria-label', 'Inserir ' + e.label);
+    b.append(LumiEmojis.img(e, LumiEmojis.seletorPx)); return b; }));
   function painelEmoji(on) { $('mSalaEmo').hidden = !on; $('mSalaEmoBtn').setAttribute('aria-expanded', String(on)); }
   $('mSalaEmoBtn').onclick = () => painelEmoji($('mSalaEmo').hidden);
   $('mSalaEmo').onclick = e => {
     const b = e.target.closest('button'), inp = $('mSalaIn'); if (!b) return;
-    const c = b.textContent; if (inp.value.length + c.length > inp.maxLength) return;
+    const c = b.dataset.tok || b.textContent; if (inp.value.length + c.length > inp.maxLength) return;
     const i = inp.selectionStart ?? inp.value.length, f = inp.selectionEnd ?? i;
     inp.setRangeText(c, i, f, 'end'); digitando(true); // a lista fica aberta para escolher mais de um
   };
@@ -700,7 +703,7 @@
     e.preventDefault(); const t = $('mCIn').value.trim(); if (!t) return; $('mCIn').value = ''; digitando(false); enviar(t);
   });
   function enviar(t) {
-    const li = document.createElement('p'), b = document.createElement('b'); b.textContent = $('mTag').textContent; li.append(b, t);
+    const li = document.createElement('p'), b = document.createElement('b'); b.textContent = $('mTag').textContent; li.append(b, window.LumiEmojis ? LumiEmojis.frag(t) : t);
     const log = $('mCLog'); log.append(li); while (log.children.length > 40) log.firstChild.remove(); log.scrollTop = log.scrollHeight;
     cardLive(b.textContent, t); salaMsg(b.textContent, t, 'eu');
   }
