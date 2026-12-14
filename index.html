@@ -786,7 +786,7 @@ const lookKey=()=>JSON.stringify({v4:worn.size?null:V4S,b:BPOSE,w:[...worn].sort
 let savedKey=null;
 function saveLook(){
  const data={worn:[...worn],variants:VSEL,poses:POSE,basePose:BPOSE,v4:worn.size||v4Vazio(V4S)?null:V4S,savedAt:new Date().toISOString()};
- try{localStorage.setItem('armario-aparencia-salva',JSON.stringify(data));SAVED=data;savedKey=lookKey();toast('Aparência salva. Você vai nascer com esse visual.')}
+ try{localStorage.setItem('armario-aparencia-salva',JSON.stringify(data));SAVED=data;savedKey=lookKey();if(window.LUMI_MP)LUMI_MP.salvarVisual();toast('Aparência salva. Você vai nascer com esse visual.')}
  catch(e){toast('Não deu para salvar neste navegador.')}
  updateSaveBtn();
 }
@@ -1333,6 +1333,7 @@ try{window.LumiVestuarioV4={cfg,V,cat:V.indexCatalog(catalogo),atlas,atlasSize};
 <script src="emojis.js"></script>
 <script src="mundo.js"></script>
 <script src="balada.js"></script>
+<script src="multiplayer.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <script src="prisao.js"></script>
 

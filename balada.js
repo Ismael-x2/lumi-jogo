@@ -40,28 +40,46 @@
     }
     return out;
   }
-  function soltar() { if (quadros && quadros.blobs) quadros.blobs.forEach(u => URL.revokeObjectURL(u)); quadros = null; chave = null; }
+  // quadros por combinação de peças (o seu personagem e os outros jogadores da sala), guardados e reaproveitados
+  const cache = new Map(); // chave -> { q: quadros | null | undefined, p: Promise }
+  const chaveDe = ids => JSON.stringify([...ids].sort());
+  function prepIds(ids) {
+    const k = chaveDe(ids); let c = cache.get(k); if (c) return c.p;
+    c = { q: undefined }; cache.set(k, c);
+    c.p = (async () => {
+      await dados(); const m = D.manifesto;
+      const plano0 = D.planFrame(m, { equippedIds: ids, frame: 0 }); if (!plano0) return null; // peça sem variante de dança: parado
+      let q;
+      if (!plano0.masks.length && !plano0.layers.length) { // corpo base ou conjunto completo: um quadro inteiro do atlas
+        const fs = Array.from({ length: 16 }, (_, i) => D.planFrame(m, { equippedIds: ids, frame: i }).base);
+        await Promise.all([...new Set(fs.map(f => D.mapa[f][0]))].map(img)); // só troca depois de carregar tudo
+        q = fs.map(f => ({ svg: camada(f) }));
+      } else {
+        const urls = await montar(ids); if (!urls) return null;
+        q = urls.map(u => ({ svg: `<image href="${u}" x="0" y="0" width="1128" height="1394"/>` })); q.blobs = urls;
+      }
+      return q;
+    })().catch(e => { console.warn('[balada]', e.message); return null; }).then(q => { c.q = q; return q; });
+    // limite de combinações guardadas (não solta a do seu personagem)
+    if (cache.size > 12) for (const [k0, c0] of cache) { if (k0 === chave || k0 === k) continue; if (c0.q && c0.q.blobs) c0.q.blobs.forEach(u => URL.revokeObjectURL(u)); cache.delete(k0); break; }
+    return c.p;
+  }
+  function soltar() { quadros = null; chave = null; }
 
   // prepara os quadros do visual salvo; null = não dança (fica parado vestido)
   async function preparar() {
     const ids = window.__arm && __arm.danca ? __arm.danca() : null;
     if (ids === null) return null;
-    await dados(); const m = D.manifesto;
-    const k = JSON.stringify([...ids].sort()); if (k === chave && quadros) return quadros;
-    soltar();
-    if (!D.planFrame(m, { equippedIds: ids, frame: 0 })) return null; // peça sem variante de dança: parado
-    const plano0 = D.planFrame(m, { equippedIds: ids, frame: 0 });
-    let q;
-    if (!plano0.masks.length && !plano0.layers.length) { // corpo base ou conjunto completo: um quadro inteiro do atlas
-      const fs = Array.from({ length: 16 }, (_, i) => D.planFrame(m, { equippedIds: ids, frame: i }).base);
-      await Promise.all([...new Set(fs.map(f => D.mapa[f][0]))].map(img)); // só troca depois de carregar tudo
-      q = fs.map(f => ({ svg: camada(f) }));
-    } else {
-      const urls = await montar(ids); if (!urls) return null;
-      q = urls.map(u => ({ svg: `<image href="${u}" x="0" y="0" width="1128" height="1394"/>` })); q.blobs = urls; // soltos em soltar()
-    }
-    chave = k; quadros = q;
-    return q;
+    const k = chaveDe(ids); if (k === chave && quadros) return quadros;
+    const q = await prepIds(ids); if (!q) return null;
+    chave = k; quadros = q; return q;
+  }
+  // quadro atual da dança para outra combinação de peças (outros jogadores); null enquanto prepara ou sem dança
+  function quadroDe(ids) {
+    if (!est || !est.ativa || RM.matches || !Array.isArray(ids)) return null;
+    const c = cache.get(chaveDe(ids)); if (!c) { prepIds(ids); return null; } if (!c.q) return null;
+    const idx = D.frameIndex(Date.now() + offset, est.inicio_ms, est.ritmo, 16);
+    return { idx, svg: svg(c.q[idx].svg) };
   }
 
   function heroi() { const h = $('mHero'); return h && !$('pg-mundo').hidden ? h : null; }
@@ -170,6 +188,6 @@
     addEventListener('storage', e => { if (e.key === 'armario-aparencia-salva') { soltar(); aplicar(); } });
   }
   addEventListener('pagehide', saiuDaNoturna);
-  window.LUMI_DANCA = { _estado: () => ({ est, dancando: !!svgAtual, quadro: quadroAtual, chave }), refazer: () => { soltar(); aplicar(); } };
+  window.LUMI_DANCA = { quadroDe, _estado: () => ({ est, dancando: !!svgAtual, quadro: quadroAtual, chave }), refazer: () => { soltar(); aplicar(); } };
   (document.readyState === 'loading' ? addEventListener('DOMContentLoaded', iniciar) : setTimeout(iniciar, 0));
 })();

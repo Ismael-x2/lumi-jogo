@@ -483,6 +483,7 @@
     trava(true); pulando = true; const ini = performance.now(); marca(t.px, t.py);
     const st = $('mStage'), h = $('mHero'), sh = $('mShadow');
     const dur = T(Math.min(900, 380 + dist * .9)), alt = Math.min(160, 50 + dist * .25);
+    dispatchEvent(new CustomEvent('lumi-mover', { detail: { x: t.wx, y: t.dy, dur, alt } })); // os outros jogadores veem o pulo
     const N = 16, kS = [], kH = [], kSh = [];
     for (let i = 0; i <= N; i++) {
       const k = i / N, arco = 4 * k * (1 - k);
