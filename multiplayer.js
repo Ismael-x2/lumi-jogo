@@ -47,8 +47,11 @@
       if (sb.realtime && sb.realtime.setAuth) await sb.realtime.setAuth(s.access_token);
       const c = sb.channel('lumi:planeta:' + planeta, { config: { private: true, presence: { key: eu } } });
       c.on('presence', { event: 'sync' }, () => sincronizar(c));
+      // chat da sala: cada mensagem nova gravada no servidor para este planeta (quem escreveu vem do servidor)
+      c.on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'lumi_chat', filter: 'planeta=eq.' + planeta }, ev => { if (canal === c) receberChat(ev.new); });
+      vistas.clear();
       canal = c; canalPlaneta = planeta;
-      c.subscribe(st => { if (st === 'SUBSCRIBED' && canal === c) { ultimoEnvio = ''; enviar(); } else if ((st === 'CHANNEL_ERROR' || st === 'TIMED_OUT') && canal === c) console.warn('[multiplayer] canal', st); });
+      c.subscribe(st => { if (st === 'SUBSCRIBED' && canal === c) { ultimoEnvio = ''; enviar(); historico(c, planeta); } else if ((st === 'CHANNEL_ERROR' || st === 'TIMED_OUT') && canal === c) console.warn('[multiplayer] canal', st); });
     } catch (e) { console.warn('[multiplayer]', e.message); }
     finally { entrando = false; }
   }
@@ -57,6 +60,40 @@
     for (const r of remotos.values()) r.el.remove(); remotos.clear(); contador(1);
     if (c) { try { await c.untrack(); } catch (e) {} try { await window.LUMI_SB()?.removeChannel(c); } catch (e) {} }
   }
+
+  // ---------- chat da sala
+  const vistas = new Set();
+  async function historico(c, planeta) {
+    if (!window.LUMI_CHAT) return;
+    try { const l = await LUMI_CHAT.recentes(planeta); if (canal !== c) return; for (const m of l || []) receberChat({ ...m, antiga: true }); } catch (e) { console.warn('[chat]', e.message); }
+  }
+  function receberChat(m) {
+    if (!m || vistas.has(m.id) || !window.MUNDO || !MUNDO.chatMsg) return; vistas.add(m.id);
+    const nome = m.nome || (m.usuario ? '@' + m.usuario : 'Jogador');
+    MUNDO.chatMsg(nome, String(m.texto || ''));
+    if (!m.antiga) balao(m.user_id, String(m.texto || ''));
+  }
+  async function chat(t) {
+    const p = canalPlaneta; if (!p || !window.LUMI_CHAT) throw new Error('Sem conexão com a sala.');
+    const m = await LUMI_CHAT.enviar(p, t); vistas.add(m.id); return m;
+  }
+  function balao(id, t) {
+    const r = remotos.get(id); if (!r) return;
+    r.fala.replaceChildren(window.LumiEmojis ? LumiEmojis.frag(t) : document.createTextNode(t));
+    r.fala.classList.add('on'); clearTimeout(r.falaT); r.falaT = setTimeout(() => r.fala.classList.remove('on'), 5000);
+  }
+  // tocar no outro jogador abre o perfil dele (só leitura)
+  function abrirPerfil(id) {
+    const p = perfis.get(id);
+    if (p && p.usuario) location.hash = 'perfil/' + encodeURIComponent(p.usuario);
+    else if (window.MUNDO) MUNDO.salaMsg('Aviso', (p && p.nome ? p.nome : 'Este jogador') + ' ainda não escolheu um @usuário.', '');
+  }
+  (() => { const st = document.createElement('style');
+    st.textContent = `.mremoto .mrtoque{position:absolute;left:18%;right:18%;top:8%;bottom:0;pointer-events:auto;background:transparent;border:0;padding:0;cursor:pointer;border-radius:30%}
+.mremoto .mrtoque:focus-visible{outline:2px solid #79faff}
+.mremoto .mrfala{position:absolute;left:50%;bottom:100%;transform:translate(-50%,6px);width:max-content;max-width:min(60vw,240px);padding:6px 12px;border-radius:14px;background:#fff;color:#1b1231;font:600 13px/1.3 Rubik,system-ui,sans-serif;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;overflow-wrap:anywhere}
+.mremoto .mrfala.on{opacity:1;transform:translate(-50%,-4px)}.mremoto .mrfala img{width:20px;height:20px;vertical-align:-4px}`;
+    document.head.append(st); })();
 
   // ---------- quem está na sala
   function sincronizar(c) {
@@ -80,10 +117,11 @@
     if (!r) {
       if (remotos.size >= MAX) return;
       const el = document.createElement('div'); el.className = 'mstage mremoto'; el.setAttribute('aria-hidden', 'true');
-      el.innerHTML = '<div class="mshadow"></div><div class="mhero"></div><div class="mtag on"></div>';
-      const [sh, hero, tag] = el.children; sh.style.opacity = .75; sh.style.transform = 'translateX(-50%) scale(1)'; hero.style.opacity = 1;
+      el.innerHTML = '<div class="mshadow"></div><div class="mhero"></div><div class="mtag on"></div><div class="mrfala" role="status"></div><button type="button" class="mrtoque"></button>';
+      const [sh, hero, tag, fala, toque] = el.children; el.removeAttribute('aria-hidden');
+      toque.onclick = e => { e.stopPropagation(); abrirPerfil(id); }; sh.style.opacity = .75; sh.style.transform = 'translateX(-50%) scale(1)'; hero.style.opacity = 1;
       const st = $('mStage'); st.parentNode.insertBefore(el, st); // eu fico na frente
-      r = { el, hero, tag, sh, meta: null, x: lim(meta.x, -50, 50), y: lim(meta.y, 0, .5), de: null, para: null, figKey: '', quadro: -1 };
+      r = { el, hero, tag, sh, fala, toque, meta: null, x: lim(meta.x, -50, 50), y: lim(meta.y, 0, .5), de: null, para: null, figKey: '', quadro: -1 };
       remotos.set(id, r); tagNome(id);
     }
     const antes = r.meta; r.meta = meta;
@@ -104,7 +142,7 @@
     catch (e) { console.warn('[multiplayer] perfis', e.message); }
     finally { falta.forEach(id => pedindo.delete(id)); for (const id of falta) { tagNome(id); const r = remotos.get(id); if (r) r.figKey = ''; } }
   }
-  function tagNome(id) { const r = remotos.get(id), p = perfis.get(id); if (r) r.tag.textContent = p ? (p.nome || (p.usuario ? '@' + p.usuario : 'Jogador')) : '…'; } // texto, nunca HTML
+  function tagNome(id) { const r = remotos.get(id), p = perfis.get(id); if (!r) return; r.tag.textContent = p ? (p.nome || (p.usuario ? '@' + p.usuario : 'Jogador')) : '…'; r.toque.setAttribute('aria-label', 'Ver perfil de ' + r.tag.textContent); } // texto, nunca HTML
 
   // ---------- desenho (posição a cada quadro; figura só quando muda)
   function loop(ms) {
@@ -146,5 +184,5 @@
   addEventListener('lumi:conectado', () => { ultimo = ''; salvarVisual(); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden && remotos.size && !raf) raf = requestAnimationFrame(loop); });
   addEventListener('resize', () => { ultimoEnvio = ''; });
-  window.LUMI_MP = { salvarVisual, _estado: () => ({ planeta: canalPlaneta, conectado: !!(canal && canal.state === 'joined'), eu, remotos: [...remotos].map(([id, r]) => ({ id, nome: r.tag.textContent, x: +r.x.toFixed(3), y: +r.y.toFixed(3), visivel: r.el.style.visibility !== 'hidden', fig: r.figKey.slice(0, 12), quadro: r.quadro })) }) };
+  window.LUMI_MP = { salvarVisual, chat, chatOn: () => !!(canal && canal.state === 'joined' && canalPlaneta && window.MUNDO && MUNDO.planeta === canalPlaneta), _estado: () => ({ planeta: canalPlaneta, conectado: !!(canal && canal.state === 'joined'), eu, remotos: [...remotos].map(([id, r]) => ({ id, nome: r.tag.textContent, x: +r.x.toFixed(3), y: +r.y.toFixed(3), visivel: r.el.style.visibility !== 'hidden', fig: r.figKey.slice(0, 12), quadro: r.quadro })) }) };
 })();

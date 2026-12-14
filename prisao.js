@@ -300,6 +300,10 @@
   // balada coletiva: estado público por planeta; ligar/desligar só dono ou DJ (o servidor confere)
   // multiplayer: cliente do Supabase (canais de presença) e visual do corpo novo salvo na conta
   window.LUMI_SB = () => (sb && eu ? sb : null);
+  window.LUMI_CHAT = {
+    enviar: (p, t) => rpc('lumi_chat_enviar', { p_planeta: p, p_texto: t }),
+    recentes: p => rpc('lumi_chat_recentes', { p_planeta: p }),
+  };
   window.LUMI_VISUAL = {
     salvar: v => rpc('lumi_visual_v4_salvar', { p_visual: v }),
     publicos: ids => rpc('lumi_publicos', { p_ids: ids }),

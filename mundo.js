@@ -706,10 +706,18 @@
   $('mChat').addEventListener('submit', e => {
     e.preventDefault(); const t = $('mCIn').value.trim(); if (!t) return; $('mCIn').value = ''; digitando(false); enviar(t);
   });
-  function enviar(t) {
-    const li = document.createElement('p'), b = document.createElement('b'); b.textContent = $('mTag').textContent; li.append(b, window.LumiEmojis ? LumiEmojis.frag(t) : t);
+  // mostra uma mensagem nos dois chats (texto sempre como texto/emoji, nunca HTML); eu = minha (balão em cima do meu personagem)
+  function chatMsg(nome, t, eu) {
+    const li = document.createElement('p'), b = document.createElement('b'); b.textContent = nome; li.append(b, window.LumiEmojis ? LumiEmojis.frag(t) : t);
     const log = $('mCLog'); log.append(li); while (log.children.length > 40) log.firstChild.remove(); log.scrollTop = log.scrollHeight;
-    cardLive(b.textContent, t); salaMsg(b.textContent, t, 'eu');
+    if (eu) cardLive(nome, t); salaMsg(nome, t, eu ? 'eu' : '');
+  }
+  // logado: a mensagem vai pelo servidor para todos do planeta; sem conta: fica só neste aparelho
+  async function enviar(t) {
+    const mp = window.LUMI_MP;
+    if (!(mp && mp.chatOn && mp.chatOn())) { chatMsg($('mTag').textContent, t, true); return; }
+    try { const m = await mp.chat(t); chatMsg(m.nome || $('mTag').textContent, t, true); }
+    catch (e) { salaMsg('Aviso', e.message || 'Não foi possível enviar.', ''); if (!$('mSalaIn').value) $('mSalaIn').value = t; }
   }
   addEventListener('keydown', e => { if (e.key === 'Escape' && !$('mChat').hidden) abrirChat(false); });
   pg.addEventListener('pointerup', solta); pg.addEventListener('pointercancel', solta);
@@ -729,7 +737,8 @@
     },
     get planeta() { return atual.id; }, get pos() { return [WX, MY, CAM]; }, get deitado() { return deitado; }, deitar: () => deitar(), planetas: PLANETAS.map(p => p.id),
     teletransportar: id => teletransportar(PLANETAS.find(p => p.id === id)),
-    salaMsg: (n, t, k) => salaMsg(n, t, k)
+    salaMsg: (n, t, k) => salaMsg(n, t, k),
+    chatMsg: (n, t) => chatMsg(n, t, false)
   };
   if (!$('pg-mundo').hidden) MUNDO.show(true);
 })();
