@@ -652,7 +652,8 @@
   addEventListener('resize', salaFadeRaf);
   function salaTopico(p) { $('mSalaLog').innerHTML = ''; salaMsg('Tópico', '⭐ ' + (TOPICOS[p.id] || p.sub) + ' ⭐', 'top'); }
   $('mSalaMenu').onclick = () => $('handle').click();
-  $('mSalaMsg').onclick = () => abrirChat(true);
+  // envelope: abre e fecha o painel do chat
+  $('mSalaMsg').onclick = () => { const s = $('mSala'), aberto = !s.classList.toggle('min'); $('mSalaMsg').setAttribute('aria-expanded', String(aberto)); if (!aberto) painelEmoji(false); };
   // caixa do painel: o texto é digitado aqui mesmo e enviado com Enter ou com a setinha
   $('mSalaDig').addEventListener('submit', e => {
     e.preventDefault(); const t = $('mSalaIn').value.trim(); if (!t) return; $('mSalaIn').value = ''; digitando(false); painelEmoji(false); enviar(t);
@@ -674,7 +675,8 @@
     const i = inp.selectionStart ?? inp.value.length, f = inp.selectionEnd ?? i;
     inp.setRangeText(c, i, f, 'end'); digitando(true); // a lista fica aberta para escolher mais de um
   };
-  $('mSalaMin').onclick = () => { const s = $('mSala'), min = !s.classList.toggle('min'); $('mSalaMin').setAttribute('aria-expanded', String(min)); };
+  // dois quadradinhos: vai para a última tela aberta (perfil, armário...) sem sair do planeta; o botão igual lá traz de volta
+  $('mSalaMin').onclick = () => { if (window.LUMI_TROCA) LUMI_TROCA(); };
   // balão "digitando" ao lado do personagem enquanto há texto sendo escrito (some logo que você para de teclar)
   let digT = 0;
   function digitando(on) { clearTimeout(digT); $('mDig').classList.toggle('on', on && !deitado); if (on) digT = setTimeout(() => $('mDig').classList.remove('on'), 900); }
