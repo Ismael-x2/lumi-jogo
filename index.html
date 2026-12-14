@@ -31,7 +31,7 @@ header{padding:18px 0 12px}
 .btn{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:500}
 .btn:hover:not(:disabled){border-color:var(--acc)}.btn:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.stage{position:relative;border-radius:22px;overflow:hidden;background:radial-gradient(ellipse 50% 60% at 50% 42%,var(--spot),var(--panel) 70%);border:1px solid var(--line);height:min(70.3vh,703px)}
+.stage{position:relative;border-radius:22px;overflow:hidden;background:radial-gradient(ellipse 50% 60% at 50% 42%,var(--spot),var(--panel) 70%);border:1px solid var(--line);height:min(61vh,610px)}
 .reel{height:100%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior:contain;scrollbar-width:none}
 .reel::-webkit-scrollbar{display:none}
 .slide{flex:none;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:56px 20px 16px 120px;transition:opacity .45s ease,transform .45s ease;opacity:.35;transform:scale(.9)}
@@ -246,6 +246,17 @@ body.dragging .drawer,body.dragging .shade{transition:none}
 .music svg{width:22px;height:22px;stroke:var(--acc);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .music .off{display:none}.music[aria-pressed=false] .on{display:none}.music[aria-pressed=false] .off{display:block}
 .music[aria-pressed=true]::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--acc);opacity:.5;animation:mpulse 2s ease-out infinite}
+.troca{position:fixed;right:max(6px,env(safe-area-inset-right));top:calc(4px + env(safe-area-inset-top));z-index:41;width:44px;height:44px;padding:0;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--acc);cursor:pointer;display:none;place-items:center;box-shadow:0 4px 14px rgb(40 20 80/.18)}
+.troca svg{width:26px;height:26px}body:not([data-page=mundo]) .wrap>header{padding-right:46px}body:not([data-page=mundo]) .pf-icr{right:calc(60px + env(safe-area-inset-right))}.troca:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+body:not([data-page=mundo]) .troca{display:grid}
+/* cabeçalho das telas (Menu, Armário, Loteria) igual à barra do planeta: ⋮ à esquerda, nome da tela, quadradinhos à direita */
+body:is([data-page=menu],[data-page=roupas],[data-page=loteria]) .wrap>header{position:sticky;top:0;z-index:40;margin:0 calc(50% - 50vw) 14px;height:calc(52px + env(safe-area-inset-top));padding:env(safe-area-inset-top) calc(max(6px,env(safe-area-inset-right)) + 50px) 0 calc(max(6px,env(safe-area-inset-left)) + 50px);gap:6px;background:var(--card);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid var(--line);border-radius:0 0 16px 16px;box-shadow:0 8px 28px #0007;color:var(--ink)}
+body:is([data-page=menu],[data-page=roupas],[data-page=loteria]) .wrap>header h1{font:400 clamp(18px,5vw,24px)/1 Rubik,system-ui,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:var(--ink);padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body:is([data-page=menu],[data-page=roupas],[data-page=loteria]) .tab-handle{top:calc(4px + env(safe-area-inset-top));left:max(6px,env(safe-area-inset-left));width:44px;height:44px;border:0;border-radius:10px;background:none;box-shadow:none}
+body:is([data-page=menu],[data-page=roupas],[data-page=loteria]) .tab-handle::after{background:var(--acc);box-shadow:0 -7.5px 0 var(--acc),0 7.5px 0 var(--acc)}
+body:is([data-page=menu],[data-page=roupas],[data-page=loteria]) .troca{border:0;background:none;box-shadow:none;color:var(--acc)}
+body:is([data-page=menu],[data-page=roupas],[data-page=loteria]) :is(.tab-handle,.troca):focus-visible{outline:2px solid var(--acc);outline-offset:0}
+body[data-page=roupas] .tabs{top:calc(52px + env(safe-area-inset-top))}
 @keyframes mpulse{from{transform:scale(.9);opacity:.6}to{transform:scale(1.25);opacity:0}}
 @media(prefers-reduced-motion:reduce){.music::after{animation:none!important}}
 @media(prefers-reduced-motion:reduce){.drawer,.shade{transition:none}}
@@ -253,7 +264,8 @@ body.dragging .drawer,body.dragging .shade{transition:none}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:14px 0 10px;position:sticky;top:0;background:var(--bg);z-index:2}
 .tab{flex:none;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid transparent;background:transparent;cursor:pointer;font-weight:500;color:var(--mute)}
 .tab[aria-selected=true]{background:var(--card);border-color:var(--acc);color:var(--ink)}
-.grid{display:grid;grid-auto-flow:column;grid-auto-columns:124px;align-items:stretch;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding:0 2px;padding:2px 2px 14px;margin-bottom:48px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+:root{--cardw:92px}
+.grid{display:grid;grid-auto-flow:column;grid-auto-columns:var(--cardw);align-items:stretch;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding:0 2px;padding:2px 2px 14px;margin-bottom:48px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
 .grid>*{scroll-snap-align:start}
 .grid:has(>.none){display:block}
 .none{grid-column:1/-1;border:1.5px dashed var(--line);border-radius:16px;padding:28px 20px;text-align:center;color:var(--mute)}
@@ -261,11 +273,11 @@ body.dragging .drawer,body.dragging .shade{transition:none}
 .card[aria-pressed=true]{border-color:var(--acc);background:var(--accbg)}
 .card svg{width:100%;aspect-ratio:1;display:block}
 .vcard{cursor:default;position:relative}.vmain{all:unset;cursor:pointer;display:flex;flex-direction:column}
-.vopts{position:absolute;top:9px;right:9px;display:flex;flex-direction:column;gap:5px;max-height:calc(100% - 50px);overflow-y:auto;scrollbar-width:none}.vopts::-webkit-scrollbar{display:none}.vopt{position:relative;flex:none;width:28px;height:28px;border:1.5px solid var(--line);border-radius:50%;background:var(--card);padding:2px;cursor:pointer;display:grid;place-items:center;box-shadow:0 1px 4px rgb(0 0 0/.25)}.vopt>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vopts{position:absolute;top:9px;right:2px;display:flex;flex-direction:column;gap:5px;max-height:calc(100% - 50px);overflow-y:auto;scrollbar-width:none}.vopts::-webkit-scrollbar{display:none}.vopt{position:relative;flex:none;width:28px;height:28px;border:1.5px solid var(--line);border-radius:50%;background:var(--card);padding:2px;cursor:pointer;display:grid;place-items:center;box-shadow:0 1px 4px rgb(0 0 0/.25)}.vopt>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .vopt[aria-disabled=true]{opacity:.45}
 .vopt svg{width:100%;height:100%;border-radius:50%}.vopt[aria-checked=true]{border-color:var(--acc);color:var(--ink);background:var(--accbg)}
 .card .n{font-weight:500;font-size:12px;line-height:1.25;margin-top:4px;min-height:2.5em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-@media(max-width:600px){.stage{height:62.7vh}.slide{padding:56px 8px 14px 96px}.side{left:8px}.side .btn{padding:0 10px;font-size:14px}.nav{right:8px}.grid{grid-auto-columns:96px;gap:8px}}
+@media(max-width:600px){.stage{height:54vh}.slide{padding:56px 8px 14px 96px}.side{left:8px}.side .btn{padding:0 10px;font-size:14px}.nav{right:8px}.grid{gap:8px}:root{--cardw:76px}}
 .promo{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:#0008;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:16px}
 .promo[hidden]{display:none}
 .promo-card{position:relative;width:min(92vw,78vh,560px);aspect-ratio:1;animation:promoIn .45s cubic-bezier(.2,1.3,.4,1)}
@@ -296,8 +308,8 @@ body.dragging .drawer,body.dragging .shade{transition:none}
 .v3skin{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:14px;border:2px solid var(--line);background:var(--panel);color:inherit;font:600 13px/1.2 inherit;cursor:pointer}
 .v3skin img{border-radius:10px;object-fit:contain;background:#00000026}.v3skin em{font-style:normal;font-size:10px;padding:1px 6px;border-radius:99px;background:#e3f08a;color:#2b2b2b;margin-left:4px}
 .v3skin[aria-pressed="true"]{border-color:#e3f08a;box-shadow:0 0 0 2px #e3f08a55}
-.bpose{display:flex;flex-direction:column;align-items:center;gap:4px;width:78px;padding:6px 4px;border-radius:14px;border:2px solid var(--line);background:var(--panel);color:inherit;font:600 11px/1.2 inherit;cursor:pointer}
-.bpose svg{width:60px;height:58px;display:block}.bpose[aria-checked="true"]{border-color:var(--accent,#a78bfa);background:#a78bfa22}
+.bpose{display:flex;flex-direction:column;align-items:center;gap:4px;width:var(--cardw);box-sizing:border-box;padding:6px 4px;border-radius:14px;border:2px solid var(--line);background:var(--panel);color:inherit;font:600 11px/1.2 inherit;cursor:pointer}
+.bpose svg{width:calc(var(--cardw) - 22px);height:auto;aspect-ratio:60/58;display:block}.bpose[aria-checked="true"]{border-color:var(--accent,#a78bfa);background:#a78bfa22}
 .bpose[aria-disabled="true"]{opacity:.45;cursor:not-allowed}.bpose-nota{flex-basis:100%;margin:2px 0 0;font-size:12px;color:var(--mute)}
 </style>
 <style>
@@ -355,14 +367,14 @@ html{touch-action:manipulation}
 .mroda-x{position:absolute;right:14px;top:calc(var(--it) - 4px);width:44px;height:44px;border-radius:50%;border:1px solid #ffffff55;background:#120814cc;color:#fff;font-size:18px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.mroda,.mrc{transition:none}}
 .msala{position:absolute;left:0;right:0;top:0;z-index:4;border-radius:0 0 16px 16px;overflow:hidden;box-shadow:0 8px 28px #0007;font-family:Rubik,system-ui,sans-serif;border:0;border-bottom:1px solid #ffffff2e;backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3)}
-.msala-top{display:flex;align-items:center;gap:6px;height:calc(52px + env(safe-area-inset-top));padding:env(safe-area-inset-top) max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));box-sizing:border-box;background:#1d1e28d9}
-.msala-ic{width:44px;height:44px;border:0;background:none;color:#e3f08a;display:grid;place-items:center;cursor:pointer;border-radius:10px;flex:none}
+.msala-top{display:flex;align-items:center;gap:6px;height:calc(52px + env(safe-area-inset-top));padding:env(safe-area-inset-top) max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));box-sizing:border-box;background:var(--card)}
+.msala-ic{width:44px;height:44px;border:0;background:none;color:var(--acc);display:grid;place-items:center;cursor:pointer;border-radius:10px;flex:none}
 .msala-ic svg{width:26px;height:26px}
-.msala-ic:focus-visible,.msala .mnome:focus-visible{outline:2px solid #e3f08a}
-.msala .mnome{pointer-events:auto;display:flex;align-items:center;gap:6px;margin:0;padding:4px 6px;color:#fff;min-width:0}
+.msala-ic:focus-visible,.msala .mnome:focus-visible{outline:2px solid var(--acc)}
+.msala .mnome{pointer-events:auto;display:flex;align-items:center;gap:6px;margin:0;padding:4px 6px;color:var(--ink);min-width:0}
 .msala .mnome #mName{font-size:clamp(18px,5vw,24px);letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .msala-on{align-self:flex-start;margin:-2px 0 0 -2px;min-width:22px;height:20px;padding:0 6px;border-radius:99px;background:#8d8e93;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
-.msala-dd{width:18px;height:18px;color:#b9bac0;flex:none}
+.msala-dd{width:18px;height:18px;color:var(--mute);flex:none}
 .msala-sp{flex:1}
 .msala-log{max-height:min(24vh,190px);overflow:auto;padding:0 10px 12px;display:flex;flex-direction:column;gap:8px;
  background:#ffffff1f}
@@ -451,6 +463,7 @@ body:has(#pg-mundo:not([hidden])) #toast{display:none}
 <button class="tab-handle" id="handle" aria-label="Abrir menu" aria-controls="drawer" aria-expanded="false"></button>
 <div class="shade" id="shade"></div>
 <button class="music" id="music" aria-pressed="false" aria-label="Música"><svg class="on" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg></button>
+<button class="troca" id="troca" aria-label="Voltar ao planeta"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="13" height="13" rx="2" fill="currentColor" opacity=".85"/><path d="M10 3h11v11" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
 <nav class="drawer" id="drawer" aria-label="Menu principal" aria-hidden="true">
  <button class="dr-perfil" id="drPerfil" data-go="perfil" aria-label="Abrir perfil do personagem. Seu dinheiro: 10 u.c"><span class="dr-foto" id="drFoto" aria-hidden="true"></span><span><strong id="drNome">Jogador</strong><span class="dr-saldo" id="drSaldo" aria-label="Seu dinheiro: 10 u.c"><b id="drSaldoVal">10</b><span>u.c</span><img src="assets/fonte/premio_moeda.png" alt="" draggable="false"></span><small>Ver perfil</small></span></button>
  <form id="drBusca" class="dr-busca" role="search"><input id="drBuscaIn" placeholder="Buscar @jogador" autocomplete="off" autocapitalize="none" aria-label="Buscar perfil por @usuário"></form>
@@ -567,8 +580,8 @@ body:has(#pg-mundo:not([hidden])) #toast{display:none}
    <button class="msala-ic" id="mSalaMenu" aria-label="Abrir menu"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.3" fill="currentColor"/><circle cx="12" cy="12" r="2.3" fill="currentColor"/><circle cx="12" cy="19" r="2.3" fill="currentColor"/></svg></button>
    <button class="mnome" id="mNomeBtn" aria-haspopup="dialog" aria-label="Trocar de planeta"><span id="mName">Lumi</span><span class="msala-on" id="mOn" title="Jogadores neste planeta">1</span><svg class="msala-dd" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 7 6-7z" fill="currentColor"/></svg><small id="mSub" hidden>Planeta natal</small></button>
    <span class="msala-sp"></span>
-   <button class="msala-ic" id="mSalaMsg" aria-label="Escrever mensagem"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2" fill="currentColor"/><path d="M3 6l9 7 9-7" fill="none" stroke="#33343f" stroke-width="2"/></svg></button>
-   <button class="msala-ic" id="mSalaMin" aria-label="Minimizar chat" aria-expanded="true"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="13" height="13" rx="2" fill="currentColor" opacity=".85"/><path d="M10 3h11v11" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+   <button class="msala-ic" id="mSalaMsg" aria-label="Abrir ou fechar o chat" aria-expanded="true"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2" fill="currentColor"/><path d="M3 6l9 7 9-7" fill="none" stroke="#33343f" stroke-width="2"/></svg></button>
+   <button class="msala-ic" id="mSalaMin" aria-label="Ir para a última tela"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="13" height="13" rx="2" fill="currentColor" opacity=".85"/><path d="M10 3h11v11" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
   </div>
   <div class="msala-log" id="mSalaLog" role="log" aria-live="polite"></div>
   <div class="msala-dig"><form id="mSalaDig" autocomplete="off"><button type="button" class="msala-emob" id="mSalaEmoBtn" aria-label="Emojis" aria-expanded="false" aria-controls="mSalaEmo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="1.3" fill="currentColor"/><circle cx="15" cy="10" r="1.3" fill="currentColor"/><path d="M8 14.5c1 1.5 2.4 2.2 4 2.2s3-.7 4-2.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><input id="mSalaIn" maxlength="120" placeholder="Digite a sua mensagem" enterkeyhint="send" aria-label="Mensagem"><button type="submit" class="msala-env" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l18-8L3 4v6l12 2-12 2z" fill="currentColor"/></svg></button></form></div>
@@ -823,7 +836,7 @@ function v3Camadas(id){const L=window.LumiVestuarioV3;if(!L)return null;
   // conjunto fechado completo: usa a montagem da pose, conferida pixel a pixel contra as partes do plano
   if(s&&s.montagem[st.pose]&&s.members.every(m=>plan.layers.some(l=>l.source===m)))return ['vestuario_v3/'+s.montagem[st.pose]];
   return plan.layers.map(l=>V3_ARQ[l.file]||'vestuario_v3/'+l.file)}catch(e){console.warn('[vestuário v3]',e.message);return null}}
-addEventListener('lumi-vestuario-v3',()=>{try{refreshCurrent();renderV3Skins()}catch(e){}});
+addEventListener('lumi-vestuario-v3',()=>{try{if(V3SKIN&&!v3SkinDef(V3SKIN)){V3SKIN=null;updateSaveBtn()}refreshCurrent();renderV3Skins()}catch(e){}});
 function figureV2(label){
  const p=(v3Camadas(BPOSE)||bposeCamadas(BPOSE)).map(f=>`<image href="${f}" x="0" y="0" width="1128" height="1394"/>`).join('');
  return `<svg viewBox="0 0 1128 1394" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(label)}"><ellipse cx="536" cy="1384" rx="230" ry="18" fill="var(--floor)" opacity=".55"/>${p}</svg>`;
@@ -890,7 +903,7 @@ function onSnap(){
 }
 function renderTabs(){$('tabs').innerHTML=CATS.map(c=>`<button class="tab" role="tab" aria-selected="${c.id===cat}" data-cat="${esc(c.id)}">${esc(c.name)}</button>`).join('')}
 function renderBPoses(){const el=$('bposes');if(!el)return;const livre=!worn.size;
- el.innerHTML=BPOSES.map(b=>`<button class="bpose" role="radio" aria-checked="${b.id===BPOSE}" data-bpose="${b.id}"${livre?'':' aria-disabled="true"'}><svg viewBox="300 380 540 520" aria-hidden="true">${bposeCamadas(b.id,true).map(f=>`<image href="${f}" x="0" y="0" width="1128" height="1394"/>`).join('')}</svg><span>${b.nome}</span></button>`).join('')+(livre?'':'<p class="bpose-nota">Poses do corpo novo: tire as roupas para usar (elas ainda não têm versão para essas poses).</p>')}
+ el.innerHTML=BPOSES.map(b=>`<button class="bpose" role="radio" aria-checked="${b.id===BPOSE}" data-bpose="${b.id}"${livre?'':' aria-disabled="true"'}><svg viewBox="300 380 540 520" aria-hidden="true">${bposeCamadas(b.id,true).map(f=>`<image href="${f}" x="0" y="0" width="1128" height="1394"/>`).join('')}</svg><span>${b.nome}</span></button>`).join('')} // sem aviso fixo embaixo: ele empurrava a tela ao vestir/tirar; o aviso aparece no toque da pose bloqueada
 function renderV3Skins(){const el=$('v3skins');if(!el)return;const L=v3Visiveis();
  el.innerHTML=L.length?L.map(s=>`<button class="v3skin" aria-pressed="${s.id===V3SKIN}" data-v3skin="${esc(s.id)}"><img src="vestuario_v3/${esc(s.thumbnail)}" alt="" width="64" height="64"><span>${esc(s.name)}${s.status!=='approved'?' <em>teste</em>':''}</span></button>`).join(''):'';el.hidden=!L.length}
 function renderGrid(){
@@ -904,23 +917,26 @@ function renderGrid(){
   const g=i.variantGroup&&VG[i.variantGroup];
   if(!g)return `<button class="card" aria-pressed="${worn.has(i.id)}" data-id="${esc(i.id)}">${thumb(i).replace('300 100 520 420','0 0 1128 1394')}<span class="n">${esc(i.name)}</span></button>`;
   const cur=selOf(g),on=g.itemIds.some(id=>worn.has(id));
-  return `<div class="card vcard" aria-pressed="${on}"><button class="vmain" data-id="${esc(cur)}">${thumb(BY[cur])}<span class="n">${esc(g.name)}</span></button><div class="vopts" role="radiogroup" aria-label="Variante">${g.itemIds.map(id=>`<button class="vopt" role="radio" aria-checked="${id===cur}" data-vg="${esc(g.id)}" data-v="${esc(id)}" title="${esc(BY[id].variantLabel||BY[id].name)}">${thumb(BY[id])}<span>${esc(BY[id].variantLabel||'')}</span></button>`).join('')}</div></div>`}).join('')
+  return `<div class="card vcard" aria-pressed="${on}"><button class="vmain" data-id="${esc(cur)}">${thumb(BY[cur])}<span class="n">${esc(g.name)}</span></button><div class="vopts" role="radiogroup" aria-label="Variante">${g.itemIds.map(id=>`<button class="vopt" role="radio" aria-checked="${worn.has(id)}" data-vg="${esc(g.id)}" data-v="${esc(id)}" title="${esc(BY[id].variantLabel||BY[id].name)}">${thumb(BY[id])}<span>${esc(BY[id].variantLabel||'')}</span></button>`).join('')}</div></div>`}).join('')
   :'<div class="none">Nenhuma peça nesta categoria ainda.</div>';
  fitThumbs();
 }
 // prévias da grade: cada peça é enquadrada pela própria área visível, então todas ocupam o mesmo tamanho no card
-const FIT={};
+const FIT={},FITB={}; // FITB: caixas já calculadas, aplicadas na hora (sem piscar nem crescer a cada clique)
 function fitBox(srcs){const k=srcs.join('|');if(FIT[k])return FIT[k];
  return FIT[k]=Promise.all(srcs.map(s=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=s}))).then(ims=>{
   const S=4,w=Math.ceil(1128/S),h=Math.ceil(1394/S),c=document.createElement('canvas');c.width=w;c.height=h;
   const x=c.getContext('2d',{willReadFrequently:true});ims.forEach(i=>i&&x.drawImage(i,0,0,w,h));
   let d;try{d=x.getImageData(0,0,w,h).data}catch(e){return null}
   let x0=w,y0=h,x1=-1,y1=-1;for(let y=0;y<h;y++)for(let q=0;q<w;q++)if(d[(y*w+q)*4+3]>16){if(q<x0)x0=q;if(q>x1)x1=q;if(y<y0)y0=y;if(y>y1)y1=y}
-  return x1<0?null:[x0*S,y0*S,(x1+1)*S,(y1+1)*S]})}
+  return FITB[k]=x1<0?null:[x0*S,y0*S,(x1+1)*S,(y1+1)*S]})}
+function aplicaFit(sv,b){if(!b)return;const bw=b[2]-b[0],bh=b[3]-b[1],p=Math.max(bw,bh)*.06;
+ sv.setAttribute('viewBox',`${(b[0]-p).toFixed(0)} ${(b[1]-p).toFixed(0)} ${(bw+2*p).toFixed(0)} ${(bh+2*p).toFixed(0)}`)}
 function fitThumbs(){for(const sv of $('grid').querySelectorAll('.card svg')){
  const srcs=[...sv.querySelectorAll('image')].map(im=>im.getAttribute('href')).filter(Boolean);if(!srcs.length)continue;
- fitBox(srcs).then(b=>{if(!b||!sv.isConnected)return;const bw=b[2]-b[0],bh=b[3]-b[1],p=Math.max(bw,bh)*.06;
-  sv.setAttribute('viewBox',`${(b[0]-p).toFixed(0)} ${(b[1]-p).toFixed(0)} ${(bw+2*p).toFixed(0)} ${(bh+2*p).toFixed(0)}`)})}}
+ const k=srcs.join('|');if(k in FITB){aplicaFit(sv,FITB[k]);continue} // já medida: enquadra antes de desenhar
+ sv.style.visibility='hidden'; // primeira vez: só aparece já enquadrada
+ fitBox(srcs).then(b=>{if(!sv.isConnected)return;sv.style.visibility='';aplicaFit(sv,b)})}}
 function render(){refreshCurrent();renderTabs();renderGrid();updateSaveBtn();$('undo').disabled=!hist.length;$('clear').disabled=!worn.size&&!V3SKIN}
 
 $('bposes').addEventListener('click',e=>{const b=e.target.closest('[data-bpose]');if(!b)return;
@@ -939,7 +955,9 @@ $('grid').addEventListener('click',e=>{
   if(o.allowedWhen&&!matches(o.allowedWhen,n)){toast(o.blockedHint);return}
   hist.push([...worn]);POSE[it.id]=o.id;worn=normalize(n);hintHidden();render();save();return}
  const o=e.target.closest('.vopt');
- if(o){const g=VG[o.dataset.vg],id=o.dataset.v;VSEL[g.id]=id;const n=new Set(worn);
+ if(o){const g=VG[o.dataset.vg],id=o.dataset.v,n=new Set(worn);
+  if(worn.has(id)){g.itemIds.forEach(x=>n.delete(x));commit(n);return} // tocar de novo na variante vestida tira a peça
+  VSEL[g.id]=id;
   g.itemIds.forEach(x=>n.delete(x));equip(n,id);if(guard(n,id))commit(n);return}
  const b=e.target.closest('.vmain,button.card');if(b)toggle(b.dataset.id)});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){cat=b.dataset.cat;renderTabs();renderGrid()}});
@@ -1013,12 +1031,13 @@ addEventListener('pointerdown',firstTouch,true);addEventListener('keydown',first
 document.addEventListener('visibilitychange',()=>{if(!actx)return;if(document.hidden){mApply();setTimeout(()=>document.hidden&&actx.suspend(),650)}else{actx.resume();mApply()}});
 mApply();
 // ---------- navegação: Menu, Roupas (Armário), Loteria, VAULT
-let page='mundo';
+let page='mundo',ULTIMA='';
 function go(p,push=true){
  menu(false);let alvo=null;if(typeof p==='string'&&p.startsWith('perfil/')){alvo=decodeURIComponent(p.slice(7)).replace(/^@/,'').toLowerCase()||null;p='perfil'}
- if(p==='vault'){page='vault';openVault();markNav();return}
+ if(p==='vault'){page='vault';ULTIMA='vault';openVault();markNav();return}
  trying=null;$('vault').hidden=true;page=['menu','loteria','roupas','perfil'].includes(p)?p:'mundo';
  if(page==='perfil')perfil(alvo);
+ if(page!=='mundo')ULTIMA=page==='perfil'&&alvo?'perfil/'+alvo:page;
  for(const id of ['menu','roupas','loteria','mundo','perfil'])$('pg-'+id).hidden=id!==page;
  const h=page==='mundo'?'':'#'+page+(page==='perfil'&&alvo?'/'+encodeURIComponent(alvo):'');
  if(window.MUNDO)MUNDO.show(page==='mundo');
@@ -1027,6 +1046,9 @@ function go(p,push=true){
  markNav();scrollTo(0,0);
 }
 document.body.dataset.page='mundo';
+// dois quadradinhos: alterna entre o planeta e a última tela aberta, sem teletransporte nem nascer de novo
+window.LUMI_TROCA=()=>{if(page!=='mundo')go('mundo');else if(ULTIMA)go(ULTIMA)};
+$('troca').onclick=()=>LUMI_TROCA();
 function markNav(){document.body.dataset.page=page;for(const b of $('drawer').querySelectorAll('[data-go]'))b.dataset.go===page?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}
 addEventListener('hashchange',()=>go(location.hash.slice(1),false));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
