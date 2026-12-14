@@ -65,12 +65,12 @@
   "pocketStandard": "v2_pocket_standard",
   "legacySet": {
     "id": "skin_guardiao_azul_001",
-    "thumbnail": "legado_guardiao/miniatura_neutra.png",
+    "thumbnail": "previews/miniatura_conjunto.png",
     "variants": {
-      "neutra": "legado_guardiao/poses/neutra/montagem.png",
-      "duas_maos_bolso": "legado_guardiao/poses/duas_maos_bolso/montagem.png",
-      "uma_mao_bolso": "legado_guardiao/poses/uma_mao_bolso/montagem.png",
-      "maos_atras": "legado_guardiao/poses/maos_atras/montagem.png"
+      "neutra": "previews/neutra_completo.png",
+      "duas_maos_bolso": "previews/duas_maos_bolso_completo.png",
+      "uma_mao_bolso": "previews/uma_mao_bolso_completo.png",
+      "maos_atras": "previews/maos_atras_completo.png"
     }
   }
 }

@@ -5,7 +5,7 @@
     "slot": "chapeu",
     "group": null,
     "status": "teste",
-    "revision": 1,
+    "revision": 3,
     "compatibleBaseModels": [
       "base_aprovada_v2"
     ],
@@ -49,7 +49,7 @@
         ]
       }
     },
-    "notes": "Recorte dos pixels visíveis do conjunto aprovado. Validar com a cabeça V2 e acessórios alternativos; regiões originalmente ocultas não foram reconstruídas."
+    "notes": "Arte refinada, adaptada às quatro bases V2 alinhadas. Validar no game antes de publicar. Variantes de dança anteriores não foram substituídas."
   },
   {
     "id": "item_guardiao_azul_oculos",
@@ -57,7 +57,7 @@
     "slot": "oculos",
     "group": null,
     "status": "teste",
-    "revision": 1,
+    "revision": 3,
     "compatibleBaseModels": [
       "base_aprovada_v2"
     ],
@@ -101,7 +101,7 @@
         ]
       }
     },
-    "notes": "Recorte dos pixels visíveis do conjunto aprovado. Validar com a cabeça V2 e acessórios alternativos; regiões originalmente ocultas não foram reconstruídas."
+    "notes": "Arte refinada, adaptada às quatro bases V2 alinhadas. Validar no game antes de publicar. Variantes de dança anteriores não foram substituídas."
   },
   {
     "id": "item_guardiao_azul_mascara",
@@ -109,7 +109,7 @@
     "slot": "mascara",
     "group": null,
     "status": "teste",
-    "revision": 1,
+    "revision": 3,
     "compatibleBaseModels": [
       "base_aprovada_v2"
     ],
@@ -153,7 +153,7 @@
         ]
       }
     },
-    "notes": "Recorte dos pixels visíveis do conjunto aprovado. Validar com a cabeça V2 e acessórios alternativos; regiões originalmente ocultas não foram reconstruídas."
+    "notes": "Arte refinada, adaptada às quatro bases V2 alinhadas. Validar no game antes de publicar. Variantes de dança anteriores não foram substituídas."
   },
   {
     "id": "item_guardiao_azul_corrente",
@@ -161,7 +161,7 @@
     "slot": "corrente",
     "group": null,
     "status": "teste",
-    "revision": 1,
+    "revision": 3,
     "compatibleBaseModels": [
       "base_aprovada_v2"
     ],
@@ -205,7 +205,7 @@
         ]
       }
     },
-    "notes": "Recorte dos pixels visíveis do conjunto aprovado. Validar com a cabeça V2 e acessórios alternativos; regiões originalmente ocultas não foram reconstruídas."
+    "notes": "Arte refinada, adaptada às quatro bases V2 alinhadas. Validar no game antes de publicar. Variantes de dança anteriores não foram substituídas."
   },
   {
     "id": "item_guardiao_azul_inferior",
@@ -213,7 +213,7 @@
     "slot": "calcas",
     "group": "inferior",
     "status": "teste",
-    "revision": 1,
+    "revision": 3,
     "compatibleBaseModels": [
       "base_aprovada_v2"
     ],
@@ -299,7 +299,7 @@
         ]
       }
     },
-    "notes": "Membros completos originais do conjunto. Testar junção da barra/cós e o encaixe dos bolsos com outras peças."
+    "notes": "Arte refinada, adaptada às quatro bases V2 alinhadas. Validar no game antes de publicar. Variantes de dança anteriores não foram substituídas."
   },
   {
     "id": "item_guardiao_azul_pes",
@@ -307,7 +307,7 @@
     "slot": "sapatos",
     "group": "pes",
     "status": "teste",
-    "revision": 1,
+    "revision": 3,
     "compatibleBaseModels": [
       "base_aprovada_v2"
     ],
@@ -371,7 +371,7 @@
         ]
       }
     },
-    "notes": "Membros completos originais do conjunto. Testar junção da barra/cós e o encaixe dos bolsos com outras peças."
+    "notes": "Arte refinada, adaptada às quatro bases V2 alinhadas. Validar no game antes de publicar. Variantes de dança anteriores não foram substituídas."
   },
   {
     "id": "item_guardiao_azul_jaqueta",
@@ -379,7 +379,7 @@
     "slot": "casaco",
     "group": "superior",
     "status": "teste",
-    "revision": 2,
+    "revision": 3,
     "compatibleBaseModels": [
       "base_aprovada_v2"
     ],
@@ -535,7 +535,7 @@
         ]
       }
     },
-    "notes": "Arte individual em quatro poses, candidatos para validação no game. Camiseta reconstruída com tecido novo e pele V2; jaqueta reutiliza tecido e mãos do Guardião original, com abertura independente. Compatibilidade entre coleções depende dos perfis e testes visuais."
+    "notes": "Arte refinada, adaptada às quatro bases V2 alinhadas. Validar no game antes de publicar. Variantes de dança anteriores não foram substituídas."
   },
   {
     "id": "item_guardiao_azul_camiseta",
@@ -543,7 +543,7 @@
     "slot": "camisa",
     "group": "superior",
     "status": "teste",
-    "revision": 2,
+    "revision": 3,
     "compatibleBaseModels": [
       "base_aprovada_v2"
     ],
@@ -695,6 +695,6 @@
         ]
       }
     },
-    "notes": "Arte individual em quatro poses, candidatos para validação no game. Camiseta reconstruída com tecido novo e pele V2; jaqueta reutiliza tecido e mãos do Guardião original, com abertura independente. Compatibilidade entre coleções depende dos perfis e testes visuais."
+    "notes": "Arte refinada, adaptada às quatro bases V2 alinhadas. Validar no game antes de publicar. Variantes de dança anteriores não foram substituídas."
   }
 ]

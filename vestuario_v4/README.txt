@@ -1,1 +1,5 @@
-Guardião Azul / V4.1 — atualização completa do catálogo de teste, 8 itens individuais e conjunto original preservado. Extraia em uma pasta separada, confira previa_reconstrucao.jpg, rode node testes.mjs e use PROMPT_IMPLEMENTACAO.txt no Claude. O pacote é referência de integração; não modifica automaticamente o jogo. Camiseta e jaqueta agora têm arte equipável em teste nas quatro poses. As peças não estão aprovadas para produção. Acessórios anteriores seguem como candidatos. O encaixe visual com skins futuras deve ser validado.
+GUARDIÃO AZUL — REVISÃO ESTÁTICA REFEITA
+8 IDs existentes, 4 poses estáticas, camadas por membros, PNG RGBA 1128 x 1394.
+Âncora (536,1392). Inclui base V2 alinhada sem alteração, conjunto novo e backup do conjunto anterior.
+Versão de teste de integração; dança V6 anterior não foi refeita nem removida.
+Abra index.html por servidor HTTP local. Execute node testes.mjs.
