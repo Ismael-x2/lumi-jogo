@@ -182,15 +182,15 @@ body[data-page=perfil] .tab-handle{display:none}
 .pf-teste{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:12px 0 0;font-size:14px;color:var(--mute)}.pf-teste button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--acc);background:var(--card);color:var(--ink);font:700 20px/1 Rubik,sans-serif;cursor:pointer}.pf-teste b{min-width:28px;font-size:18px;color:var(--ink)}
 .pf-aut-chips{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:12px}.pf-aut-chips span{padding:5px 12px;border-radius:999px;background:var(--accbg);color:var(--mute);font-size:14px}
 .pf-aut-row{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 0;padding:0 6px}.pf-aut-row>*{width:clamp(34px,10vw,46px);height:clamp(34px,10vw,46px);margin:0 -3px;filter:drop-shadow(0 2px 3px #0004)}
-.pf-aut-row{cursor:pointer;border-radius:14px}.pf-aut-row:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.pf-aut-row{cursor:pointer;border-radius:14px;-webkit-tap-highlight-color:transparent;outline:0}.pf-aut-row:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
 .pf-est{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;box-sizing:border-box;padding:calc(14px + env(safe-area-inset-top)) max(4vw,14px) calc(28px + env(safe-area-inset-bottom));border:0;border-radius:0;background:var(--bg);color:var(--ink);overflow:auto}
-.pf-est-top{display:flex;align-items:center;gap:12px;max-width:640px;margin:0 auto 16px}.pf-est .pf-ic{position:static;flex:none}.pf-est-top h2{margin:0;font:700 clamp(24px,7vw,32px)/1.1 Rubik,system-ui,sans-serif}.pf-est-top p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.pf-est-top{display:flex;align-items:center;gap:12px;max-width:640px;margin:0 auto 16px}.pf-est .pf-ic{position:static;flex:none;-webkit-tap-highlight-color:transparent}.pf-est .pf-ic:focus,.pf-est .pf-ic:focus-visible{outline:0}.pf-est-top h2{margin:0;font:700 clamp(24px,7vw,32px)/1.1 Rubik,system-ui,sans-serif}.pf-est-top p{margin:2px 0 0;color:var(--mute);font-size:14px}
 .pf-est-lista{display:grid;gap:12px;max-width:640px;margin:0 auto}
-.pf-est-it{padding:14px 12px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);text-align:center}
+.pf-est-it{padding:14px 12px;border-radius:18px;background:var(--card);border:1.5px solid transparent;text-align:center;-webkit-tap-highlight-color:transparent}
 .pf-est-it.on{border-color:var(--c,var(--acc));box-shadow:0 4px 16px color-mix(in srgb,var(--c,#a98bff) 25%,transparent)}
 .pf-est-it h3{margin:0;font-size:19px}.pf-est-it h3 b{color:var(--mute);font-size:15px}.pf-est-it small{display:block;color:var(--mute);font-size:13px;margin:2px 0 10px}
 .pf-est-st{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 0;min-height:46px}.pf-est-st>*{width:clamp(34px,10vw,46px);height:clamp(34px,10vw,46px);margin:0 -3px;object-fit:contain;filter:drop-shadow(0 2px 3px #0004)}
-.pf-est-st .vazio{display:grid;opacity:.25;filter:grayscale(1)}.pf-est-st .vazio>*{width:100%;height:100%;object-fit:contain}.pf-est-vazia{color:var(--mute);text-align:center}
+.pf-est-st .vazio{display:flex;width:auto;height:auto;opacity:.25;filter:grayscale(1)}.pf-est-st .vazio>*{width:clamp(34px,10vw,46px);height:clamp(34px,10vw,46px);margin:0 -3px;object-fit:contain}.pf-est-vazia{color:var(--mute);text-align:center}
 .pf-aut-row img{object-fit:contain}.pf-aut-row .gm-txt{width:clamp(30px,8.5vw,40px);height:clamp(30px,8.5vw,40px);margin:2px -1px;font-size:11px;border:2px solid #fff6}
 .pf-aut-prox{margin:16px auto 0;max-width:460px;padding:14px 16px;border:2px solid #f2b136;border-radius:18px;background:color-mix(in srgb,#f2b136 12%,var(--card));font-weight:700;font-size:17px;line-height:1.5}
 .pf-aut>.pf-aut-prox{display:none}.pf-est .pf-aut-prox{max-width:640px;margin:0 auto 16px;box-sizing:border-box;text-align:center}
@@ -574,7 +574,7 @@ body:has(#pg-mundo:not([hidden])) #toast{display:none}
   <small class="pz-mot">Motivo: <span id="pzMotivoTxt"></span></small><small id="pzRed"></small>
   <ul class="pz-mis" id="pzMis"></ul>
  </section>
- <div class="mbar" id="mBar"><button class="mbtn" id="mChatBtn" aria-controls="mChat">Chat</button></div>
+ <div class="mbar" id="mBar"></div>
  <form class="mchat" id="mChat" hidden aria-label="Chat do planeta"><div class="mclog" id="mCLog" role="log" aria-live="polite"></div><div class="mcrow"><input id="mCIn" maxlength="120" placeholder="Digite a sua mensagem" autocomplete="off" enterkeyhint="send" aria-label="Mensagem"><button class="mbtn pri" type="submit">Enviar</button><button class="mbtn" type="button" id="mChatX" aria-label="Fechar chat">✕</button></div></form>
  <div class="mroda" id="mRoda" hidden role="dialog" aria-modal="true" aria-label="Escolher planeta">
   <div class="mroda-arco" aria-hidden="true"></div>
@@ -1039,29 +1039,32 @@ function pfAutoridade(titulo,ordem,prox,inv,pontas){pfInv=inv||null;pfPontas=pon
 const GEMAS_PREVIA=[['ruby','Rubi'],['aquamarine','Água-marinha'],['sapphire','Safira'],['emerald','Esmeralda'],['amethyst','Ametista'],['topaz','Topázio'],['onyx','Ônix'],['diamond','Diamante']];
 // prévia na página de edição (sem servidor): simulação de 3 pontos de autoridade
 let PREVIA_PONTOS=3;
-// regra: 5 pontos = 1 bronze; 3 bronze = 1 prata; 3 prata = 1 ouro; 4 ouro = 1 ouro grande
-const PREVIA_PEDRAS=[['bronze','Bronze',5,'Novato'],['prata','Prata',15,'Autoridade Pai'],['ouro','Ouro',45,'Autoridade Pai'],['ouro_grande','Ouro grande',180,''],['rubi','Rubi',900,'']].map(([f,nm,valor,tit])=>({f,nm,valor,tit}));
+// regra: 5 pontos = 1 bronze; 5 bronze = 1 prata; 5 prata = 1 ouro pequena; 4 ouro = 1 ouro grande; 5 ouro grande = 1 rubi
+const PREVIA_PEDRAS=[['bronze','Bronze',5],['prata','Prata',25],['ouro','Ouro',125],['ouro_grande','Ouro grande',500],['rubi','Rubi',2500]].map(([f,nm,valor])=>({f,nm,valor}));
+// títulos: Novato até faltar 1 ponto para 2 ouro; Intocável = 2 ouro (250); Pai = 1 prata + 1 ouro lado a lado (375); do ouro grande (500) em diante segue Pai
+const PREVIA_TIT=[{nome:'Intocável',de:250,ate:374,est:['ouro','ouro'],desc:'2 Ouro',faixa:'De 250 a 374 pontos'},{nome:'Pai',de:375,ate:499,est:['prata','ouro'],desc:'Prata + Ouro',faixa:'A partir de 375 pontos'}];
+const estI=(t,px)=>t.est.map(f=>`<img src="${LUMI_METAL[f]}" alt="" title="${f==='ouro'?'Ouro':'Prata'}" width="${px}" height="${px}">`).join('');
 // 5 ouro grande = 1 rubi; máximo por enquanto: 5 rubis (a próxima estrela entra depois)
-const PREVIA_MAX=5*900;
+const PREVIA_MAX=5*2500;
 function pfAutPrevia(){const p=PREVIA_PONTOS;let resto=p;const qtd=PREVIA_PEDRAS.map(()=>0);
  for(let i=PREVIA_PEDRAS.length-1;i>=0;i--){qtd[i]=Math.floor(resto/PREVIA_PEDRAS[i].valor);resto-=qtd[i]*PREVIA_PEDRAS[i].valor}
  const pt=resto,topo=qtd.map((q,i)=>q?i:-1).filter(i=>i>=0).pop(),src=x=>LUMI_METAL[x.f]||`assets/gemas/128/${x.f}.png`;
- $('pfAut').hidden=false;$('pfAutTit').textContent=(PREVIA_PEDRAS.slice(0,topo+1).map(x=>x.tit).filter(Boolean).pop())||'Novato';$('pfAutChips').hidden=false;
+ $('pfAut').hidden=false;const tt=PREVIA_TIT.find(x=>p>=x.de&&p<=x.ate);$('pfAutTit').textContent=tt?tt.nome:p>=500?'Pai':'Novato';$('pfAutChips').hidden=false;
  $('pfAutChips').innerHTML=`<span>${p} ponto${p===1?'':'s'} de autoridade</span>`;
- $('pfAutRow').innerHTML=(p?'':NOVATO_IMG)+(pt?lumiEstrelaParcial(pt,46):'')+PREVIA_PEDRAS.map((x,i)=>Array(Math.min(qtd[i],12)).fill(`<img src="${src(x)}" alt="" title="${x.nm}" width="46" height="46">`).join('')).join('');
- PF_EST={linhas:PREVIA_PEDRAS.map((x,i)=>({nome:x.tit||x.nm,metal:x.tit?x.nm:'',valor:x.valor,img:`<img src="${src(x)}" alt="" width="46" height="46">`,qtd:qtd[i]})),pontas:pt};
- let t=$('pfTeste');if(!t){t=document.createElement('div');t.id='pfTeste';t.className='pf-teste';t.innerHTML='<span>Testar pontos:</span><button type="button" data-d="-1" aria-label="Menos 1 ponto">−</button><b id="pfTesteN"></b><button type="button" data-d="1" aria-label="Mais 1 ponto">+</button><button type="button" data-d="5" aria-label="Mais 5 pontos" style="width:auto;padding:0 10px;border-radius:18px;font-size:14px">+5</button><button type="button" data-d="45" aria-label="Mais 45 pontos" style="width:auto;padding:0 10px;border-radius:18px;font-size:14px">+45</button><button type="button" data-d="180" aria-label="Mais 180 pontos" style="width:auto;padding:0 10px;border-radius:18px;font-size:14px">+180</button>';$('pfAutRow').after(t);t.onclick=e=>{const b=e.target.closest('button');if(!b)return;PREVIA_PONTOS=Math.min(PREVIA_MAX,Math.max(0,PREVIA_PONTOS+ +b.dataset.d));pfAutPrevia()}}
+ $('pfAutRow').innerHTML=tt?estI(tt,46):(p?'':NOVATO_IMG)+(pt?lumiEstrelaParcial(pt,46):'')+PREVIA_PEDRAS.map((x,i)=>Array(Math.min(qtd[i],12)).fill(`<img src="${src(x)}" alt="" title="${x.nm}" width="46" height="46">`).join('')).join('');
+ {const atual=p>=375?2:p>=250?1:0;PF_EST={linhas:[{nome:'Novato',faixa:'De 1 a 249 pontos',img:`<img src="${LUMI_METAL.bronze}" alt="" width="46" height="46">`},...PREVIA_TIT.map(t=>({nome:t.nome,faixa:t.faixa,img:estI(t,46)}))].map((l,i)=>({...l,qtd:i===atual?1:0})),pontas:0}}
+ let t=$('pfTeste');if(!t){t=document.createElement('div');t.id='pfTeste';t.className='pf-teste';t.innerHTML='<span>Testar pontos:</span><button type="button" data-d="-1" aria-label="Menos 1 ponto">−</button><b id="pfTesteN"></b><button type="button" data-d="1" aria-label="Mais 1 ponto">+</button><button type="button" data-d="5" aria-label="Mais 5 pontos" style="width:auto;padding:0 10px;border-radius:18px;font-size:14px">+5</button><button type="button" data-d="125" aria-label="Mais 125 pontos" style="width:auto;padding:0 10px;border-radius:18px;font-size:14px">+125</button><button type="button" data-d="500" aria-label="Mais 500 pontos" style="width:auto;padding:0 10px;border-radius:18px;font-size:14px">+500</button>';$('pfAutRow').after(t);t.onclick=e=>{const b=e.target.closest('button');if(!b)return;PREVIA_PONTOS=Math.min(PREVIA_MAX,Math.max(0,PREVIA_PONTOS+ +b.dataset.d));pfAutPrevia()}}
  $('pfTesteN').textContent=p;for(const b of t.querySelectorAll('button'))b.disabled=+b.dataset.d>0?p>=PREVIA_MAX:p<=0;
- const prox=p>=PREVIA_MAX?null:PREVIA_PEDRAS.find((x,i)=>i>topo)||PREVIA_PEDRAS[PREVIA_PEDRAS.length-1],falta=prox?prox.valor-(p%prox.valor):0,px=$('pfAutProx');
- if(prox){px.hidden=false;px.innerHTML=`Para ganhar <img src="${src(prox)}" alt="" width="32" height="32"> ${prox.nm} você precisa de <span style="color:#f2b136">${falta} ponto${falta===1?'':'s'}</span>`}else{px.hidden=false;px.innerHTML=`Você chegou ao máximo por enquanto: 5 <img src="${LUMI_METAL.ouro_grande}" alt="" width="32" height="32"> Ouro grande`}}
+ const prox=p>=PREVIA_MAX?null:PREVIA_PEDRAS.find((x,i)=>i>topo)||PREVIA_PEDRAS[PREVIA_PEDRAS.length-1],falta=prox?prox.valor-(p%prox.valor):0,px=$('pfAutProx'),tp=p>=125&&p<375?PREVIA_TIT.find(t=>p<t.de):null;
+ if(tp){const f=tp.de-p;px.hidden=false;px.innerHTML=`Para virar ${esc(tp.nome)} ${estI(tp,32)} você precisa de <span style="color:#f2b136">${f} ponto${f===1?'':'s'}</span>`}else if(prox){px.hidden=false;px.innerHTML=`Para ganhar <img src="${src(prox)}" alt="" width="32" height="32"> ${prox.nm} você precisa de <span style="color:#f2b136">${falta} ponto${falta===1?'':'s'}</span>`}else{px.hidden=false;px.innerHTML=`Você chegou ao máximo por enquanto: 5 <img src="${LUMI_METAL.ouro_grande}" alt="" width="32" height="32"> Ouro grande`}}
 // tela Autoridades: cada nome com as suas estrelas embaixo (abre ao tocar nas estrelas do perfil)
 let PF_EST={linhas:[],pontas:0};
 function pfEstAbrir(){const E=PF_EST,L=E.linhas;let topo=-1;L.forEach((l,i)=>{if(l.qtd)topo=i});
  $('pfEstSub').textContent=$('pfAutTit').textContent;{const s=$('pfAutProx'),d=$('pfEstProx');d.innerHTML=s.innerHTML;d.hidden=s.hidden}
- $('pfEstLista').innerHTML=L.length?L.map((l,i)=>{const pt=i===0?E.pontas:0;return `<section class="pf-est-it${i===topo?' on':''}"${l.cor?` style="--c:${esc(l.cor)}"`:''}><h3>${esc(l.nome)}${l.qtd?` <b>×${l.qtd}</b>`:''}</h3><small>${l.metal?esc(l.metal)+(l.valor?' · ':''):''}${l.valor?'Vale '+Number(l.valor).toLocaleString('pt-BR')+' ponto'+(l.valor==1?'':'s'):''}${pt?` · ${pt}/5 pontos para a próxima`:''}</small><div class="pf-est-st">${l.qtd?Array(Math.min(l.qtd,15)).fill(l.img).join(''):pt?'':`<span class="vazio">${l.img}</span>`}${pt?lumiEstrelaParcial(pt,46):''}</div></section>`}).join(''):'<p class="pf-est-vazia">Ainda sem autoridades para mostrar.</p>';
+ $('pfEstLista').innerHTML=L.length?L.map((l,i)=>{const pt=i===0?E.pontas:0;return `<section class="pf-est-it${i===topo?' on':''}"${l.cor?` style="--c:${esc(l.cor)}"`:''}><h3>${esc(l.nome)}${l.qtd&&!l.faixa?` <b>×${l.qtd}</b>`:''}</h3><small>${l.faixa?esc(l.faixa):''}${l.metal?esc(l.metal)+(l.valor?' · ':''):''}${l.valor?'Vale '+Number(l.valor).toLocaleString('pt-BR')+' ponto'+(l.valor==1?'':'s'):''}${pt?` · ${pt}/5 pontos para a próxima`:''}</small><div class="pf-est-st">${l.qtd?Array(Math.min(l.qtd,15)).fill(l.img).join(''):pt?'':`<span class="vazio">${l.img}</span>`}${pt?lumiEstrelaParcial(pt,46):''}</div></section>`}).join(''):'<p class="pf-est-vazia">Ainda sem autoridades para mostrar.</p>';
  $('pfEstDlg').showModal()}
 $('pfAutRow').onclick=pfEstAbrir;$('pfAutRow').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pfEstAbrir()}};
-$('pfEstX').onclick=()=>$('pfEstDlg').close();
+$('pfEstX').onclick=()=>$('pfEstDlg').close();$('pfEstDlg').addEventListener('close',()=>$('pfAutRow').blur());
 function pfNivel(n){const el=$('pfNiv');if(!n){el.hidden=true;return}el.hidden=false;el.innerHTML=gmIcone(n,24)+'<span>'+esc(n.nome)+'</span>';el.title='Nível '+n.nome+(n.raridade?' · '+n.raridade:'')}
 function pfModo(alheio){for(const id of ['pfEdit','pfBanBtn','pfMenu'])$(id).hidden=alheio;for(const b of document.querySelectorAll('.pf-mais,.pf-icr [data-go=roupas]'))b.hidden=alheio;$('pfBal').disabled=alheio;$('pfCompart').hidden=alheio;$('pfVoltar').hidden=!alheio}
 const COL_COR={comum:'#9aa3b2',rara:'#3f8cff','épica':'#a35cff','lendária':'#f5a623','mítica':'#ff3d6e'};let PF_COL=[];

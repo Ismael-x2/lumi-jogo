@@ -697,7 +697,6 @@
   if (window.visualViewport) { visualViewport.addEventListener('resize', ajustarChat); visualViewport.addEventListener('scroll', ajustarChat); }
   addEventListener('resize', ajustarChat);
   function abrirChat(on) { $('mChat').hidden = !on; $('mBar').hidden = on; if (on) $('mCIn').focus({ preventScroll: true }); else digitando(false); }
-  $('mChatBtn').onclick = () => abrirChat(true);
   $('mChatX').onclick = () => abrirChat(false);
   $('mChat').addEventListener('submit', e => {
     e.preventDefault(); const t = $('mCIn').value.trim(); if (!t) return; $('mCIn').value = ''; digitando(false); enviar(t);
