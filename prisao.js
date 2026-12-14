@@ -439,6 +439,9 @@
       b.onclick = async () => { document.body.classList.remove('menu-open'); const { data } = await sb.auth.getSession(); if (data.session && window.LumiEntrada) LumiEntrada.abrirVincular(data.session.access_token, { sb, url: SUPA_URL, chave: SUPA_KEY, aoVincular: botaoCodigo }); };
     } catch (e) {}
   }
+  // pedido do proprietário (14/12/2026): por enquanto a tela de entrada não abre sozinha; o jogo começa como visitante
+  // e a entrada fica no menu (Entrar). Para voltar a abrir sozinha, troque para true.
+  const ENTRADA_AUTOMATICA = false;
   function modoVisitante() {
     $('drAut').hidden = true; if ($('drSair')) $('drSair').hidden = true;
     if ($('drEntrar')) { $('drEntrar').hidden = false; $('drEntrar').onclick = () => { try { localStorage.removeItem('lumi-visitante'); } catch (e) {} document.body.classList.remove('menu-open'); abrirEntrada(); }; }
@@ -477,7 +480,7 @@
       const { data: { session } } = await sb.auth.getSession();
       if (session && session.user && session.user.is_anonymous) await sb.auth.signOut();
       let vis = false; try { vis = localStorage.getItem('lumi-visitante') === '1'; } catch (e) {}
-      if (!session || session.user.is_anonymous) { if (vis) { telaLogin(); modoVisitante(); } else abrirEntrada(); return; }
+      if (!session || session.user.is_anonymous) { if (vis || !ENTRADA_AUTOMATICA) { telaLogin(); modoVisitante(); } else abrirEntrada(); return; }
       await conectar();
     } catch (e) { console.warn('[lumi] offline:', e.message); $('drAut').hidden = true; }
   }
