@@ -385,12 +385,13 @@
       <label data-cad hidden>@usuário (único)<input id="lgUser" maxlength="24" autocapitalize="none" autocomplete="username" placeholder="ex.: konai"></label>
       <label>E-mail<input id="lgEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="none" required></label>
       <label>Senha<input id="lgSenha" type="password" minlength="6" autocomplete="current-password" required></label>
-      <button class="lg-ok" id="lgOk">Entrar</button><button type="button" class="lg-vis" id="lgVis">Entrar como visitante</button><p class="lg-err" id="lgErr" role="alert"></p></form>`;
+      <button class="lg-ok" id="lgOk">Entrar</button><button type="button" class="lg-vis" id="lgVis">Entrar como visitante</button><button type="button" class="lg-vis" id="lgNovo">← Entrar sem senha (código secreto)</button><p class="lg-err" id="lgErr" role="alert"></p></form>`;
     document.body.append(t);
     let cad = false;
     const modo = c => { cad = c; $('lgTabE').setAttribute('aria-pressed', !c); $('lgTabC').setAttribute('aria-pressed', c); for (const el of t.querySelectorAll('[data-cad]')) el.hidden = !c; $('lgOk').textContent = c ? 'Criar conta' : 'Entrar'; $('lgSenha').autocomplete = c ? 'new-password' : 'current-password'; $('lgErr').textContent = ''; };
     // visitante: joga e edita sem conta (nada vai para o servidor); volta a pedir login quando tocar em "Entrar na conta"
     $('lgVis').onclick = () => { try { localStorage.setItem('lumi-visitante', '1'); } catch (e) {} t.hidden = true; modoVisitante(); };
+    $('lgNovo').onclick = () => { t.hidden = true; abrirEntrada(); };
     $('lgTabE').onclick = () => modo(false); $('lgTabC').onclick = () => modo(true);
     $('lgForm').onsubmit = async e => {
       e.preventDefault(); const ok = $('lgOk'), err = $('lgErr'); err.textContent = '';
@@ -418,9 +419,29 @@
     return t;
   }
   let novo = null;
+  // tela de entrada nova (sem senha, entrada.js); o formulário de e-mail fica para as contas antigas
+  function abrirEntrada() {
+    if (!window.LumiEntrada) { telaLogin().hidden = false; return; }
+    LumiEntrada.abrir({
+      sb, url: SUPA_URL, chave: SUPA_KEY,
+      aoEntrar: async () => { try { localStorage.removeItem('lumi-visitante'); } catch (e) {} if ($('drEntrar')) $('drEntrar').hidden = true; await conectar(); },
+      aoEmail: () => { telaLogin().hidden = false; },
+      aoVisitante: () => { try { localStorage.setItem('lumi-visitante', '1'); } catch (e) {} telaLogin(); modoVisitante(); },
+    });
+  }
+  // conta antiga (e-mail) sem código: botão no menu para cadastrar o celular e ganhar o código
+  async function botaoCodigo() {
+    try {
+      const info = await rpc('lumi_acesso_info'); let b = $('drCodigo');
+      if (info && info.tem) { if (b) b.hidden = true; return; }
+      if (!b && $('drSair')) { b = document.createElement('button'); b.id = 'drCodigo'; b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M7 14a4 4 0 1 1 3.9-5H21v3h-2v3h-3v-3h-5.1A4 4 0 0 1 7 14z"/></svg>Criar código de acesso'; $('drSair').before(b); }
+      if (!b) return; b.hidden = false;
+      b.onclick = async () => { document.body.classList.remove('menu-open'); const { data } = await sb.auth.getSession(); if (data.session && window.LumiEntrada) LumiEntrada.abrirVincular(data.session.access_token, { sb, url: SUPA_URL, chave: SUPA_KEY, aoVincular: botaoCodigo }); };
+    } catch (e) {}
+  }
   function modoVisitante() {
     $('drAut').hidden = true; if ($('drSair')) $('drSair').hidden = true;
-    if ($('drEntrar')) { $('drEntrar').hidden = false; $('drEntrar').onclick = () => { try { localStorage.removeItem('lumi-visitante'); } catch (e) {} document.body.classList.remove('menu-open'); telaLogin().hidden = false; }; }
+    if ($('drEntrar')) { $('drEntrar').hidden = false; $('drEntrar').onclick = () => { try { localStorage.removeItem('lumi-visitante'); } catch (e) {} document.body.classList.remove('menu-open'); abrirEntrada(); }; }
   }
 
   async function conectar() {
@@ -442,6 +463,7 @@
     window.dispatchEvent(new Event('lumi:conectado'));
     try { const s = await rpc('lumi_uc_saldo'); if (window.LumiSaldo) LumiSaldo.definir(s.uc); } catch (e) {}
     if ($('drSair')) $('drSair').hidden = false;
+    botaoCodigo();
     await atualizar();
     clearInterval(poll); poll = setInterval(atualizar, 20000);
   }
@@ -455,7 +477,7 @@
       const { data: { session } } = await sb.auth.getSession();
       if (session && session.user && session.user.is_anonymous) await sb.auth.signOut();
       let vis = false; try { vis = localStorage.getItem('lumi-visitante') === '1'; } catch (e) {}
-      if (!session || session.user.is_anonymous) { if (vis) { telaLogin(); modoVisitante(); } else telaLogin().hidden = false; return; }
+      if (!session || session.user.is_anonymous) { if (vis) { telaLogin(); modoVisitante(); } else abrirEntrada(); return; }
       await conectar();
     } catch (e) { console.warn('[lumi] offline:', e.message); $('drAut').hidden = true; }
   }
