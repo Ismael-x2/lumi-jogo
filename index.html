@@ -129,6 +129,9 @@ body:not([data-page=mundo]) .wrap>header{padding-left:50px}
 .dr-perfil{min-height:68px!important;margin:0 0 8px;padding:6px 10px!important;border-color:var(--line)!important;background:var(--accbg)!important}
 .dr-saldo{display:inline-flex;align-items:center;gap:5px;margin:4px 0 3px;padding:3px 6px 3px 10px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);line-height:1;width:max-content}
 .dr-saldo img{width:20px;height:20px;object-fit:contain;flex:none}
+.pf-saldo{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:-6px 0 14px}.pf-saldo .dr-saldo{margin:0;padding:5px 8px 5px 12px}.pf-saldo .dr-saldo b{font-size:18px}
+.pf-rec{min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--acc);background:var(--acc);color:light-dark(#fff,#140d1f);font-weight:600;font-size:14px;cursor:pointer}
+.pf:has(#pfVoltar:not([hidden])) .pf-saldo{display:none}
 .dr-saldo b{font-family:"Russo One",Rubik,sans-serif;font-weight:400;font-size:16px;font-variant-numeric:tabular-nums}.dr-saldo span{color:var(--mute);font-size:13px;font-weight:600}
 .dr-foto{width:52px;height:52px;flex:none;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 35%,#ffffff22,#0000 70%),var(--acc);border:2px solid var(--acc);display:block}
 .drawer .dr-foto svg{width:100%;height:100%;display:block;stroke:none;fill:initial}
@@ -465,7 +468,7 @@ body:has(#pg-mundo:not([hidden])) #toast{display:none}
 <button class="music" id="music" aria-pressed="false" aria-label="Música"><svg class="on" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg></button>
 <button class="troca" id="troca" aria-label="Voltar ao planeta"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="13" height="13" rx="2" fill="currentColor" opacity=".85"/><path d="M10 3h11v11" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
 <nav class="drawer" id="drawer" aria-label="Menu principal" aria-hidden="true">
- <button class="dr-perfil" id="drPerfil" data-go="perfil" aria-label="Abrir perfil do personagem. Seu dinheiro: 10 u.c"><span class="dr-foto" id="drFoto" aria-hidden="true"></span><span><strong id="drNome">Jogador</strong><span class="dr-saldo" id="drSaldo" aria-label="Seu dinheiro: 10 u.c"><b id="drSaldoVal">10</b><span>u.c</span><img src="assets/fonte/premio_moeda.png" alt="" draggable="false"></span><small>Ver perfil</small></span></button>
+ <button class="dr-perfil" id="drPerfil" data-go="perfil" aria-label="Abrir perfil do personagem. Seu dinheiro: 0 u.c"><span class="dr-foto" id="drFoto" aria-hidden="true"></span><span><strong id="drNome">Jogador</strong><span class="dr-saldo" id="drSaldo" aria-label="Seu dinheiro: 0 u.c"><b id="drSaldoVal">0</b><span>u.c</span><img src="assets/fonte/premio_moeda.png" alt="" draggable="false"></span><small>Ver perfil</small></span></button>
  <form id="drBusca" class="dr-busca" role="search"><input id="drBuscaIn" placeholder="Buscar @jogador" autocomplete="off" autocapitalize="none" aria-label="Buscar perfil por @usuário"></form>
  <button data-go="mundo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><ellipse cx="12" cy="12" rx="11" ry="3.5" transform="rotate(-20 12 12)"/></svg>Planetas</button>
  <button data-go="menu"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Menu</button>
@@ -495,6 +498,7 @@ body:has(#pg-mundo:not([hidden])) #toast{display:none}
  </div>
  <div class="pf-head">
   <div class="pf-id"><div class="pf-nm"><h1 id="pfNome">Jogador</h1><svg class="pf-ver" id="pfVer" hidden viewBox="0 0 24 24" role="img" aria-label="Verificado"><title>Verificado</title><polygon points="12,0.5 14.54,2.53 17.75,2.04 18.93,5.07 21.96,6.25 21.47,9.46 23.5,12 21.47,14.54 21.96,17.75 18.93,18.93 17.75,21.96 14.54,21.47 12,23.5 9.46,21.47 6.25,21.96 5.07,18.93 2.04,17.75 2.53,14.54 0.5,12 2.53,9.46 2.04,6.25 5.07,5.07 6.25,2.04 9.46,2.53" fill="#5ab8f0" stroke="#5ab8f0" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.4 12.4l3.1 3.1 6.2-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pf-user" id="pfUser"></div>
+   <div class="pf-saldo" id="pfSaldo"><span class="dr-saldo" id="pfSaldoBox" aria-label="Seu dinheiro: 0 u.c"><b id="pfSaldoVal">0</b><span>u.c</span><img src="assets/fonte/premio_moeda.png" alt="" draggable="false"></span><button type="button" class="pf-rec" id="pfRecarga">Recarregar</button></div>
    <div class="pf-niv" id="pfNiv" hidden></div><div class="pf-stats"><div><strong id="pfPecas">0</strong><span>Peças</span></div><div><strong id="pfPlaneta">—</strong><span id="pfPlanetaLbl">Planeta</span></div><div><strong id="pfVisual">—</strong><span>Visual</span></div></div></div>
   <div class="pf-av"><button class="pf-bal" id="pfBal" aria-label="Editar recado"><span id="pfRecado">Café ou chá?</span></button>
    <div class="pf-foto" id="pfFoto"></div><button class="pf-mais" id="pfMaisFoto" aria-label="Adicionar foto de perfil">+</button></div>
@@ -514,6 +518,20 @@ body:has(#pg-mundo:not([hidden])) #toast{display:none}
   <div class="pf-row"><button type="button" class="btn" id="pfDlgFoto">Trocar foto</button><button type="button" class="btn" id="pfDlgSemFoto">Usar personagem</button></div>
   <div class="pf-row"><button value="cancel" class="btn" formnovalidate>Cancelar</button><button value="ok" class="btn save" id="pfSalvar">Salvar</button></div></form></dialog>
  <dialog class="pf-est" id="pfEstDlg" aria-labelledby="pfEstTit"><div class="pf-est-top"><button class="pf-ic" id="pfEstX" aria-label="Voltar ao perfil"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div><h2 id="pfEstTit">Autoridades</h2><p id="pfEstSub"></p></div></div><div class="pf-aut-prox" id="pfEstProx" hidden></div><div class="pf-est-lista" id="pfEstLista"></div></dialog>
+ <dialog class="pf-dlg" id="pfRecDlg" aria-labelledby="pfRecTit"><form method="dialog"><h2 id="pfRecTit">Recarregar u.c</h2><p style="margin:0 0 6px;color:var(--mute)">A recarga ainda não está disponível. Em breve você poderá adicionar u.c à sua conta por aqui.</p><div class="pf-row"><button class="btn">Fechar</button></div></form></dialog>
+ <script>
+ (() => { // saldo do jogador: começa em 0 para quem acabou de entrar; LumiSaldo.definir(n) atualiza menu e perfil
+  const $ = id => document.getElementById(id); let v = 0;
+  function definir(n) {
+   v = Math.max(0, Math.floor(+n || 0)); const t = v.toLocaleString('pt-BR'), l = `Seu dinheiro: ${t} u.c`;
+   $('drSaldoVal').textContent = t; $('pfSaldoVal').textContent = t;
+   $('drSaldo').setAttribute('aria-label', l); $('pfSaldoBox').setAttribute('aria-label', l); $('drPerfil').setAttribute('aria-label', 'Abrir perfil do personagem. ' + l);
+  }
+  window.LumiSaldo = { definir, valor: () => v };
+  definir(0);
+  $('pfRecarga').onclick = () => $('pfRecDlg').showModal();
+ })();
+ </script>
 </div>
 <dialog class="pf-dlg pz-dlg" id="pzDlg"><h2>Autoridade</h2>
  <div class="gm-eu" id="gmEu"></div>
