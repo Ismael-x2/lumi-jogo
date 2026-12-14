@@ -6,20 +6,24 @@
 // Liga ao entrar em Verdália, chama dispose ao sair (cancela o loop, libera imagens). Pausa fora da tela e com a aba oculta.
 (() => {
   const A = 'assets/cenario_verdalia/', PLANETA = 'verdalia', MARGEM = '#1c2f17', FPS = 30;
+  const VIS = 1040; // largura da arte que sempre aparece: do cristal da borda esquerda (x 4) até depois do portal (x 1021)
+  const SUAVE = new Set(['nevoa']); // camadas com transição suave entre quadros
   const RM = matchMedia('(prefers-reduced-motion: reduce)');
   let raiz = null, quadro = null, ativo = false, cena = null, io = null, naTela = true;
 
-  function medir() { // contain: cenário inteiro visível
+  function medir() { // preenche a tela sem esticar, mas sem cortar o cristal da esquerda nem o portal; a sobra vertical mostra a própria arte desfocada
     if (!raiz || !quadro || !cena) return;
     const [W0, H0] = cena.cfg.base_scene.canvas;
-    const a = raiz.clientWidth, b = raiz.clientHeight, s = Math.min(a / W0, b / H0);
+    const a = raiz.clientWidth, b = raiz.clientHeight, s = Math.min(Math.max(a / W0, b / H0), a / VIS);
     quadro.style.width = (W0 * s).toFixed(1) + 'px'; quadro.style.height = (H0 * s).toFixed(1) + 'px';
     // vertical: põe a linha do chão do jogo (--gy) no meio da clareira caminhável do manifesto, sem sair da tela;
     // se não couber, fica o mais perto possível (o cenário continua inteiro, sem corte nem zoom)
     const gy = parseFloat(getComputedStyle(raiz.parentElement).getPropertyValue('--gy')) || 16, z = cena.cfg.walk_zone_reference;
     const yChao = z ? (Math.min(...z.map(q => q[1])) + Math.max(...z.map(q => q[1]))) / 2 : H0 / 2;
-    const topo = Math.max(0, Math.min(b - H0 * s, b * (1 - gy / 100) - yChao * s));
-    quadro.style.left = ((a - W0 * s) / 2).toFixed(1) + 'px'; quadro.style.top = topo.toFixed(1) + 'px';
+    const ideal = b * (1 - gy / 100) - yChao * s;
+    const topo = H0 * s >= b ? Math.min(0, Math.max(b - H0 * s, ideal)) : Math.max(0, Math.min(b - H0 * s, ideal));
+    const esq = W0 * s > a ? Math.max(a - W0 * s, Math.min(0, (a - VIS * s) / 2)) : (a - W0 * s) / 2;
+    quadro.style.left = esq.toFixed(1) + 'px'; quadro.style.top = topo.toFixed(1) + 'px';
   }
 
   // mesmo algoritmo do automation.js do pacote (mesmos quadros, posições, ciclos e borboletas), sem redesenhar o fundo
@@ -36,8 +40,10 @@
       ctx.clearRect(0, 0, W0, H0);
       for (const l of cfg.layers) { // quadro k do atlas (grade cols×rows, quadros do pacote sem alteração)
         const a = l.atlas, i = img(a.file); if (!i) continue;
-        const k = Math.min(a.count - 1, Math.floor((t % l.duration) / l.duration * a.count)), [w, h] = a.frameSize;
-        ctx.drawImage(i, (k % a.cols) * w, Math.floor(k / a.cols) * h, w, h, ...l.position, ...l.size);
+        const p = (t % l.duration) / l.duration * a.count, k = Math.min(a.count - 1, Math.floor(p)), [w, h] = a.frameSize;
+        const desenha = q => ctx.drawImage(i, (q % a.cols) * w, Math.floor(q / a.cols) * h, w, h, ...l.position, ...l.size);
+        if (SUAVE.has(l.id)) { const f = p - k; ctx.globalAlpha = 1 - f; desenha(k); ctx.globalAlpha = f; desenha((k + 1) % a.count); ctx.globalAlpha = 1; } // funde um quadro no seguinte
+        else desenha(k);
       }
       for (const l of cfg.static_patches) { const i = img(l.file); if (i) ctx.drawImage(i, ...l.position, ...l.size); }
       for (const b of cfg.butterflies) {
@@ -71,7 +77,9 @@
     const fundo = document.createElement('img'); fundo.alt = ''; fundo.draggable = false; fundo.decoding = 'async';
     fundo.src = A + cfg.base_scene.file; fundo.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block';
     cena = iniciar(cfg); cena.cfg = cfg;
-    quadro.append(fundo, cena.cv); raiz.append(quadro);
+    const desf = document.createElement('img'); desf.alt = ''; desf.draggable = false; desf.decoding = 'async'; desf.src = fundo.src;
+    desf.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(18px) brightness(.85);transform:scale(1.12)';
+    quadro.append(fundo, cena.cv); raiz.append(desf, quadro);
     ref.after(raiz); // acima do céu desenhado, abaixo dos objetos e personagens
     medir();
     if ('IntersectionObserver' in window) { io = new IntersectionObserver(es => { naTela = es[es.length - 1].isIntersecting; if (naTela && cena) cena.retomar(); }); io.observe(raiz); }
