@@ -297,6 +297,14 @@
       return data;
     },
   };
+  // balada coletiva: estado público por planeta; ligar/desligar só dono ou DJ (o servidor confere)
+  window.LUMI_BALADA = {
+    pronto: () => !!sb,
+    estado: p => rpc('lumi_balada_estado', { p_planeta: p }),
+    ligar: (p, r) => rpc('lumi_balada_ligar', { p_planeta: p, p_ritmo: r }),
+    desligar: p => rpc('lumi_balada_desligar', { p_planeta: p }),
+    dj: (p, u) => rpc('lumi_balada_dj', { p_planeta: p, p_usuario: u }),
+  };
   window.LUMI_NEVE = { logado: () => !!(sb && eu), estado: () => rpc('lumi_neve_estado'), coletar: () => rpc('lumi_neve_coletar'), jogar: () => rpc('lumi_neve_jogar') };
   window.LUMI_FONTE = { logado: () => !!(sb && eu), estado: p => rpc('lumi_fonte_estado', { p_planeta: p }), coletar: p => rpc('lumi_fonte_coletar', { p_planeta: p }) };
   window.LUMI_BAU = { logado: () => !!(sb && eu), estado: () => rpc('lumi_bau_estado'), coletar: () => rpc('lumi_bau_coletar') };

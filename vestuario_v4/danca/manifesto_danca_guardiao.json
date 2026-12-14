@@ -1,0 +1,2173 @@
+{
+  "schemaVersion": 2,
+  "baseId": "base_aprovada_v2",
+  "animationId": "dance_party_v1",
+  "canvas": [
+    1128,
+    1394
+  ],
+  "anchor": [
+    536,
+    1392
+  ],
+  "frameCount": 16,
+  "periodsMs": {
+    "suave": 2400,
+    "livre": 1600,
+    "eletronica": 1280
+  },
+  "status": "pronto_para_importacao_teste_no_game",
+  "legacySetId": "skin_guardiao_azul_001",
+  "fullOutfitIds": [
+    "item_guardiao_azul_bucket",
+    "item_guardiao_azul_oculos",
+    "item_guardiao_azul_mascara",
+    "item_guardiao_azul_corrente",
+    "item_guardiao_azul_inferior",
+    "item_guardiao_azul_pes",
+    "item_guardiao_azul_jaqueta",
+    "item_guardiao_azul_camiseta"
+  ],
+  "fullFrames": [
+    "conjunto/frame_01.png",
+    "conjunto/frame_02.png",
+    "conjunto/frame_03.png",
+    "conjunto/frame_04.png",
+    "conjunto/frame_05.png",
+    "conjunto/frame_06.png",
+    "conjunto/frame_07.png",
+    "conjunto/frame_08.png",
+    "conjunto/frame_09.png",
+    "conjunto/frame_10.png",
+    "conjunto/frame_11.png",
+    "conjunto/frame_12.png",
+    "conjunto/frame_13.png",
+    "conjunto/frame_14.png",
+    "conjunto/frame_15.png",
+    "conjunto/frame_16.png"
+  ],
+  "baseFrames": [
+    {
+      "file": "base_oficial/frame_01.png",
+      "sha256": "f102ba5335ad92e12d3982de1cf82d99ba1f2362f2a4a94c7491a7d575f0f0e4"
+    },
+    {
+      "file": "base_oficial/frame_02.png",
+      "sha256": "ea432b24a8f6fe9fe0b76359967e7b1f30d4f65f65e7e85a240a49099385d425"
+    },
+    {
+      "file": "base_oficial/frame_03.png",
+      "sha256": "3c2077891b4699942ad2521b48e2ba66e1c257b60bad0c45ab4b66c5e4628354"
+    },
+    {
+      "file": "base_oficial/frame_04.png",
+      "sha256": "96f50118bc16bb56d0662110162bc12321e1583ef0639b4c72f6630ff59ac73d"
+    },
+    {
+      "file": "base_oficial/frame_05.png",
+      "sha256": "890cf3eb4a5ab2c6dd82d9c5c675ca2c7ceb74f0b94f6a3a2314c17bfa12432e"
+    },
+    {
+      "file": "base_oficial/frame_06.png",
+      "sha256": "8acca9e37807f2fd3baead8e3b2890ffc6d7c11c742a3a271f07796fd3f5f07a"
+    },
+    {
+      "file": "base_oficial/frame_07.png",
+      "sha256": "d9eecaa145cf62cc3b7a71f608fb05149dbfb4f6daa1d821eba9b7bc9aef2366"
+    },
+    {
+      "file": "base_oficial/frame_08.png",
+      "sha256": "905cbd1b53b311a2d95320b7c4851d75852a3bcb4c129701c788144c3d573b2a"
+    },
+    {
+      "file": "base_oficial/frame_09.png",
+      "sha256": "36204112196ae573bc8330d0af6b614f050ad648ba873547a9c077892e2e48df"
+    },
+    {
+      "file": "base_oficial/frame_10.png",
+      "sha256": "accb0b04e9878b885900bc24257e045d86769663fda279137794acad9b710ac9"
+    },
+    {
+      "file": "base_oficial/frame_11.png",
+      "sha256": "6b2985ab890c63d7579415d5dc568a9c189c20ac07ea8503b77c1b5b2e361bf1"
+    },
+    {
+      "file": "base_oficial/frame_12.png",
+      "sha256": "21f3d957ac4f7f6ef01fc669e09489f73be41a64b6daa09affa2ba25e445ea83"
+    },
+    {
+      "file": "base_oficial/frame_13.png",
+      "sha256": "8fb2ded397866d1824a9a1810768d74c11d8b6c9ff45ecd22a27e9f0a13322db"
+    },
+    {
+      "file": "base_oficial/frame_14.png",
+      "sha256": "1125b59b80884d862b62b6c5216e2dcfadb235eba1b8b66161b089b59070da39"
+    },
+    {
+      "file": "base_oficial/frame_15.png",
+      "sha256": "d7aecaa1d60789a7f08dfd65c397fb79afbbf5756c4659141cfd8041bf321726"
+    },
+    {
+      "file": "base_oficial/frame_16.png",
+      "sha256": "1cf8092d056991f48de70d40da4e43a9cb6c067c88779e9ac998b3cc23a16c89"
+    }
+  ],
+  "items": [
+    {
+      "item_id": "item_guardiao_azul_bucket",
+      "name": "Bucket azul",
+      "slot": "chapeu",
+      "pose_variant": "dance_party_v1",
+      "status": "pronto_para_importacao_teste_no_game",
+      "frames": [
+        {
+          "frame": 1,
+          "parts": [
+            {
+              "member": "bucket",
+              "file": "roupas/item_guardiao_azul_bucket/dance_party_v1/frame_01/bucket.png"
+            }
+          ]
+        },
+        {
+          "frame": 2,
+          "parts": [
+            {
+              "member": "bucket",
+              "file": "roupas/item_guardiao_azul_bucket/dance_party_v1/frame_02/bucket.png"
+            }
+          ]
+        },
+        {
+          "frame": 3,
+          "parts": [
+            {
+              "member": "bucket",
+              "file": "roupas/item_guardiao_azul_bucket/dance_party_v1/frame_03/bucket.png"
+            }
+          ]
+        },
+        {
+          "frame": 4,
+          "parts": [
+            {
+              "member": "bucket",
+              "file": "roupas/item_guardiao_azul_bucket/dance_party_v1/frame_04/bucket.png"
+            }
+          ]
+        },
+        {
+          "frame": 5,
+          "parts": [
+            {
+              "member": "bucket",
+              "file": "roupas/item_guardiao_azul_bucket/dance_party_v1/frame_05/bucket.png"
+            }
+          ]
+        },
+        {
+          "frame": 6,
+          "parts": [
+            {
+              "member": "bucket",
+              "file": "roupas/item_guardiao_azul_bucket/dance_party_v1/frame_06/bucket.png"
+            }
+          ]
+        },
+        {
+          "frame": 7,
+          "parts": [
+            {
+              "member": "bucket",
+              "file": "roupas/item_guardiao_azul_bucket/dance_party_v1/frame_07/bucket.png"
+            }
+          ]
+        },
+        {
+          "frame": 8,
+          "parts": [
+            {
+              "member": "bucket",
+              "file": "roupas/item_guardiao_azul_bucket/dance_party_v1/frame_08/bucket.png"
+            }
+          ]
+        },
+        {
+          "frame": 9,
+          "parts": [
+            {
+              "member": "bucket",
+              "file": "roupas/item_guardiao_azul_bucket/dance_party_v1/frame_09/bucket.png"
+            }
+          ]
+        },
+        {
+          "frame": 10,
+          "parts": [
+            {
+              "member": "bucket",
+              "file": "roupas/item_guardiao_azul_bucket/dance_party_v1/frame_10/bucket.png"
+            }
+          ]
+        },
+        {
+          "frame": 11,
+          "parts": [
+            {
+              "member": "bucket",
+              "file": "roupas/item_guardiao_azul_bucket/dance_party_v1/frame_11/bucket.png"
+            }
+          ]
+        },
+        {
+          "frame": 12,
+          "parts": [
+            {
+              "member": "bucket",
+              "file": "roupas/item_guardiao_azul_bucket/dance_party_v1/frame_12/bucket.png"
+            }
+          ]
+        },
+        {
+          "frame": 13,
+          "parts": [
+            {
+              "member": "bucket",
+              "file": "roupas/item_guardiao_azul_bucket/dance_party_v1/frame_13/bucket.png"
+            }
+          ]
+        },
+        {
+          "frame": 14,
+          "parts": [
+            {
+              "member": "bucket",
+              "file": "roupas/item_guardiao_azul_bucket/dance_party_v1/frame_14/bucket.png"
+            }
+          ]
+        },
+        {
+          "frame": 15,
+          "parts": [
+            {
+              "member": "bucket",
+              "file": "roupas/item_guardiao_azul_bucket/dance_party_v1/frame_15/bucket.png"
+            }
+          ]
+        },
+        {
+          "frame": 16,
+          "parts": [
+            {
+              "member": "bucket",
+              "file": "roupas/item_guardiao_azul_bucket/dance_party_v1/frame_16/bucket.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "item_id": "item_guardiao_azul_oculos",
+      "name": "Óculos brancos",
+      "slot": "oculos",
+      "pose_variant": "dance_party_v1",
+      "status": "pronto_para_importacao_teste_no_game",
+      "frames": [
+        {
+          "frame": 1,
+          "parts": [
+            {
+              "member": "oculos",
+              "file": "roupas/item_guardiao_azul_oculos/dance_party_v1/frame_01/oculos.png"
+            }
+          ]
+        },
+        {
+          "frame": 2,
+          "parts": [
+            {
+              "member": "oculos",
+              "file": "roupas/item_guardiao_azul_oculos/dance_party_v1/frame_02/oculos.png"
+            }
+          ]
+        },
+        {
+          "frame": 3,
+          "parts": [
+            {
+              "member": "oculos",
+              "file": "roupas/item_guardiao_azul_oculos/dance_party_v1/frame_03/oculos.png"
+            }
+          ]
+        },
+        {
+          "frame": 4,
+          "parts": [
+            {
+              "member": "oculos",
+              "file": "roupas/item_guardiao_azul_oculos/dance_party_v1/frame_04/oculos.png"
+            }
+          ]
+        },
+        {
+          "frame": 5,
+          "parts": [
+            {
+              "member": "oculos",
+              "file": "roupas/item_guardiao_azul_oculos/dance_party_v1/frame_05/oculos.png"
+            }
+          ]
+        },
+        {
+          "frame": 6,
+          "parts": [
+            {
+              "member": "oculos",
+              "file": "roupas/item_guardiao_azul_oculos/dance_party_v1/frame_06/oculos.png"
+            }
+          ]
+        },
+        {
+          "frame": 7,
+          "parts": [
+            {
+              "member": "oculos",
+              "file": "roupas/item_guardiao_azul_oculos/dance_party_v1/frame_07/oculos.png"
+            }
+          ]
+        },
+        {
+          "frame": 8,
+          "parts": [
+            {
+              "member": "oculos",
+              "file": "roupas/item_guardiao_azul_oculos/dance_party_v1/frame_08/oculos.png"
+            }
+          ]
+        },
+        {
+          "frame": 9,
+          "parts": [
+            {
+              "member": "oculos",
+              "file": "roupas/item_guardiao_azul_oculos/dance_party_v1/frame_09/oculos.png"
+            }
+          ]
+        },
+        {
+          "frame": 10,
+          "parts": [
+            {
+              "member": "oculos",
+              "file": "roupas/item_guardiao_azul_oculos/dance_party_v1/frame_10/oculos.png"
+            }
+          ]
+        },
+        {
+          "frame": 11,
+          "parts": [
+            {
+              "member": "oculos",
+              "file": "roupas/item_guardiao_azul_oculos/dance_party_v1/frame_11/oculos.png"
+            }
+          ]
+        },
+        {
+          "frame": 12,
+          "parts": [
+            {
+              "member": "oculos",
+              "file": "roupas/item_guardiao_azul_oculos/dance_party_v1/frame_12/oculos.png"
+            }
+          ]
+        },
+        {
+          "frame": 13,
+          "parts": [
+            {
+              "member": "oculos",
+              "file": "roupas/item_guardiao_azul_oculos/dance_party_v1/frame_13/oculos.png"
+            }
+          ]
+        },
+        {
+          "frame": 14,
+          "parts": [
+            {
+              "member": "oculos",
+              "file": "roupas/item_guardiao_azul_oculos/dance_party_v1/frame_14/oculos.png"
+            }
+          ]
+        },
+        {
+          "frame": 15,
+          "parts": [
+            {
+              "member": "oculos",
+              "file": "roupas/item_guardiao_azul_oculos/dance_party_v1/frame_15/oculos.png"
+            }
+          ]
+        },
+        {
+          "frame": 16,
+          "parts": [
+            {
+              "member": "oculos",
+              "file": "roupas/item_guardiao_azul_oculos/dance_party_v1/frame_16/oculos.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "item_id": "item_guardiao_azul_mascara",
+      "name": "Máscara metálica",
+      "slot": "mascara",
+      "pose_variant": "dance_party_v1",
+      "status": "pronto_para_importacao_teste_no_game",
+      "frames": [
+        {
+          "frame": 1,
+          "parts": [
+            {
+              "member": "mascara",
+              "file": "roupas/item_guardiao_azul_mascara/dance_party_v1/frame_01/mascara.png"
+            }
+          ]
+        },
+        {
+          "frame": 2,
+          "parts": [
+            {
+              "member": "mascara",
+              "file": "roupas/item_guardiao_azul_mascara/dance_party_v1/frame_02/mascara.png"
+            }
+          ]
+        },
+        {
+          "frame": 3,
+          "parts": [
+            {
+              "member": "mascara",
+              "file": "roupas/item_guardiao_azul_mascara/dance_party_v1/frame_03/mascara.png"
+            }
+          ]
+        },
+        {
+          "frame": 4,
+          "parts": [
+            {
+              "member": "mascara",
+              "file": "roupas/item_guardiao_azul_mascara/dance_party_v1/frame_04/mascara.png"
+            }
+          ]
+        },
+        {
+          "frame": 5,
+          "parts": [
+            {
+              "member": "mascara",
+              "file": "roupas/item_guardiao_azul_mascara/dance_party_v1/frame_05/mascara.png"
+            }
+          ]
+        },
+        {
+          "frame": 6,
+          "parts": [
+            {
+              "member": "mascara",
+              "file": "roupas/item_guardiao_azul_mascara/dance_party_v1/frame_06/mascara.png"
+            }
+          ]
+        },
+        {
+          "frame": 7,
+          "parts": [
+            {
+              "member": "mascara",
+              "file": "roupas/item_guardiao_azul_mascara/dance_party_v1/frame_07/mascara.png"
+            }
+          ]
+        },
+        {
+          "frame": 8,
+          "parts": [
+            {
+              "member": "mascara",
+              "file": "roupas/item_guardiao_azul_mascara/dance_party_v1/frame_08/mascara.png"
+            }
+          ]
+        },
+        {
+          "frame": 9,
+          "parts": [
+            {
+              "member": "mascara",
+              "file": "roupas/item_guardiao_azul_mascara/dance_party_v1/frame_09/mascara.png"
+            }
+          ]
+        },
+        {
+          "frame": 10,
+          "parts": [
+            {
+              "member": "mascara",
+              "file": "roupas/item_guardiao_azul_mascara/dance_party_v1/frame_10/mascara.png"
+            }
+          ]
+        },
+        {
+          "frame": 11,
+          "parts": [
+            {
+              "member": "mascara",
+              "file": "roupas/item_guardiao_azul_mascara/dance_party_v1/frame_11/mascara.png"
+            }
+          ]
+        },
+        {
+          "frame": 12,
+          "parts": [
+            {
+              "member": "mascara",
+              "file": "roupas/item_guardiao_azul_mascara/dance_party_v1/frame_12/mascara.png"
+            }
+          ]
+        },
+        {
+          "frame": 13,
+          "parts": [
+            {
+              "member": "mascara",
+              "file": "roupas/item_guardiao_azul_mascara/dance_party_v1/frame_13/mascara.png"
+            }
+          ]
+        },
+        {
+          "frame": 14,
+          "parts": [
+            {
+              "member": "mascara",
+              "file": "roupas/item_guardiao_azul_mascara/dance_party_v1/frame_14/mascara.png"
+            }
+          ]
+        },
+        {
+          "frame": 15,
+          "parts": [
+            {
+              "member": "mascara",
+              "file": "roupas/item_guardiao_azul_mascara/dance_party_v1/frame_15/mascara.png"
+            }
+          ]
+        },
+        {
+          "frame": 16,
+          "parts": [
+            {
+              "member": "mascara",
+              "file": "roupas/item_guardiao_azul_mascara/dance_party_v1/frame_16/mascara.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "item_id": "item_guardiao_azul_corrente",
+      "name": "Corrente dourada",
+      "slot": "corrente",
+      "pose_variant": "dance_party_v1",
+      "status": "pronto_para_importacao_teste_no_game",
+      "frames": [
+        {
+          "frame": 1,
+          "parts": [
+            {
+              "member": "corrente",
+              "file": "roupas/item_guardiao_azul_corrente/dance_party_v1/frame_01/corrente.png"
+            }
+          ]
+        },
+        {
+          "frame": 2,
+          "parts": [
+            {
+              "member": "corrente",
+              "file": "roupas/item_guardiao_azul_corrente/dance_party_v1/frame_02/corrente.png"
+            }
+          ]
+        },
+        {
+          "frame": 3,
+          "parts": [
+            {
+              "member": "corrente",
+              "file": "roupas/item_guardiao_azul_corrente/dance_party_v1/frame_03/corrente.png"
+            }
+          ]
+        },
+        {
+          "frame": 4,
+          "parts": [
+            {
+              "member": "corrente",
+              "file": "roupas/item_guardiao_azul_corrente/dance_party_v1/frame_04/corrente.png"
+            }
+          ]
+        },
+        {
+          "frame": 5,
+          "parts": [
+            {
+              "member": "corrente",
+              "file": "roupas/item_guardiao_azul_corrente/dance_party_v1/frame_05/corrente.png"
+            }
+          ]
+        },
+        {
+          "frame": 6,
+          "parts": [
+            {
+              "member": "corrente",
+              "file": "roupas/item_guardiao_azul_corrente/dance_party_v1/frame_06/corrente.png"
+            }
+          ]
+        },
+        {
+          "frame": 7,
+          "parts": [
+            {
+              "member": "corrente",
+              "file": "roupas/item_guardiao_azul_corrente/dance_party_v1/frame_07/corrente.png"
+            }
+          ]
+        },
+        {
+          "frame": 8,
+          "parts": [
+            {
+              "member": "corrente",
+              "file": "roupas/item_guardiao_azul_corrente/dance_party_v1/frame_08/corrente.png"
+            }
+          ]
+        },
+        {
+          "frame": 9,
+          "parts": [
+            {
+              "member": "corrente",
+              "file": "roupas/item_guardiao_azul_corrente/dance_party_v1/frame_09/corrente.png"
+            }
+          ]
+        },
+        {
+          "frame": 10,
+          "parts": [
+            {
+              "member": "corrente",
+              "file": "roupas/item_guardiao_azul_corrente/dance_party_v1/frame_10/corrente.png"
+            }
+          ]
+        },
+        {
+          "frame": 11,
+          "parts": [
+            {
+              "member": "corrente",
+              "file": "roupas/item_guardiao_azul_corrente/dance_party_v1/frame_11/corrente.png"
+            }
+          ]
+        },
+        {
+          "frame": 12,
+          "parts": [
+            {
+              "member": "corrente",
+              "file": "roupas/item_guardiao_azul_corrente/dance_party_v1/frame_12/corrente.png"
+            }
+          ]
+        },
+        {
+          "frame": 13,
+          "parts": [
+            {
+              "member": "corrente",
+              "file": "roupas/item_guardiao_azul_corrente/dance_party_v1/frame_13/corrente.png"
+            }
+          ]
+        },
+        {
+          "frame": 14,
+          "parts": [
+            {
+              "member": "corrente",
+              "file": "roupas/item_guardiao_azul_corrente/dance_party_v1/frame_14/corrente.png"
+            }
+          ]
+        },
+        {
+          "frame": 15,
+          "parts": [
+            {
+              "member": "corrente",
+              "file": "roupas/item_guardiao_azul_corrente/dance_party_v1/frame_15/corrente.png"
+            }
+          ]
+        },
+        {
+          "frame": 16,
+          "parts": [
+            {
+              "member": "corrente",
+              "file": "roupas/item_guardiao_azul_corrente/dance_party_v1/frame_16/corrente.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "item_id": "item_guardiao_azul_inferior",
+      "name": "Calça cargo preta",
+      "slot": "calcas",
+      "pose_variant": "dance_party_v1",
+      "status": "pronto_para_importacao_teste_no_game",
+      "frames": [
+        {
+          "frame": 1,
+          "parts": [
+            {
+              "member": "cos",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_01/cos.png"
+            },
+            {
+              "member": "perna_direita",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_01/perna_direita.png"
+            },
+            {
+              "member": "perna_esquerda",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_01/perna_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 2,
+          "parts": [
+            {
+              "member": "cos",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_02/cos.png"
+            },
+            {
+              "member": "perna_direita",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_02/perna_direita.png"
+            },
+            {
+              "member": "perna_esquerda",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_02/perna_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 3,
+          "parts": [
+            {
+              "member": "cos",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_03/cos.png"
+            },
+            {
+              "member": "perna_direita",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_03/perna_direita.png"
+            },
+            {
+              "member": "perna_esquerda",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_03/perna_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 4,
+          "parts": [
+            {
+              "member": "cos",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_04/cos.png"
+            },
+            {
+              "member": "perna_direita",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_04/perna_direita.png"
+            },
+            {
+              "member": "perna_esquerda",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_04/perna_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 5,
+          "parts": [
+            {
+              "member": "cos",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_05/cos.png"
+            },
+            {
+              "member": "perna_direita",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_05/perna_direita.png"
+            },
+            {
+              "member": "perna_esquerda",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_05/perna_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 6,
+          "parts": [
+            {
+              "member": "cos",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_06/cos.png"
+            },
+            {
+              "member": "perna_direita",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_06/perna_direita.png"
+            },
+            {
+              "member": "perna_esquerda",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_06/perna_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 7,
+          "parts": [
+            {
+              "member": "cos",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_07/cos.png"
+            },
+            {
+              "member": "perna_direita",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_07/perna_direita.png"
+            },
+            {
+              "member": "perna_esquerda",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_07/perna_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 8,
+          "parts": [
+            {
+              "member": "cos",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_08/cos.png"
+            },
+            {
+              "member": "perna_direita",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_08/perna_direita.png"
+            },
+            {
+              "member": "perna_esquerda",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_08/perna_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 9,
+          "parts": [
+            {
+              "member": "cos",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_09/cos.png"
+            },
+            {
+              "member": "perna_direita",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_09/perna_direita.png"
+            },
+            {
+              "member": "perna_esquerda",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_09/perna_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 10,
+          "parts": [
+            {
+              "member": "cos",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_10/cos.png"
+            },
+            {
+              "member": "perna_direita",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_10/perna_direita.png"
+            },
+            {
+              "member": "perna_esquerda",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_10/perna_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 11,
+          "parts": [
+            {
+              "member": "cos",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_11/cos.png"
+            },
+            {
+              "member": "perna_direita",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_11/perna_direita.png"
+            },
+            {
+              "member": "perna_esquerda",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_11/perna_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 12,
+          "parts": [
+            {
+              "member": "cos",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_12/cos.png"
+            },
+            {
+              "member": "perna_direita",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_12/perna_direita.png"
+            },
+            {
+              "member": "perna_esquerda",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_12/perna_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 13,
+          "parts": [
+            {
+              "member": "cos",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_13/cos.png"
+            },
+            {
+              "member": "perna_direita",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_13/perna_direita.png"
+            },
+            {
+              "member": "perna_esquerda",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_13/perna_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 14,
+          "parts": [
+            {
+              "member": "cos",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_14/cos.png"
+            },
+            {
+              "member": "perna_direita",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_14/perna_direita.png"
+            },
+            {
+              "member": "perna_esquerda",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_14/perna_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 15,
+          "parts": [
+            {
+              "member": "cos",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_15/cos.png"
+            },
+            {
+              "member": "perna_direita",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_15/perna_direita.png"
+            },
+            {
+              "member": "perna_esquerda",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_15/perna_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 16,
+          "parts": [
+            {
+              "member": "cos",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_16/cos.png"
+            },
+            {
+              "member": "perna_direita",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_16/perna_direita.png"
+            },
+            {
+              "member": "perna_esquerda",
+              "file": "roupas/item_guardiao_azul_inferior/dance_party_v1/frame_16/perna_esquerda.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "item_id": "item_guardiao_azul_pes",
+      "name": "Tênis azul e branco",
+      "slot": "sapatos",
+      "pose_variant": "dance_party_v1",
+      "status": "pronto_para_importacao_teste_no_game",
+      "frames": [
+        {
+          "frame": 1,
+          "parts": [
+            {
+              "member": "pe_direito",
+              "file": "roupas/item_guardiao_azul_pes/dance_party_v1/frame_01/pe_direito.png"
+            },
+            {
+              "member": "pe_esquerdo",
+              "file": "roupas/item_guardiao_azul_pes/dance_party_v1/frame_01/pe_esquerdo.png"
+            }
+          ]
+        },
+        {
+          "frame": 2,
+          "parts": [
+            {
+              "member": "pe_direito",
+              "file": "roupas/item_guardiao_azul_pes/dance_party_v1/frame_02/pe_direito.png"
+            },
+            {
+              "member": "pe_esquerdo",
+              "file": "roupas/item_guardiao_azul_pes/dance_party_v1/frame_02/pe_esquerdo.png"
+            }
+          ]
+        },
+        {
+          "frame": 3,
+          "parts": [
+            {
+              "member": "pe_direito",
+              "file": "roupas/item_guardiao_azul_pes/dance_party_v1/frame_03/pe_direito.png"
+            },
+            {
+              "member": "pe_esquerdo",
+              "file": "roupas/item_guardiao_azul_pes/dance_party_v1/frame_03/pe_esquerdo.png"
+            }
+          ]
+        },
+        {
+          "frame": 4,
+          "parts": [
+            {
+              "member": "pe_direito",
+              "file": "roupas/item_guardiao_azul_pes/dance_party_v1/frame_04/pe_direito.png"
+            },
+            {
+              "member": "pe_esquerdo",
+              "file": "roupas/item_guardiao_azul_pes/dance_party_v1/frame_04/pe_esquerdo.png"
+            }
+          ]
+        },
+        {
+          "frame": 5,
+          "parts": [
+            {
+              "member": "pe_direito",
+              "file": "roupas/item_guardiao_azul_pes/dance_party_v1/frame_05/pe_direito.png"
+            },
+            {
+              "member": "pe_esquerdo",
+              "file": "roupas/item_guardiao_azul_pes/dance_party_v1/frame_05/pe_esquerdo.png"
+            }
+          ]
+        },
+        {
+          "frame": 6,
+          "parts": [
+            {
+              "member": "pe_direito",
+              "file": "roupas/item_guardiao_azul_pes/dance_party_v1/frame_06/pe_direito.png"
+            },
+            {
+              "member": "pe_esquerdo",
+              "file": "roupas/item_guardiao_azul_pes/dance_party_v1/frame_06/pe_esquerdo.png"
+            }
+          ]
+        },
+        {
+          "frame": 7,
+          "parts": [
+            {
+              "member": "pe_direito",
+              "file": "roupas/item_guardiao_azul_pes/dance_party_v1/frame_07/pe_direito.png"
+            },
+            {
+              "member": "pe_esquerdo",
+              "file": "roupas/item_guardiao_azul_pes/dance_party_v1/frame_07/pe_esquerdo.png"
+            }
+          ]
+        },
+        {
+          "frame": 8,
+          "parts": [
+            {
+              "member": "pe_direito",
+              "file": "roupas/item_guardiao_azul_pes/dance_party_v1/frame_08/pe_direito.png"
+            },
+            {
+              "member": "pe_esquerdo",
+              "file": "roupas/item_guardiao_azul_pes/dance_party_v1/frame_08/pe_esquerdo.png"
+            }
+          ]
+        },
+        {
+          "frame": 9,
+          "parts": [
+            {
+              "member": "pe_direito",
+              "file": "roupas/item_guardiao_azul_pes/dance_party_v1/frame_09/pe_direito.png"
+            },
+            {
+              "member": "pe_esquerdo",
+              "file": "roupas/item_guardiao_azul_pes/dance_party_v1/frame_09/pe_esquerdo.png"
+            }
+          ]
+        },
+        {
+          "frame": 10,
+          "parts": [
+            {
+              "member": "pe_direito",
+              "file": "roupas/item_guardiao_azul_pes/dance_party_v1/frame_10/pe_direito.png"
+            },
+            {
+              "member": "pe_esquerdo",
+              "file": "roupas/item_guardiao_azul_pes/dance_party_v1/frame_10/pe_esquerdo.png"
+            }
+          ]
+        },
+        {
+          "frame": 11,
+          "parts": [
+            {
+              "member": "pe_direito",
+              "file": "roupas/item_guardiao_azul_pes/dance_party_v1/frame_11/pe_direito.png"
+            },
+            {
+              "member": "pe_esquerdo",
+              "file": "roupas/item_guardiao_azul_pes/dance_party_v1/frame_11/pe_esquerdo.png"
+            }
+          ]
+        },
+        {
+          "frame": 12,
+          "parts": [
+            {
+              "member": "pe_direito",
+              "file": "roupas/item_guardiao_azul_pes/dance_party_v1/frame_12/pe_direito.png"
+            },
+            {
+              "member": "pe_esquerdo",
+              "file": "roupas/item_guardiao_azul_pes/dance_party_v1/frame_12/pe_esquerdo.png"
+            }
+          ]
+        },
+        {
+          "frame": 13,
+          "parts": [
+            {
+              "member": "pe_direito",
+              "file": "roupas/item_guardiao_azul_pes/dance_party_v1/frame_13/pe_direito.png"
+            },
+            {
+              "member": "pe_esquerdo",
+              "file": "roupas/item_guardiao_azul_pes/dance_party_v1/frame_13/pe_esquerdo.png"
+            }
+          ]
+        },
+        {
+          "frame": 14,
+          "parts": [
+            {
+              "member": "pe_direito",
+              "file": "roupas/item_guardiao_azul_pes/dance_party_v1/frame_14/pe_direito.png"
+            },
+            {
+              "member": "pe_esquerdo",
+              "file": "roupas/item_guardiao_azul_pes/dance_party_v1/frame_14/pe_esquerdo.png"
+            }
+          ]
+        },
+        {
+          "frame": 15,
+          "parts": [
+            {
+              "member": "pe_direito",
+              "file": "roupas/item_guardiao_azul_pes/dance_party_v1/frame_15/pe_direito.png"
+            },
+            {
+              "member": "pe_esquerdo",
+              "file": "roupas/item_guardiao_azul_pes/dance_party_v1/frame_15/pe_esquerdo.png"
+            }
+          ]
+        },
+        {
+          "frame": 16,
+          "parts": [
+            {
+              "member": "pe_direito",
+              "file": "roupas/item_guardiao_azul_pes/dance_party_v1/frame_16/pe_direito.png"
+            },
+            {
+              "member": "pe_esquerdo",
+              "file": "roupas/item_guardiao_azul_pes/dance_party_v1/frame_16/pe_esquerdo.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "item_id": "item_guardiao_azul_jaqueta",
+      "name": "Jaqueta azul",
+      "slot": "casaco",
+      "pose_variant": "dance_party_v1",
+      "status": "pronto_para_importacao_teste_no_game",
+      "frames": [
+        {
+          "frame": 1,
+          "parts": [
+            {
+              "member": "tronco",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_01/tronco.png"
+            },
+            {
+              "member": "braco_direito",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_01/braco_direito.png"
+            },
+            {
+              "member": "braco_esquerdo",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_01/braco_esquerdo.png"
+            },
+            {
+              "member": "mao_direita",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_01/mao_direita.png"
+            },
+            {
+              "member": "mao_esquerda",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_01/mao_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 2,
+          "parts": [
+            {
+              "member": "tronco",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_02/tronco.png"
+            },
+            {
+              "member": "braco_direito",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_02/braco_direito.png"
+            },
+            {
+              "member": "braco_esquerdo",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_02/braco_esquerdo.png"
+            },
+            {
+              "member": "mao_direita",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_02/mao_direita.png"
+            },
+            {
+              "member": "mao_esquerda",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_02/mao_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 3,
+          "parts": [
+            {
+              "member": "tronco",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_03/tronco.png"
+            },
+            {
+              "member": "braco_direito",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_03/braco_direito.png"
+            },
+            {
+              "member": "braco_esquerdo",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_03/braco_esquerdo.png"
+            },
+            {
+              "member": "mao_direita",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_03/mao_direita.png"
+            },
+            {
+              "member": "mao_esquerda",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_03/mao_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 4,
+          "parts": [
+            {
+              "member": "tronco",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_04/tronco.png"
+            },
+            {
+              "member": "braco_direito",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_04/braco_direito.png"
+            },
+            {
+              "member": "braco_esquerdo",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_04/braco_esquerdo.png"
+            },
+            {
+              "member": "mao_direita",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_04/mao_direita.png"
+            },
+            {
+              "member": "mao_esquerda",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_04/mao_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 5,
+          "parts": [
+            {
+              "member": "tronco",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_05/tronco.png"
+            },
+            {
+              "member": "braco_direito",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_05/braco_direito.png"
+            },
+            {
+              "member": "braco_esquerdo",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_05/braco_esquerdo.png"
+            },
+            {
+              "member": "mao_direita",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_05/mao_direita.png"
+            },
+            {
+              "member": "mao_esquerda",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_05/mao_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 6,
+          "parts": [
+            {
+              "member": "tronco",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_06/tronco.png"
+            },
+            {
+              "member": "braco_direito",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_06/braco_direito.png"
+            },
+            {
+              "member": "braco_esquerdo",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_06/braco_esquerdo.png"
+            },
+            {
+              "member": "mao_direita",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_06/mao_direita.png"
+            },
+            {
+              "member": "mao_esquerda",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_06/mao_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 7,
+          "parts": [
+            {
+              "member": "tronco",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_07/tronco.png"
+            },
+            {
+              "member": "braco_direito",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_07/braco_direito.png"
+            },
+            {
+              "member": "braco_esquerdo",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_07/braco_esquerdo.png"
+            },
+            {
+              "member": "mao_direita",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_07/mao_direita.png"
+            },
+            {
+              "member": "mao_esquerda",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_07/mao_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 8,
+          "parts": [
+            {
+              "member": "tronco",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_08/tronco.png"
+            },
+            {
+              "member": "braco_direito",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_08/braco_direito.png"
+            },
+            {
+              "member": "braco_esquerdo",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_08/braco_esquerdo.png"
+            },
+            {
+              "member": "mao_direita",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_08/mao_direita.png"
+            },
+            {
+              "member": "mao_esquerda",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_08/mao_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 9,
+          "parts": [
+            {
+              "member": "tronco",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_09/tronco.png"
+            },
+            {
+              "member": "braco_direito",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_09/braco_direito.png"
+            },
+            {
+              "member": "braco_esquerdo",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_09/braco_esquerdo.png"
+            },
+            {
+              "member": "mao_direita",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_09/mao_direita.png"
+            },
+            {
+              "member": "mao_esquerda",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_09/mao_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 10,
+          "parts": [
+            {
+              "member": "tronco",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_10/tronco.png"
+            },
+            {
+              "member": "braco_direito",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_10/braco_direito.png"
+            },
+            {
+              "member": "braco_esquerdo",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_10/braco_esquerdo.png"
+            },
+            {
+              "member": "mao_direita",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_10/mao_direita.png"
+            },
+            {
+              "member": "mao_esquerda",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_10/mao_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 11,
+          "parts": [
+            {
+              "member": "tronco",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_11/tronco.png"
+            },
+            {
+              "member": "braco_direito",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_11/braco_direito.png"
+            },
+            {
+              "member": "braco_esquerdo",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_11/braco_esquerdo.png"
+            },
+            {
+              "member": "mao_direita",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_11/mao_direita.png"
+            },
+            {
+              "member": "mao_esquerda",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_11/mao_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 12,
+          "parts": [
+            {
+              "member": "tronco",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_12/tronco.png"
+            },
+            {
+              "member": "braco_direito",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_12/braco_direito.png"
+            },
+            {
+              "member": "braco_esquerdo",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_12/braco_esquerdo.png"
+            },
+            {
+              "member": "mao_direita",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_12/mao_direita.png"
+            },
+            {
+              "member": "mao_esquerda",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_12/mao_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 13,
+          "parts": [
+            {
+              "member": "tronco",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_13/tronco.png"
+            },
+            {
+              "member": "braco_direito",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_13/braco_direito.png"
+            },
+            {
+              "member": "braco_esquerdo",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_13/braco_esquerdo.png"
+            },
+            {
+              "member": "mao_direita",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_13/mao_direita.png"
+            },
+            {
+              "member": "mao_esquerda",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_13/mao_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 14,
+          "parts": [
+            {
+              "member": "tronco",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_14/tronco.png"
+            },
+            {
+              "member": "braco_direito",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_14/braco_direito.png"
+            },
+            {
+              "member": "braco_esquerdo",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_14/braco_esquerdo.png"
+            },
+            {
+              "member": "mao_direita",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_14/mao_direita.png"
+            },
+            {
+              "member": "mao_esquerda",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_14/mao_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 15,
+          "parts": [
+            {
+              "member": "tronco",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_15/tronco.png"
+            },
+            {
+              "member": "braco_direito",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_15/braco_direito.png"
+            },
+            {
+              "member": "braco_esquerdo",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_15/braco_esquerdo.png"
+            },
+            {
+              "member": "mao_direita",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_15/mao_direita.png"
+            },
+            {
+              "member": "mao_esquerda",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_15/mao_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 16,
+          "parts": [
+            {
+              "member": "tronco",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_16/tronco.png"
+            },
+            {
+              "member": "braco_direito",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_16/braco_direito.png"
+            },
+            {
+              "member": "braco_esquerdo",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_16/braco_esquerdo.png"
+            },
+            {
+              "member": "mao_direita",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_16/mao_direita.png"
+            },
+            {
+              "member": "mao_esquerda",
+              "file": "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_16/mao_esquerda.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "item_id": "item_guardiao_azul_camiseta",
+      "name": "Camiseta cinza",
+      "slot": "camisa",
+      "pose_variant": "dance_party_v1",
+      "status": "pronto_para_importacao_teste_no_game",
+      "frames": [
+        {
+          "frame": 1,
+          "parts": [
+            {
+              "member": "tronco",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_01/tronco.png"
+            },
+            {
+              "member": "braco_direito",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_01/braco_direito.png"
+            },
+            {
+              "member": "braco_esquerdo",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_01/braco_esquerdo.png"
+            },
+            {
+              "member": "mao_direita",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_01/mao_direita.png"
+            },
+            {
+              "member": "mao_esquerda",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_01/mao_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 2,
+          "parts": [
+            {
+              "member": "tronco",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_02/tronco.png"
+            },
+            {
+              "member": "braco_direito",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_02/braco_direito.png"
+            },
+            {
+              "member": "braco_esquerdo",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_02/braco_esquerdo.png"
+            },
+            {
+              "member": "mao_direita",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_02/mao_direita.png"
+            },
+            {
+              "member": "mao_esquerda",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_02/mao_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 3,
+          "parts": [
+            {
+              "member": "tronco",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_03/tronco.png"
+            },
+            {
+              "member": "braco_direito",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_03/braco_direito.png"
+            },
+            {
+              "member": "braco_esquerdo",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_03/braco_esquerdo.png"
+            },
+            {
+              "member": "mao_direita",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_03/mao_direita.png"
+            },
+            {
+              "member": "mao_esquerda",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_03/mao_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 4,
+          "parts": [
+            {
+              "member": "tronco",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_04/tronco.png"
+            },
+            {
+              "member": "braco_direito",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_04/braco_direito.png"
+            },
+            {
+              "member": "braco_esquerdo",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_04/braco_esquerdo.png"
+            },
+            {
+              "member": "mao_direita",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_04/mao_direita.png"
+            },
+            {
+              "member": "mao_esquerda",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_04/mao_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 5,
+          "parts": [
+            {
+              "member": "tronco",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_05/tronco.png"
+            },
+            {
+              "member": "braco_direito",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_05/braco_direito.png"
+            },
+            {
+              "member": "braco_esquerdo",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_05/braco_esquerdo.png"
+            },
+            {
+              "member": "mao_direita",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_05/mao_direita.png"
+            },
+            {
+              "member": "mao_esquerda",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_05/mao_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 6,
+          "parts": [
+            {
+              "member": "tronco",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_06/tronco.png"
+            },
+            {
+              "member": "braco_direito",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_06/braco_direito.png"
+            },
+            {
+              "member": "braco_esquerdo",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_06/braco_esquerdo.png"
+            },
+            {
+              "member": "mao_direita",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_06/mao_direita.png"
+            },
+            {
+              "member": "mao_esquerda",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_06/mao_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 7,
+          "parts": [
+            {
+              "member": "tronco",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_07/tronco.png"
+            },
+            {
+              "member": "braco_direito",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_07/braco_direito.png"
+            },
+            {
+              "member": "braco_esquerdo",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_07/braco_esquerdo.png"
+            },
+            {
+              "member": "mao_direita",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_07/mao_direita.png"
+            },
+            {
+              "member": "mao_esquerda",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_07/mao_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 8,
+          "parts": [
+            {
+              "member": "tronco",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_08/tronco.png"
+            },
+            {
+              "member": "braco_direito",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_08/braco_direito.png"
+            },
+            {
+              "member": "braco_esquerdo",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_08/braco_esquerdo.png"
+            },
+            {
+              "member": "mao_direita",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_08/mao_direita.png"
+            },
+            {
+              "member": "mao_esquerda",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_08/mao_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 9,
+          "parts": [
+            {
+              "member": "tronco",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_09/tronco.png"
+            },
+            {
+              "member": "braco_direito",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_09/braco_direito.png"
+            },
+            {
+              "member": "braco_esquerdo",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_09/braco_esquerdo.png"
+            },
+            {
+              "member": "mao_direita",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_09/mao_direita.png"
+            },
+            {
+              "member": "mao_esquerda",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_09/mao_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 10,
+          "parts": [
+            {
+              "member": "tronco",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_10/tronco.png"
+            },
+            {
+              "member": "braco_direito",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_10/braco_direito.png"
+            },
+            {
+              "member": "braco_esquerdo",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_10/braco_esquerdo.png"
+            },
+            {
+              "member": "mao_direita",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_10/mao_direita.png"
+            },
+            {
+              "member": "mao_esquerda",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_10/mao_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 11,
+          "parts": [
+            {
+              "member": "tronco",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_11/tronco.png"
+            },
+            {
+              "member": "braco_direito",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_11/braco_direito.png"
+            },
+            {
+              "member": "braco_esquerdo",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_11/braco_esquerdo.png"
+            },
+            {
+              "member": "mao_direita",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_11/mao_direita.png"
+            },
+            {
+              "member": "mao_esquerda",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_11/mao_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 12,
+          "parts": [
+            {
+              "member": "tronco",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_12/tronco.png"
+            },
+            {
+              "member": "braco_direito",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_12/braco_direito.png"
+            },
+            {
+              "member": "braco_esquerdo",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_12/braco_esquerdo.png"
+            },
+            {
+              "member": "mao_direita",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_12/mao_direita.png"
+            },
+            {
+              "member": "mao_esquerda",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_12/mao_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 13,
+          "parts": [
+            {
+              "member": "tronco",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_13/tronco.png"
+            },
+            {
+              "member": "braco_direito",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_13/braco_direito.png"
+            },
+            {
+              "member": "braco_esquerdo",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_13/braco_esquerdo.png"
+            },
+            {
+              "member": "mao_direita",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_13/mao_direita.png"
+            },
+            {
+              "member": "mao_esquerda",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_13/mao_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 14,
+          "parts": [
+            {
+              "member": "tronco",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_14/tronco.png"
+            },
+            {
+              "member": "braco_direito",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_14/braco_direito.png"
+            },
+            {
+              "member": "braco_esquerdo",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_14/braco_esquerdo.png"
+            },
+            {
+              "member": "mao_direita",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_14/mao_direita.png"
+            },
+            {
+              "member": "mao_esquerda",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_14/mao_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 15,
+          "parts": [
+            {
+              "member": "tronco",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_15/tronco.png"
+            },
+            {
+              "member": "braco_direito",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_15/braco_direito.png"
+            },
+            {
+              "member": "braco_esquerdo",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_15/braco_esquerdo.png"
+            },
+            {
+              "member": "mao_direita",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_15/mao_direita.png"
+            },
+            {
+              "member": "mao_esquerda",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_15/mao_esquerda.png"
+            }
+          ]
+        },
+        {
+          "frame": 16,
+          "parts": [
+            {
+              "member": "tronco",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_16/tronco.png"
+            },
+            {
+              "member": "braco_direito",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_16/braco_direito.png"
+            },
+            {
+              "member": "braco_esquerdo",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_16/braco_esquerdo.png"
+            },
+            {
+              "member": "mao_direita",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_16/mao_direita.png"
+            },
+            {
+              "member": "mao_esquerda",
+              "file": "roupas/item_guardiao_azul_camiseta/dance_party_v1/frame_16/mao_esquerda.png"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Mesmos 16 quadros e relógio oficiais da Balada V6.",
+    "Refinamento de recortes e silhuetas por quadro; texturas originais adaptadas, não houve alteração dos PNGs da base.",
+    "Os arquivos de mãos são de oclusão; desenhar uma vez apenas.",
+    "Composições com peças de outras skins ou acessórios sem variantes: manter avatar vestido e pose estática, não ocultar roupa.",
+    "Aprovação visual no game e sincronização real ainda pendentes."
+  ],
+  "renderOrder": [
+    "item_guardiao_azul_inferior",
+    "item_guardiao_azul_pes",
+    "item_guardiao_azul_camiseta",
+    "item_guardiao_azul_jaqueta",
+    "item_guardiao_azul_corrente",
+    "item_guardiao_azul_mascara",
+    "item_guardiao_azul_oculos",
+    "item_guardiao_azul_bucket"
+  ],
+  "baseRemovalMasks": {
+    "item_guardiao_azul_inferior": [
+      "mascaras/inferior/frame_01.png",
+      "mascaras/inferior/frame_02.png",
+      "mascaras/inferior/frame_03.png",
+      "mascaras/inferior/frame_04.png",
+      "mascaras/inferior/frame_05.png",
+      "mascaras/inferior/frame_06.png",
+      "mascaras/inferior/frame_07.png",
+      "mascaras/inferior/frame_08.png",
+      "mascaras/inferior/frame_09.png",
+      "mascaras/inferior/frame_10.png",
+      "mascaras/inferior/frame_11.png",
+      "mascaras/inferior/frame_12.png",
+      "mascaras/inferior/frame_13.png",
+      "mascaras/inferior/frame_14.png",
+      "mascaras/inferior/frame_15.png",
+      "mascaras/inferior/frame_16.png"
+    ],
+    "item_guardiao_azul_pes": [
+      "mascaras/pes/frame_01.png",
+      "mascaras/pes/frame_02.png",
+      "mascaras/pes/frame_03.png",
+      "mascaras/pes/frame_04.png",
+      "mascaras/pes/frame_05.png",
+      "mascaras/pes/frame_06.png",
+      "mascaras/pes/frame_07.png",
+      "mascaras/pes/frame_08.png",
+      "mascaras/pes/frame_09.png",
+      "mascaras/pes/frame_10.png",
+      "mascaras/pes/frame_11.png",
+      "mascaras/pes/frame_12.png",
+      "mascaras/pes/frame_13.png",
+      "mascaras/pes/frame_14.png",
+      "mascaras/pes/frame_15.png",
+      "mascaras/pes/frame_16.png"
+    ]
+  },
+  "handOcclusion": {
+    "whenAny": [
+      "item_guardiao_azul_camiseta",
+      "item_guardiao_azul_jaqueta"
+    ],
+    "after": "item_guardiao_azul_jaqueta",
+    "frames": [
+      [
+        "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_01/mao_direita.png",
+        "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_01/mao_esquerda.png"
+      ],
+      [
+        "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_02/mao_direita.png",
+        "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_02/mao_esquerda.png"
+      ],
+      [
+        "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_03/mao_direita.png",
+        "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_03/mao_esquerda.png"
+      ],
+      [
+        "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_04/mao_direita.png",
+        "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_04/mao_esquerda.png"
+      ],
+      [
+        "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_05/mao_direita.png",
+        "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_05/mao_esquerda.png"
+      ],
+      [
+        "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_06/mao_direita.png",
+        "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_06/mao_esquerda.png"
+      ],
+      [
+        "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_07/mao_direita.png",
+        "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_07/mao_esquerda.png"
+      ],
+      [
+        "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_08/mao_direita.png",
+        "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_08/mao_esquerda.png"
+      ],
+      [
+        "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_09/mao_direita.png",
+        "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_09/mao_esquerda.png"
+      ],
+      [
+        "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_10/mao_direita.png",
+        "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_10/mao_esquerda.png"
+      ],
+      [
+        "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_11/mao_direita.png",
+        "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_11/mao_esquerda.png"
+      ],
+      [
+        "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_12/mao_direita.png",
+        "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_12/mao_esquerda.png"
+      ],
+      [
+        "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_13/mao_direita.png",
+        "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_13/mao_esquerda.png"
+      ],
+      [
+        "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_14/mao_direita.png",
+        "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_14/mao_esquerda.png"
+      ],
+      [
+        "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_15/mao_direita.png",
+        "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_15/mao_esquerda.png"
+      ],
+      [
+        "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_16/mao_direita.png",
+        "roupas/item_guardiao_azul_jaqueta/dance_party_v1/frame_16/mao_esquerda.png"
+      ]
+    ]
+  }
+}

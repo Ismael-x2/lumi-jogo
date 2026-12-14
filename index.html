@@ -1278,7 +1278,14 @@ $('vtry').onclick=()=>{if(trying){trying=null;renderVault();return}
  const col=COLS[vi],n=new Set(worn);for(const id of col.setIds||col.itemIds){const it=BY[id];if(!it)continue;const g=it.variantGroup&&VG[it.variantGroup];equip(n,g?selOf(g):id)}
  trying={set:normalize(n),poses:col.poses};renderVault()};
 // tela Planetas: desenha o personagem com a aparência salva (sem visual salvo, o personagem base)
-window.__arm={abrirLoja(skinId){const j=Math.max(0,COLS.findIndex(c=>c.id===skinId));go('roupas');openVault();vgo(j,false);requestAnimationFrame(()=>scrollTo(0,0))},heroi(){const sv=SAVED&&Array.isArray(SAVED.worn)?SAVED:null;
+window.__arm={
+ // peças do corpo novo que o seu personagem salvo está usando (para a dança da balada); [] = corpo base
+ danca(){const sv=SAVED;if(!sv)return [];if((sv.worn||[]).some(id=>BY[id]))return null; // roupa antiga sem dança: fica parado
+  const s=sv.v4||(sv.v3Skin?{setId:sv.v3Skin,equipped:{}}:null),L=L4();if(v4Vazio(s))return [];
+  if(!L||!v4Itens().length)return [];
+  try{L.V.checkState(v4Estado(sv.basePose||BPOSE_NEUTRA,s),L.cat,v4Posse(),v4Opts())}catch(e){return []}
+  return s.setId?[s.setId]:Object.values(s.equipped)},
+ abrirLoja(skinId){const j=Math.max(0,COLS.findIndex(c=>c.id===skinId));go('roupas');openVault();vgo(j,false);requestAnimationFrame(()=>scrollTo(0,0))},heroi(){const sv=SAVED&&Array.isArray(SAVED.worn)?SAVED:null;
  const set=sv?normalize(new Set(sv.worn.filter(id=>BY[id]))):new Set();
  const kb=BPOSE,ks=V4S;BPOSE=sv&&BPOSES.some(b=>b.id===sv.basePose)?sv.basePose:BPOSE_NEUTRA;V4S=sv?(sv.v4||(sv.v3Skin?{setId:sv.v3Skin,equipped:{}}:null)):null;try{return withPoses(sv?sv.poses:{},()=>figure(set,'Seu personagem'))}finally{BPOSE=kb;V4S=ks}},
  figura(ids,nome){const set=normalize(new Set((ids||[]).filter(id=>BY[id])));const kb=BPOSE,ks=V4S;BPOSE=BPOSE_NEUTRA;V4S=null;try{return figure(set,'Personagem de '+(nome||'jogador'))}finally{BPOSE=kb;V4S=ks}}};
@@ -1318,6 +1325,7 @@ try{window.LumiVestuarioV4={cfg,V,cat:V.indexCatalog(catalogo),atlas,atlasSize};
 </script>
 <script src="emojis.js"></script>
 <script src="mundo.js"></script>
+<script src="balada.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <script src="prisao.js"></script>
 

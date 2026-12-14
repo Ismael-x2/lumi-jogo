@@ -1,0 +1,3 @@
+368 PNGs verificados: RGBA, canvas 1128x1394, transparência. 16 bases idênticas em bytes à V6. Montagens completas com limite inferior y=1392 (exclusivo). Revisão visual por grade e amostras de peças. A arte ainda pode apresentar pequenas diferenças de textura em dobras; não foi testado no navegador nem no servidor real.
+
+Testes Node: 4096 planos de combinação/quadros, caminhos, IDs, mãos únicas, loop, três velocidades e entrada tardia. Conferidos SHA-256 dos 16 quadros da Balada V6 original.
