@@ -1,5 +1,5 @@
 // lumi-acesso — entrada sem senha do Lumi.
-// criar     {nome, genero, telefone}  → cria o personagem e manda o código secreto por SMS
+// criar     {genero, visual, usuario?} → cria o personagem; código na tela (ou por SMS se vier celular e o Twilio estiver ligado)
 // entrar    {codigo}                  → devolve token_hash para o app abrir a sessão (verifyOtp)
 // recuperar {telefone}                → novo código por SMS (só para celular já confirmado); resposta sempre igual
 // vincular  {telefone} + JWT          → conta antiga (e-mail) ganha código e celular
@@ -66,34 +66,51 @@ function userSlug(nome: string) {
   return (b.length < 3 ? b + 'lumi' : b) + Math.floor(1000 + Math.random() * 9000);
 }
 
+// visual inicial escolhido no carrossel: {itens:[ids], pose}; mesmo saneamento do banco (lumi_visual_v4_limpo)
+function visualLimpo(v: any) {
+  if (!v || typeof v !== 'object') return null;
+  const itens = Array.isArray(v.itens) ? v.itens : [];
+  if (itens.length > 12 || itens.some((x: unknown) => typeof x !== 'string' || !/^(item|skin)_[a-z0-9_]{1,60}$/.test(x as string))) return null;
+  const pose = typeof v.pose === 'string' ? v.pose : 'neutra';
+  if (!/^[a-z0-9_]{1,40}$/.test(pose)) return null;
+  return { itens, pose };
+}
+
+// criar {genero, visual, usuario?, nome?, telefone?}: o @usuário é opcional (dá para pular); sem celular o código aparece na tela
 async function criar(b: any, ip: string) {
-  const nome = String(b.nome ?? '').trim().replace(/\s+/g, ' ');
-  if (nome.length < 1 || nome.length > 24 || /[<>]/.test(nome)) throw new Error('O nome precisa ter de 1 a 24 letras.');
   const genero = b.genero === 'feminino' ? 'feminino' : b.genero === 'masculino' ? 'masculino' : null;
-  if (!genero) throw new Error('Escolha o gênero do personagem.');
-  const tel = normTel(b.telefone);
+  if (!genero) throw new Error('Escolha o sexo do personagem.');
+  let usuario = String(b.usuario ?? '').trim().replace(/^@/, '').toLowerCase();
+  if (usuario && !/^[a-z0-9_.]{3,24}$/.test(usuario)) throw new Error('O nome de usuário precisa ter de 3 a 24 letras, números, _ ou ponto.');
+  if (usuario) { const { data: x } = await db.from('lumi_jogadores').select('user_id').ilike('usuario', usuario).maybeSingle(); if (x) throw new Error(`O @${usuario} já é de outro jogador. Escolha outro ou pule.`); }
+  let nome = String(b.nome ?? '').trim().replace(/\s+/g, ' ') || usuario || 'Jogador' + Math.floor(1000 + Math.random() * 9000);
+  if (nome.length > 24 || /[<>]/.test(nome)) throw new Error('O nome precisa ter de 1 a 24 letras.');
+  const visual = b.visual ? visualLimpo(b.visual) : null;
+  if (b.visual && !visual) throw new Error('Visual inválido.');
+  const tel = b.telefone ? normTel(b.telefone) : null;
   if (await contar('criar', 'ip', ip, atras(36e5)) >= 5) throw new Error('Muitos personagens criados daqui. Tente mais tarde.');
-  const { data: ja } = await db.from('lumi_acesso').select('user_id').eq('telefone', tel).maybeSingle();
-  if (ja) throw new Error('Este celular já tem um personagem. Toque em "Perdi meu código".');
-  const via = smsLigado() ? 'sms' : 'tela';
-  if (via === 'sms') await limiteSms(tel, ip);
+  if (tel) { const { data: ja } = await db.from('lumi_acesso').select('user_id').eq('telefone', tel).maybeSingle(); if (ja) throw new Error('Este celular já tem um personagem. Toque em "Perdi meu código".'); }
+  const via = tel && smsLigado() ? 'sms' : 'tela';
+  if (via === 'sms') await limiteSms(tel!, ip);
   await log('criar', tel, ip);
   const codigo = novoCodigo();
   const { data: u, error: eu } = await db.auth.admin.createUser({ email: `p-${crypto.randomUUID()}@personagem.lumi.invalid`, email_confirm: true, user_metadata: { lumi: 'codigo' } });
   if (eu || !u.user) { console.error('createUser', eu?.message); throw new Error('Não foi possível criar o personagem agora.'); }
   const uid = u.user.id;
   try {
-    let usuario = userSlug(nome);
-    for (let i = 0; i < 5; i++) { const { data: x } = await db.from('lumi_jogadores').select('user_id').ilike('usuario', usuario).maybeSingle(); if (!x) break; usuario = userSlug(nome); }
-    const { error: e1 } = await db.from('lumi_jogadores').insert({ user_id: uid, nome, genero, usuario }); if (e1) throw e1;
+    if (!usuario) { usuario = userSlug(nome); for (let i = 0; i < 5; i++) { const { data: x } = await db.from('lumi_jogadores').select('user_id').ilike('usuario', usuario).maybeSingle(); if (!x) break; usuario = userSlug(nome); } }
+    const { error: e1 } = await db.from('lumi_jogadores').insert({ user_id: uid, nome, genero, usuario, visual_v4: visual, visual_v4_em: visual ? new Date().toISOString() : null }); if (e1) throw e1;
     const { error: e2 } = await db.from('lumi_acesso').insert({ user_id: uid, telefone: tel, codigo_hash: await hmac(codigo), codigo_via: via }); if (e2) throw e2;
-    if (via === 'sms') await enviarSms(tel, codigo, ip);
+    if (via === 'sms') await enviarSms(tel!, codigo, ip);
   } catch (e) {
     console.error('criar', (e as any)?.message);
     await db.auth.admin.deleteUser(uid); // lumi_jogadores/lumi_acesso saem em cascata
     throw e instanceof Error && !(e as any).code ? e : new Error('Não foi possível criar o personagem agora.');
   }
-  return via === 'sms' ? { ok: true, via, final: tel.slice(-4) } : { ok: true, via, codigo: formatar(codigo), final: tel.slice(-4) };
+  const r: any = { ok: true, via, usuario, nome };
+  if (tel) r.final = tel.slice(-4);
+  if (via === 'tela') r.codigo = formatar(codigo);
+  return r;
 }
 
 async function entrar(b: any, ip: string) {
