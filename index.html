@@ -290,6 +290,10 @@ body.dragging .drawer,body.dragging .shade{transition:none}
 #pg-mundo .mbtn{background:#0b0820eb}
 #pg-mundo .mfcard,#pg-mundo .mdig{background:#0b0820d9}
 .bposes{display:flex;gap:8px;overflow-x:auto;padding:12px 0 0;flex-wrap:wrap}
+.v3skins{display:flex;gap:8px;overflow-x:auto;padding:10px 0 0}.v3skins[hidden]{display:none}
+.v3skin{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:14px;border:2px solid var(--line);background:var(--panel);color:inherit;font:600 13px/1.2 inherit;cursor:pointer}
+.v3skin img{border-radius:10px;object-fit:contain;background:#00000026}.v3skin em{font-style:normal;font-size:10px;padding:1px 6px;border-radius:99px;background:#e3f08a;color:#2b2b2b;margin-left:4px}
+.v3skin[aria-pressed="true"]{border-color:#e3f08a;box-shadow:0 0 0 2px #e3f08a55}
 .bpose{display:flex;flex-direction:column;align-items:center;gap:4px;width:78px;padding:6px 4px;border-radius:14px;border:2px solid var(--line);background:var(--panel);color:inherit;font:600 11px/1.2 inherit;cursor:pointer}
 .bpose svg{width:60px;height:58px;display:block}.bpose[aria-checked="true"]{border-color:var(--accent,#a78bfa);background:#a78bfa22}
 .bpose[aria-disabled="true"]{opacity:.45;cursor:not-allowed}.bpose-nota{flex-basis:100%;margin:2px 0 0;font-size:12px;color:var(--mute)}
@@ -601,6 +605,7 @@ body:has(#pg-mundo:not([hidden])) #toast{display:none}
  </div>
 
  <div class="bposes" id="bposes" role="radiogroup" aria-label="Pose do corpo"></div>
+ <div class="v3skins" id="v3skins" aria-label="Skins do corpo novo"></div>
  <div class="tabs" role="tablist" id="tabs"></div>
  <div class="grid" id="grid"></div>
 </div>
@@ -662,7 +667,7 @@ function load(){
   for(const g of c.variantGroups||[]){const ids=g.itemIds.filter(id=>BY[id]);if(ids.length)VG[g.id]={...g,itemIds:ids}}
   // todo jogador começa com o personagem base; só nasce com o traje depois de salvar a aparência
   try{SAVED=JSON.parse(localStorage.getItem('armario-aparencia-salva'))}catch(e){SAVED=null}
-  if(SAVED){VSEL=SAVED.variants||{};POSE=SAVED.poses||{};if(BPOSES.some(b=>b.id===SAVED.basePose))BPOSE=SAVED.basePose}
+  if(SAVED){VSEL=SAVED.variants||{};POSE=SAVED.poses||{};if(BPOSES.some(b=>b.id===SAVED.basePose))BPOSE=SAVED.basePose;V3SKIN=SAVED.v3Skin||null}
   // pré-carrega as texturas das variantes para trocar sem piscar
   for(const it of ITEMS)for(const v of it.variants||[])for(const f of v.files){const im=new Image();im.src=f.src}
   for(const g of Object.values(VG))for(const id of g.itemIds)for(const f of BY[id].files||[]){const im=new Image();im.src=f.src}
@@ -694,11 +699,11 @@ function equip(n,id){const it=BY[id];
  // ao vestir um tronco incompatível, o casaco que depende dele sai (e vice-versa)
  if(it.allowedWithGroup)for(const [g,ok] of Object.entries(it.allowedWithGroup))for(const w of inGroup(n,g))if(!ok.includes(w))n.delete(w);
 }
-function save(){updateSaveBtn()}   // mudanças não salvas não alteram a aparência de nascimento
-const lookKey=()=>JSON.stringify({b:BPOSE,w:[...worn].sort(),p:Object.fromEntries([...worn].filter(id=>BY[id].poseOptions).map(id=>[id,poseOf(BY[id])]))});
+function save(){if(worn.size&&V3SKIN){V3SKIN=null;renderV3Skins()}updateSaveBtn()}   // mudanças não salvas não alteram a aparência de nascimento
+const lookKey=()=>JSON.stringify({v3:worn.size?null:V3SKIN,b:BPOSE,w:[...worn].sort(),p:Object.fromEntries([...worn].filter(id=>BY[id].poseOptions).map(id=>[id,poseOf(BY[id])]))});
 let savedKey=null;
 function saveLook(){
- const data={worn:[...worn],variants:VSEL,poses:POSE,basePose:BPOSE,savedAt:new Date().toISOString()};
+ const data={worn:[...worn],variants:VSEL,poses:POSE,basePose:BPOSE,v3Skin:worn.size?null:V3SKIN,savedAt:new Date().toISOString()};
  try{localStorage.setItem('armario-aparencia-salva',JSON.stringify(data));SAVED=data;savedKey=lookKey();toast('Aparência salva. Você vai nascer com esse visual.')}
  catch(e){toast('Não deu para salvar neste navegador.')}
  updateSaveBtn();
@@ -800,10 +805,23 @@ const bposeCamadas=(id,thumb)=>{const b=BPOSES.find(x=>x.id===id);
 // Pose do jogo -> chave canônica do V3; as 3 poses de corpo inteiro do pacote são byte a byte as mesmas já instaladas.
 const v3Pose=id=>{const b=BPOSES.find(x=>x.id===id);return b&&b.dir||'neutra'};
 const V3_ARQ={'base/duas_maos_bolso.png':'base_v2/poses/duas_maos_bolso/corpo.png','base/uma_mao_bolso.png':'base_v2/poses/uma_mao_bolso/corpo.png','base/maos_atras.png':'base_v2/poses/maos_atras/corpo.png'};
-const v3Estado=id=>({baseId:'base_aprovada_v2',pose:v3Pose(id),equipped:{},revision:0}); // catálogo V3 ainda vazio: nenhuma peça V3 equipada
+// skins V3 (conjunto fechado): itens "pending" só no ambiente de teste (fora do site de produção na Netlify ou com ?teste);
+// sem servidor de posse ainda, a posse só é simulada nesse ambiente. Em produção a skin não aparece.
+const V3_TESTE=!/(^|\.)lumi-jogo\.netlify\.app$/.test(location.hostname)||/[?&]teste\b/.test(location.search);
+let V3SKIN=null; // id da skin V3 equipada (ex.: skin_guardiao_azul_001) ou null
+const v3SkinDef=id=>(window.LumiVestuarioV3?.skins||[]).find(s=>s.id===id);
+const v3Visiveis=()=>(window.LumiVestuarioV3?.skins||[]).filter(s=>s.status==='approved'||V3_TESTE);
+const v3Posse=()=>new Set(V3_TESTE?(window.LumiVestuarioV3?.skins||[]).flatMap(s=>[s.id,...s.members]):[]);
+function v3Estado(id,skin=V3SKIN){const L=window.LumiVestuarioV3,s=skin&&v3SkinDef(skin);const equipped={};
+ if(s&&L)for(const m of s.members){const it=L.cat[m];if(it)equipped[it.slot]=m}
+ return {baseId:'base_aprovada_v2',pose:v3Pose(id),equipped,revision:0}}
+const v3Opts=()=>({allowPending:V3_TESTE});
 function v3Camadas(id){const L=window.LumiVestuarioV3;if(!L)return null;
- try{return L.V.renderPlan(v3Estado(id),L.cat,new Set()).layers.map(l=>V3_ARQ[l.file]||'vestuario_v3/'+l.file)}catch(e){console.warn('[vestuário v3]',e.message);return null}}
-addEventListener('lumi-vestuario-v3',()=>{try{refreshCurrent()}catch(e){}});
+ try{const st=v3Estado(id),plan=L.V.renderPlan(st,L.cat,v3Posse(),v3Opts()),s=V3SKIN&&v3SkinDef(V3SKIN);
+  // conjunto fechado completo: usa a montagem da pose, conferida pixel a pixel contra as partes do plano
+  if(s&&s.montagem[st.pose]&&s.members.every(m=>plan.layers.some(l=>l.source===m)))return ['vestuario_v3/'+s.montagem[st.pose]];
+  return plan.layers.map(l=>V3_ARQ[l.file]||'vestuario_v3/'+l.file)}catch(e){console.warn('[vestuário v3]',e.message);return null}}
+addEventListener('lumi-vestuario-v3',()=>{try{refreshCurrent();renderV3Skins()}catch(e){}});
 function figureV2(label){
  const p=(v3Camadas(BPOSE)||bposeCamadas(BPOSE)).map(f=>`<image href="${f}" x="0" y="0" width="1128" height="1394"/>`).join('');
  return `<svg viewBox="0 0 1128 1394" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(label)}"><ellipse cx="536" cy="1384" rx="230" ry="18" fill="var(--floor)" opacity=".55"/>${p}</svg>`;
@@ -834,7 +852,7 @@ function restoreState(m){worn=normalize(new Set(m.worn.filter(id=>BY[id])));POSE
 function setOf(k){if(applyingSkin)Object.assign(POSE,k.poses||{});const n=new Set();k.parts.forEach(p=>{const g=BY[p].variantGroup&&VG[BY[p].variantGroup];equip(n,g?selOf(g):p)});return n}
 function sameSet(a,b){return a.size===b.size&&[...a].every(x=>b.has(x))}
 function nameOf(set){
- if(!set.size)return 'Personagem base';
+ if(!set.size)return V3SKIN&&v3SkinDef(V3SKIN)?v3SkinDef(V3SKIN).name:'Personagem base';
  const k=SKINS.find(k=>sameSet(setOf(k),set)||k.parts.every(p=>set.has(p)||(BY[p].variantGroup&&VG[BY[p].variantGroup].itemIds.some(x=>set.has(x))))&&set.size===k.parts.length);
  return k?k.name:'Visual personalizado';
 }
@@ -871,8 +889,10 @@ function onSnap(){
 function renderTabs(){$('tabs').innerHTML=CATS.map(c=>`<button class="tab" role="tab" aria-selected="${c.id===cat}" data-cat="${esc(c.id)}">${esc(c.name)}</button>`).join('')}
 function renderBPoses(){const el=$('bposes');if(!el)return;const livre=!worn.size;
  el.innerHTML=BPOSES.map(b=>`<button class="bpose" role="radio" aria-checked="${b.id===BPOSE}" data-bpose="${b.id}"${livre?'':' aria-disabled="true"'}><svg viewBox="300 380 540 520" aria-hidden="true">${bposeCamadas(b.id,true).map(f=>`<image href="${f}" x="0" y="0" width="1128" height="1394"/>`).join('')}</svg><span>${b.nome}</span></button>`).join('')+(livre?'':'<p class="bpose-nota">Poses do corpo novo: tire as roupas para usar (elas ainda não têm versão para essas poses).</p>')}
+function renderV3Skins(){const el=$('v3skins');if(!el)return;const L=v3Visiveis();
+ el.innerHTML=L.length?L.map(s=>`<button class="v3skin" aria-pressed="${s.id===V3SKIN}" data-v3skin="${esc(s.id)}"><img src="vestuario_v3/${esc(s.thumbnail)}" alt="" width="64" height="64"><span>${esc(s.name)}${s.status!=='approved'?' <em>teste</em>':''}</span></button>`).join(''):'';el.hidden=!L.length}
 function renderGrid(){
- renderBPoses();
+ renderBPoses();renderV3Skins();
  const seen=new Set();
  const list=ITEMS.filter(i=>i.category===cat).filter(i=>{if(!i.variantGroup||!VG[i.variantGroup])return true;if(seen.has(i.variantGroup))return false;seen.add(i.variantGroup);return true});
  const thumb=it=>`<svg viewBox="300 100 520 420" aria-hidden="true">${thumbFiles(it).map(f=>`<image href="${esc(f.src)}" x="0" y="0" width="1128" height="1394"/>`).join('')}</svg>`;
@@ -885,12 +905,17 @@ function renderGrid(){
   return `<div class="card vcard" aria-pressed="${on}"><button class="vmain" data-id="${esc(cur)}">${thumb(BY[cur])}<span class="n">${esc(g.name)}</span></button><div class="vopts" role="radiogroup" aria-label="Variante">${g.itemIds.map(id=>`<button class="vopt" role="radio" aria-checked="${id===cur}" data-vg="${esc(g.id)}" data-v="${esc(id)}" title="${esc(BY[id].variantLabel||BY[id].name)}">${thumb(BY[id])}<span>${esc(BY[id].variantLabel||'')}</span></button>`).join('')}</div></div>`}).join('')
   :'<div class="none">Nenhuma peça nesta categoria ainda.</div>';
 }
-function render(){refreshCurrent();renderTabs();renderGrid();updateSaveBtn();$('undo').disabled=!hist.length;$('clear').disabled=!worn.size}
+function render(){refreshCurrent();renderTabs();renderGrid();updateSaveBtn();$('undo').disabled=!hist.length;$('clear').disabled=!worn.size&&!V3SKIN}
 
 $('bposes').addEventListener('click',e=>{const b=e.target.closest('[data-bpose]');if(!b)return;
  if(worn.size){toast('Tire as roupas para usar as poses do corpo novo: elas ainda não têm versão para essas poses.');return}
- const L3=window.LumiVestuarioV3;if(L3){try{L3.V.change(v3Estado(BPOSE),{type:'pose',pose:v3Pose(b.dataset.bpose)},L3.cat,new Set())}catch(er){toast('Essa pose ainda não tem versão de todas as peças vestidas.');return}} // não troca a pose se faltar variante
+ const L3=window.LumiVestuarioV3;if(L3){try{L3.V.change(v3Estado(BPOSE),{type:'pose',pose:v3Pose(b.dataset.bpose)},L3.cat,v3Posse(),v3Opts())}catch(er){toast('Essa pose ainda não tem versão de todas as peças vestidas.');return}} // não troca a pose se faltar variante
  BPOSE=b.dataset.bpose;refreshCurrent();renderBPoses();save()});
+$('v3skins').addEventListener('click',e=>{const b=e.target.closest('[data-v3skin]');if(!b)return;const L3=window.LumiVestuarioV3;if(!L3)return;
+ const novo=V3SKIN===b.dataset.v3skin?null:b.dataset.v3skin;
+ try{L3.V.checkState(v3Estado(BPOSE,novo),L3.cat,v3Posse(),v3Opts())}catch(er){toast(er.message.includes('pose')?'Essa skin não tem essa pose.':'Não dá para vestir essa skin agora.');return}
+ if(novo&&worn.size){hist.push([...worn]);worn=new Set()} // a skin do corpo novo veste os 4 grupos de uma vez; as roupas antigas saem
+ V3SKIN=novo;render();save()});
 $('grid').addEventListener('click',e=>{
  const ps=e.target.closest('[data-pose]');
  if(ps){const it=BY[ps.dataset.item],o=it.poseOptions.find(o=>o.id===ps.dataset.pose),n=new Set(worn);
@@ -910,7 +935,7 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){ca
 $('up').onclick=()=>goTo(Math.max(cur-1,0));
 $('down').onclick=()=>goTo(Math.min(cur+1,SLIDES().length-1));
 $('undo').onclick=()=>{if(hist.length){worn=new Set(hist.pop());render();save()}};
-$('clear').onclick=()=>commit(new Set());
+$('clear').onclick=()=>{if(V3SKIN&&!worn.size){V3SKIN=null;render();save();return}commit(new Set())};
 $('save').onclick=saveLook;
 // ---------- VAULT — Cofre Lendário (prévia de interface; loja, posse e preços vêm do servidor)
 let vi=0,trying=null;
@@ -1138,8 +1163,8 @@ $('vtry').onclick=()=>{if(trying){trying=null;renderVault();return}
 // tela Planetas: desenha o personagem com a aparência salva (sem visual salvo, o personagem base)
 window.__arm={abrirLoja(skinId){const j=Math.max(0,COLS.findIndex(c=>c.id===skinId));go('roupas');openVault();vgo(j,false);requestAnimationFrame(()=>scrollTo(0,0))},heroi(){const sv=SAVED&&Array.isArray(SAVED.worn)?SAVED:null;
  const set=sv?normalize(new Set(sv.worn.filter(id=>BY[id]))):new Set();
- const kb=BPOSE;BPOSE=sv&&BPOSES.some(b=>b.id===sv.basePose)?sv.basePose:BPOSE_NEUTRA;try{return withPoses(sv?sv.poses:{},()=>figure(set,'Seu personagem'))}finally{BPOSE=kb}},
- figura(ids,nome){const set=normalize(new Set((ids||[]).filter(id=>BY[id])));const kb=BPOSE;BPOSE=BPOSE_NEUTRA;try{return figure(set,'Personagem de '+(nome||'jogador'))}finally{BPOSE=kb}}};
+ const kb=BPOSE,ks=V3SKIN;BPOSE=sv&&BPOSES.some(b=>b.id===sv.basePose)?sv.basePose:BPOSE_NEUTRA;V3SKIN=sv&&sv.v3Skin&&v3SkinDef(sv.v3Skin)?sv.v3Skin:null;try{return withPoses(sv?sv.poses:{},()=>figure(set,'Seu personagem'))}finally{BPOSE=kb;V3SKIN=ks}},
+ figura(ids,nome){const set=normalize(new Set((ids||[]).filter(id=>BY[id])));const kb=BPOSE,ks=V3SKIN;BPOSE=BPOSE_NEUTRA;V3SKIN=null;try{return figure(set,'Personagem de '+(nome||'jogador'))}finally{BPOSE=kb;V3SKIN=ks}}};
 window.__vest={get worn(){return [...worn]},get cur(){return cur},go:goTo,
  // prêmio da Loteria: veste o traje no visual atual; só vira aparência de nascimento depois de Salvar roupa
  equipSkin(skinId){const k=SKINS.find(x=>x.id===skinId);if(!k)return false;go('roupas');
@@ -1169,9 +1194,9 @@ load().then(()=>{
 <script type="module">
 // vestiário V3 por membros e poses: carrega o resolvedor e o catálogo validado (vazio até haver roupas aprovadas)
 import cfg from './vestuario_v3/config.mjs';
-import catalogo from './vestuario_v3/catalogo.mjs';
+import catalogo, {SKINS} from './vestuario_v3/catalogo.mjs';
 import * as V from './vestuario_v3/vestuario.mjs';
-try{window.LumiVestuarioV3={cfg,V,cat:V.indexCatalog(catalogo)};dispatchEvent(new Event('lumi-vestuario-v3'))}catch(e){console.error('[vestuário v3] catálogo inválido:',e.message)}
+try{window.LumiVestuarioV3={cfg,V,cat:V.indexCatalog(catalogo),skins:SKINS};dispatchEvent(new Event('lumi-vestuario-v3'))}catch(e){console.error('[vestuário v3] catálogo inválido:',e.message)}
 </script>
 <script src="emojis.js"></script>
 <script src="mundo.js"></script>

@@ -1,0 +1,373 @@
+{
+  "id": "skin_guardiao_azul_001",
+  "name": "Guardião Azul",
+  "revision": 1,
+  "status": "pending",
+  "baseId": "base_aprovada_v2",
+  "previewPose": "neutra",
+  "thumbnail": "miniatura_neutra.png",
+  "poses": [
+    "neutra",
+    "duas_maos_bolso",
+    "uma_mao_bolso",
+    "maos_atras"
+  ],
+  "members": [
+    {
+      "id": "item_guardiao_azul_cabeca",
+      "name": "Guardião Azul — cabeça equipada",
+      "slot": "rosto",
+      "group": "cabeca",
+      "revision": 1,
+      "status": "pending",
+      "compatibleBaseModels": [
+        "base_aprovada_v2"
+      ],
+      "thumbnail": "roupas/item_guardiao_azul_cabeca/miniatura_neutra.png",
+      "variants": {
+        "neutra": {
+          "parts": [
+            {
+              "member": "cabeca",
+              "file": "roupas/item_guardiao_azul_cabeca/neutra/cabeca.png",
+              "z": 60
+            }
+          ]
+        },
+        "duas_maos_bolso": {
+          "parts": [
+            {
+              "member": "cabeca",
+              "file": "roupas/item_guardiao_azul_cabeca/duas_maos_bolso/cabeca.png",
+              "z": 60
+            }
+          ]
+        },
+        "uma_mao_bolso": {
+          "parts": [
+            {
+              "member": "cabeca",
+              "file": "roupas/item_guardiao_azul_cabeca/uma_mao_bolso/cabeca.png",
+              "z": 60
+            }
+          ]
+        },
+        "maos_atras": {
+          "parts": [
+            {
+              "member": "cabeca",
+              "file": "roupas/item_guardiao_azul_cabeca/maos_atras/cabeca.png",
+              "z": 60
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "item_guardiao_azul_superior",
+      "name": "Guardião Azul — jaqueta e camiseta",
+      "slot": "casaco",
+      "group": "superior",
+      "revision": 1,
+      "status": "pending",
+      "compatibleBaseModels": [
+        "base_aprovada_v2"
+      ],
+      "thumbnail": "roupas/item_guardiao_azul_superior/miniatura_neutra.png",
+      "variants": {
+        "neutra": {
+          "parts": [
+            {
+              "member": "tronco",
+              "file": "roupas/item_guardiao_azul_superior/neutra/tronco.png",
+              "z": 40
+            },
+            {
+              "member": "braco_esquerdo",
+              "file": "roupas/item_guardiao_azul_superior/neutra/braco_esquerdo.png",
+              "z": 41
+            },
+            {
+              "member": "braco_direito",
+              "file": "roupas/item_guardiao_azul_superior/neutra/braco_direito.png",
+              "z": 41
+            },
+            {
+              "member": "mao_esquerda",
+              "file": "roupas/item_guardiao_azul_superior/neutra/mao_esquerda.png",
+              "z": 42
+            },
+            {
+              "member": "mao_direita",
+              "file": "roupas/item_guardiao_azul_superior/neutra/mao_direita.png",
+              "z": 42
+            }
+          ]
+        },
+        "duas_maos_bolso": {
+          "parts": [
+            {
+              "member": "tronco",
+              "file": "roupas/item_guardiao_azul_superior/duas_maos_bolso/tronco.png",
+              "z": 40
+            },
+            {
+              "member": "braco_esquerdo",
+              "file": "roupas/item_guardiao_azul_superior/duas_maos_bolso/braco_esquerdo.png",
+              "z": 41
+            },
+            {
+              "member": "braco_direito",
+              "file": "roupas/item_guardiao_azul_superior/duas_maos_bolso/braco_direito.png",
+              "z": 41
+            },
+            {
+              "member": "mao_esquerda",
+              "file": "roupas/item_guardiao_azul_superior/duas_maos_bolso/mao_esquerda.png",
+              "z": 42
+            },
+            {
+              "member": "mao_direita",
+              "file": "roupas/item_guardiao_azul_superior/duas_maos_bolso/mao_direita.png",
+              "z": 42
+            }
+          ],
+          "pocketProfile": "guardiao_azul_001_conjunto"
+        },
+        "uma_mao_bolso": {
+          "parts": [
+            {
+              "member": "tronco",
+              "file": "roupas/item_guardiao_azul_superior/uma_mao_bolso/tronco.png",
+              "z": 40
+            },
+            {
+              "member": "braco_esquerdo",
+              "file": "roupas/item_guardiao_azul_superior/uma_mao_bolso/braco_esquerdo.png",
+              "z": 41
+            },
+            {
+              "member": "braco_direito",
+              "file": "roupas/item_guardiao_azul_superior/uma_mao_bolso/braco_direito.png",
+              "z": 41
+            },
+            {
+              "member": "mao_esquerda",
+              "file": "roupas/item_guardiao_azul_superior/uma_mao_bolso/mao_esquerda.png",
+              "z": 42
+            },
+            {
+              "member": "mao_direita",
+              "file": "roupas/item_guardiao_azul_superior/uma_mao_bolso/mao_direita.png",
+              "z": 42
+            }
+          ],
+          "pocketProfile": "guardiao_azul_001_conjunto"
+        },
+        "maos_atras": {
+          "parts": [
+            {
+              "member": "tronco",
+              "file": "roupas/item_guardiao_azul_superior/maos_atras/tronco.png",
+              "z": 40
+            },
+            {
+              "member": "braco_esquerdo",
+              "file": "roupas/item_guardiao_azul_superior/maos_atras/braco_esquerdo.png",
+              "z": 41
+            },
+            {
+              "member": "braco_direito",
+              "file": "roupas/item_guardiao_azul_superior/maos_atras/braco_direito.png",
+              "z": 41
+            },
+            {
+              "member": "mao_esquerda",
+              "hidden": true
+            },
+            {
+              "member": "mao_direita",
+              "hidden": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "item_guardiao_azul_inferior",
+      "name": "Guardião Azul — calça cargo",
+      "slot": "calcas",
+      "group": "inferior",
+      "revision": 1,
+      "status": "pending",
+      "compatibleBaseModels": [
+        "base_aprovada_v2"
+      ],
+      "thumbnail": "roupas/item_guardiao_azul_inferior/miniatura_neutra.png",
+      "variants": {
+        "neutra": {
+          "parts": [
+            {
+              "member": "cos",
+              "file": "roupas/item_guardiao_azul_inferior/neutra/cos.png",
+              "z": 20
+            },
+            {
+              "member": "perna_esquerda",
+              "file": "roupas/item_guardiao_azul_inferior/neutra/perna_esquerda.png",
+              "z": 20
+            },
+            {
+              "member": "perna_direita",
+              "file": "roupas/item_guardiao_azul_inferior/neutra/perna_direita.png",
+              "z": 20
+            }
+          ]
+        },
+        "duas_maos_bolso": {
+          "parts": [
+            {
+              "member": "cos",
+              "file": "roupas/item_guardiao_azul_inferior/duas_maos_bolso/cos.png",
+              "z": 20
+            },
+            {
+              "member": "perna_esquerda",
+              "file": "roupas/item_guardiao_azul_inferior/duas_maos_bolso/perna_esquerda.png",
+              "z": 20
+            },
+            {
+              "member": "perna_direita",
+              "file": "roupas/item_guardiao_azul_inferior/duas_maos_bolso/perna_direita.png",
+              "z": 20
+            }
+          ],
+          "pocketProfile": "guardiao_azul_001_conjunto"
+        },
+        "uma_mao_bolso": {
+          "parts": [
+            {
+              "member": "cos",
+              "file": "roupas/item_guardiao_azul_inferior/uma_mao_bolso/cos.png",
+              "z": 20
+            },
+            {
+              "member": "perna_esquerda",
+              "file": "roupas/item_guardiao_azul_inferior/uma_mao_bolso/perna_esquerda.png",
+              "z": 20
+            },
+            {
+              "member": "perna_direita",
+              "file": "roupas/item_guardiao_azul_inferior/uma_mao_bolso/perna_direita.png",
+              "z": 20
+            }
+          ],
+          "pocketProfile": "guardiao_azul_001_conjunto"
+        },
+        "maos_atras": {
+          "parts": [
+            {
+              "member": "cos",
+              "file": "roupas/item_guardiao_azul_inferior/maos_atras/cos.png",
+              "z": 20
+            },
+            {
+              "member": "perna_esquerda",
+              "file": "roupas/item_guardiao_azul_inferior/maos_atras/perna_esquerda.png",
+              "z": 20
+            },
+            {
+              "member": "perna_direita",
+              "file": "roupas/item_guardiao_azul_inferior/maos_atras/perna_direita.png",
+              "z": 20
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "item_guardiao_azul_pes",
+      "name": "Guardião Azul — tênis",
+      "slot": "sapatos",
+      "group": "pes",
+      "revision": 1,
+      "status": "pending",
+      "compatibleBaseModels": [
+        "base_aprovada_v2"
+      ],
+      "thumbnail": "roupas/item_guardiao_azul_pes/miniatura_neutra.png",
+      "variants": {
+        "neutra": {
+          "parts": [
+            {
+              "member": "pe_esquerdo",
+              "file": "roupas/item_guardiao_azul_pes/neutra/pe_esquerdo.png",
+              "z": 30
+            },
+            {
+              "member": "pe_direito",
+              "file": "roupas/item_guardiao_azul_pes/neutra/pe_direito.png",
+              "z": 30
+            }
+          ]
+        },
+        "duas_maos_bolso": {
+          "parts": [
+            {
+              "member": "pe_esquerdo",
+              "file": "roupas/item_guardiao_azul_pes/duas_maos_bolso/pe_esquerdo.png",
+              "z": 30
+            },
+            {
+              "member": "pe_direito",
+              "file": "roupas/item_guardiao_azul_pes/duas_maos_bolso/pe_direito.png",
+              "z": 30
+            }
+          ]
+        },
+        "uma_mao_bolso": {
+          "parts": [
+            {
+              "member": "pe_esquerdo",
+              "file": "roupas/item_guardiao_azul_pes/uma_mao_bolso/pe_esquerdo.png",
+              "z": 30
+            },
+            {
+              "member": "pe_direito",
+              "file": "roupas/item_guardiao_azul_pes/uma_mao_bolso/pe_direito.png",
+              "z": 30
+            }
+          ]
+        },
+        "maos_atras": {
+          "parts": [
+            {
+              "member": "pe_esquerdo",
+              "file": "roupas/item_guardiao_azul_pes/maos_atras/pe_esquerdo.png",
+              "z": 30
+            },
+            {
+              "member": "pe_direito",
+              "file": "roupas/item_guardiao_azul_pes/maos_atras/pe_direito.png",
+              "z": 30
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "lockedSet": true,
+  "anchor": [
+    536,
+    1392
+  ],
+  "canvas": [
+    1128,
+    1394
+  ],
+  "notes": [
+    "Conjunto de teste, não publicar como aprovado antes de validar no game.",
+    "Chapéu, máscara e óculos fazem parte da cabeça; camiseta e corrente fazem parte do superior.",
+    "Partes são recortes dos pixels visíveis, não rig articulado. Não misturar com outras roupas nesta revisão."
+  ]
+}
