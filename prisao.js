@@ -286,7 +286,11 @@
   window.LUMI_UC = {
     logado: () => !!(sb && eu),
     saldo: () => rpc('lumi_uc_saldo'),
-    status: id => rpc('lumi_uc_recarga_status', { p_id: id }),
+    // confere a order no Mercado Pago pelo servidor (credita se paga) e devolve o status; se falhar, lê só o banco
+    async status(id) {
+      try { const { data, error } = await sb.functions.invoke('lumi-uc-pix', { body: { conferir: id } }); if (!error && data && data.status) return data; } catch (e) {}
+      return rpc('lumi_uc_recarga_status', { p_id: id });
+    },
     async pix(pacoteId) {
       const { data, error } = await sb.functions.invoke('lumi-uc-pix', { body: { pacote_id: pacoteId } });
       if (error) { let m = 'Não deu para gerar o Pix agora.'; try { const j = await error.context.json(); if (j && j.erro) m = j.erro; } catch (e) {} throw new Error(m); }
