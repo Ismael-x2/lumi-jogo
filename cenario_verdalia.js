@@ -1,29 +1,51 @@
-// cenario_verdalia_002 — cenário vertical fixo e animado da Verdália (pacote verdalia_pronto_integracao_v2).
-// Arte 1086×1448 (3:4) inteira na tela com "contain": escala = min(A/1086, B/1448), centralizada na horizontal, sem cortar nem esticar;
-// na vertical, o chão do jogo cai no meio da clareira (walk_zone_reference), sempre com o cenário inteiro dentro da tela.
+// cenario_verdalia_003 — cenário vertical fixo e animado da Verdália (arte/efeitos da v2; enquadramento do pacote verdalia_tela_cheia_v3).
+// Arte 1086×1448 (3:4) inteira na tela com "contain": uma única escala = min(A/1086, B/1448), sem cortar, sem zoom, sem esticar;
+// centralizada na horizontal; na vertical, o chão do jogo cai no meio da clareira (walk_zone_reference), com o cenário inteiro dentro da tela.
+// A sobra da tela (em cima/embaixo ou dos lados) é preenchida com o reflexo das bordas da própria arte (layout-responsivo.js da v3):
+// decoração só nas margens, a imagem principal não muda e o piso caminhável não é ampliado.
 // Fundo em <img> (desenhado uma vez); por cima, um canvas 1086×1448 com as 8 sequências do manifesto (164 quadros em 8 atlas sem perda), os 2 patches
 // de fundo e as 2 borboletas, na mesma escala e origem. A cena não acompanha a câmera: o personagem anda por cima.
 // Liga ao entrar em Verdália, chama dispose ao sair (cancela o loop, libera imagens). Pausa fora da tela e com a aba oculta.
 (() => {
   const A = 'assets/cenario_verdalia/', PLANETA = 'verdalia', MARGEM = '#1c2f17', FPS = 30;
-  const VIS = 1040; // largura da arte que sempre aparece: do cristal da borda esquerda (x 4) até depois do portal (x 1021)
   const SUAVE = new Set(['nevoa']); // camadas com transição suave entre quadros
   const RM = matchMedia('(prefers-reduced-motion: reduce)');
-  let raiz = null, quadro = null, ativo = false, cena = null, io = null, naTela = true;
+  let ro = null, raiz = null, quadro = null, espelho = null, cenaImg = null, ativo = false, cena = null, io = null, naTela = true;
 
-  function medir() { // preenche a tela sem esticar, mas sem cortar o cristal da esquerda nem o portal; a sobra vertical mostra a própria arte desfocada
+  function medir() {
     if (!raiz || !quadro || !cena) return;
     const [W0, H0] = cena.cfg.base_scene.canvas;
-    const a = raiz.clientWidth, b = raiz.clientHeight, s = Math.min(Math.max(a / W0, b / H0), a / VIS);
-    quadro.style.width = (W0 * s).toFixed(1) + 'px'; quadro.style.height = (H0 * s).toFixed(1) + 'px';
-    // vertical: põe a linha do chão do jogo (--gy) no meio da clareira caminhável do manifesto, sem sair da tela;
-    // se não couber, fica o mais perto possível (o cenário continua inteiro, sem corte nem zoom)
+    const a = raiz.clientWidth, b = raiz.clientHeight; if (!a || !b) return;
+    const s = Math.min(a / W0, b / H0), dw = W0 * s, dh = H0 * s;
+    // vertical: linha do chão do jogo (--gy) no meio da clareira caminhável, sem sair da tela
     const gy = parseFloat(getComputedStyle(raiz.parentElement).getPropertyValue('--gy')) || 16, z = cena.cfg.walk_zone_reference;
     const yChao = z ? (Math.min(...z.map(q => q[1])) + Math.max(...z.map(q => q[1]))) / 2 : H0 / 2;
-    const ideal = b * (1 - gy / 100) - yChao * s;
-    const topo = H0 * s >= b ? Math.min(0, Math.max(b - H0 * s, ideal)) : Math.max(0, Math.min(b - H0 * s, ideal));
-    const esq = W0 * s > a ? Math.max(a - W0 * s, Math.min(0, (a - VIS * s) / 2)) : (a - W0 * s) / 2;
-    quadro.style.left = esq.toFixed(1) + 'px'; quadro.style.top = topo.toFixed(1) + 'px';
+    const x = (a - dw) / 2, y = Math.max(0, Math.min(b - dh, b * (1 - gy / 100) - yChao * s));
+    quadro.style.width = dw.toFixed(1) + 'px'; quadro.style.height = dh.toFixed(1) + 'px';
+    quadro.style.left = x.toFixed(1) + 'px'; quadro.style.top = y.toFixed(1) + 'px';
+    margens(a, b, s, x, y, dw, dh, W0, H0);
+  }
+  // reflexo das bordas da arte nas sobras da tela (mesma técnica do layout-responsivo.js); redesenha só no resize
+  // desenhado uma vez num canvas fora da tela e virado imagem de fundo estática (canvas na tela pesava na composição)
+  let urlMargem = '', geraMargem = 0;
+  function margens(a, b, s, x, y, dw, dh, W0, H0) {
+    const im = cenaImg, dpr = Math.min(devicePixelRatio || 1, 2), vez = ++geraMargem;
+    espelho.width = Math.max(1, Math.round(a * dpr)); espelho.height = Math.max(1, Math.round(b * dpr));
+    const c = espelho.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.fillStyle = MARGEM; c.fillRect(0, 0, a, b);
+    if (!im || !im.complete || !im.naturalWidth) return;
+    const cima = y, baixo = b - y - dh, lado = x;
+    if (cima > 0) { const t = Math.min(80, Math.max(1, cima / s)); c.save(); c.translate(x, y); c.scale(1, -1); c.drawImage(im, 0, 0, W0, t, 0, 0, dw, cima); c.restore(); }
+    if (baixo > 0) { const t = Math.min(80, Math.max(1, baixo / s)); c.save(); c.translate(x, y + dh); c.scale(1, -1); c.drawImage(im, 0, H0 - t, W0, t, 0, -baixo, dw, baixo); c.restore(); }
+    if (lado > 0) {
+      const t = Math.min(80, Math.max(1, lado / s));
+      c.save(); c.translate(x, y); c.scale(-1, 1); c.drawImage(im, 0, 0, t, H0, 0, 0, lado, dh); c.restore();
+      c.save(); c.translate(x + dw, y); c.scale(-1, 1); c.drawImage(im, W0 - t, 0, t, H0, -lado, 0, lado, dh); c.restore();
+    }
+    espelho.toBlob(bl => {
+      if (!bl || vez !== geraMargem || !raiz) return;
+      const u = URL.createObjectURL(bl); raiz.style.backgroundImage = `url("${u}")`; raiz.style.backgroundSize = '100% 100%';
+      if (urlMargem) URL.revokeObjectURL(urlMargem); urlMargem = u;
+    });
   }
 
   // mesmo algoritmo do automation.js do pacote (mesmos quadros, posições, ciclos e borboletas), sem redesenhar o fundo
@@ -77,17 +99,18 @@
     const fundo = document.createElement('img'); fundo.alt = ''; fundo.draggable = false; fundo.decoding = 'async';
     fundo.src = A + cfg.base_scene.file; fundo.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block';
     cena = iniciar(cfg); cena.cfg = cfg;
-    const desf = document.createElement('img'); desf.alt = ''; desf.draggable = false; desf.decoding = 'async'; desf.src = fundo.src;
-    desf.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(18px) brightness(.85);transform:scale(1.12)';
-    quadro.append(fundo, cena.cv); raiz.append(desf, quadro);
+    espelho = document.createElement('canvas'); // fora do DOM: só gera a imagem das margens
+    cenaImg = fundo; fundo.addEventListener('load', medir, { once: true }); // o reflexo precisa da imagem carregada
+    quadro.append(fundo, cena.cv); raiz.append(quadro);
     ref.after(raiz); // acima do céu desenhado, abaixo dos objetos e personagens
     medir();
+    if ('ResizeObserver' in window) { ro = new ResizeObserver(() => medir()); ro.observe(raiz); }
     if ('IntersectionObserver' in window) { io = new IntersectionObserver(es => { naTela = es[es.length - 1].isIntersecting; if (naTela && cena) cena.retomar(); }); io.observe(raiz); }
     return true;
   }
   function svgsDoCeu(mostrar) { for (const id of ['mStarsSvg', 'mFrenteSvg', 'mDecoSvg']) { const e = document.getElementById(id); if (e) e.style.visibility = mostrar ? '' : 'hidden'; } }
   // só devolve o céu desenhado se nenhum outro cenário fixo (Glacius) acabou de montar
-  function desmontar() { ativo = false; if (cena) cena.dispose(); cena = null; if (io) io.disconnect(); io = null; naTela = true; if (raiz) raiz.remove(); raiz = quadro = null; if (!document.getElementById('mCenario')) svgsDoCeu(true); }
+  function desmontar() { ativo = false; if (cena) cena.dispose(); cena = null; if (io) io.disconnect(); io = null; if (ro) ro.disconnect(); ro = null; naTela = true; if (raiz) raiz.remove(); raiz = quadro = espelho = cenaImg = null; geraMargem++; if (urlMargem) URL.revokeObjectURL(urlMargem); urlMargem = ''; if (!document.getElementById('mCenario')) svgsDoCeu(true); }
   // chamada pelo mundo a cada desenho: liga ao entrar em Verdália, libera tudo ao sair
   function planeta(id) {
     const quer = id === PLANETA;
