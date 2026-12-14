@@ -1102,7 +1102,7 @@ async function mStart(){
 }
 function mApply(){$('music').setAttribute('aria-pressed',mOn);$('music').setAttribute('aria-label',mOn?'Desligar música':'Ligar música');
  if(!actx)return;const t=actx.currentTime;mgain.gain.cancelScheduledValues(t);mgain.gain.setValueAtTime(mgain.gain.value,t);
- mgain.gain.linearRampToValueAtTime(mOn&&!document.hidden?MUSIC.volume:0,t+.6)}
+ mgain.gain.linearRampToValueAtTime(mOn&&!document.hidden&&!window.__musicaAbafada?MUSIC.volume:0,t+.6)} // abafada enquanto toca a música da balada
 $('music').onclick=e=>{e.stopPropagation();mOn=!mOn;try{localStorage.setItem('jogo-musica',mOn?'on':'off')}catch(x){}if(mOn)mStart();mApply()};
 // navegadores só deixam tocar som depois do primeiro toque do jogador
 const firstTouch=()=>{if(mOn)mStart();removeEventListener('pointerdown',firstTouch,true);removeEventListener('keydown',firstTouch,true)};
@@ -1288,6 +1288,11 @@ window.__arm={
  abrirLoja(skinId){const j=Math.max(0,COLS.findIndex(c=>c.id===skinId));go('roupas');openVault();vgo(j,false);requestAnimationFrame(()=>scrollTo(0,0))},heroi(){const sv=SAVED&&Array.isArray(SAVED.worn)?SAVED:null;
  const set=sv?normalize(new Set(sv.worn.filter(id=>BY[id]))):new Set();
  const kb=BPOSE,ks=V4S;BPOSE=sv&&BPOSES.some(b=>b.id===sv.basePose)?sv.basePose:BPOSE_NEUTRA;V4S=sv?(sv.v4||(sv.v3Skin?{setId:sv.v3Skin,equipped:{}}:null)):null;try{return withPoses(sv?sv.poses:{},()=>figure(set,'Seu personagem'))}finally{BPOSE=kb;V4S=ks}},
+ // visual público do DJ (itens do corpo novo + pose, saneados no servidor); combinação inválida cai no corpo base
+ figuraV4(vis,nome){const L=L4(),ids=(vis&&Array.isArray(vis.itens)?vis.itens:[]).filter(x=>typeof x==='string');let s=null;
+  if(L&&v4Itens().length&&ids.length){const set=ids.find(x=>x.startsWith('skin_'));if(set)s={setId:set,equipped:{}};else{s={setId:null,equipped:{}};for(const id of ids){const it=v4Itens().find(i=>i.id===id);if(it)s.equipped[it.slot]=id}}}
+  const pose=vis&&BPOSES.some(b=>b.id===vis.pose)?vis.pose:BPOSE_NEUTRA,kb=BPOSE,ks=V4S;BPOSE=pose;V4S=s;
+  try{if(!v4Vazio(s))try{L.V.checkState(v4Estado(pose,s),L.cat,v4Posse(),v4Opts())}catch(e){V4S=null}return figure(new Set(),'DJ '+(nome||''))}finally{BPOSE=kb;V4S=ks}},
  figura(ids,nome){const set=normalize(new Set((ids||[]).filter(id=>BY[id])));const kb=BPOSE,ks=V4S;BPOSE=BPOSE_NEUTRA;V4S=null;try{return figure(set,'Personagem de '+(nome||'jogador'))}finally{BPOSE=kb;V4S=ks}}};
 window.__vest={get worn(){return [...worn]},get cur(){return cur},go:goTo,
  // prêmio da Loteria: veste o traje no visual atual; só vira aparência de nascimento depois de Salvar roupa
@@ -1314,6 +1319,8 @@ load().then(()=>{
 <script src="cenario_glacius.js"></script>
 <script src="assets/cenario_verdalia/manifesto.js"></script>
 <script src="cenario_verdalia.js"></script>
+<script src="assets/cenario_balada/manifesto.js"></script>
+<script src="cenario_balada.js"></script>
 <script src="boneco_neve.js"></script>
 <script type="module">
 // vestiário V4.1 por membros e poses: resolvedor, catálogo (8 peças + conjunto legado) e atlas sem perda

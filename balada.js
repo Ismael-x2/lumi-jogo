@@ -67,7 +67,7 @@
   function heroi() { const h = $('mHero'); return h && !$('pg-mundo').hidden ? h : null; }
   function desenhar() {
     raf = 0;
-    if (!est || !est.ativa || !quadros || RM.matches) return parar();
+    if (!est || !est.ativa || !quadros || RM.matches || (planeta === NOTURNA && est.sou_dj)) return parar();
     const agora = Date.now() + offset, idx = D.frameIndex(agora, est.inicio_ms, est.ritmo, 16);
     if (idx !== quadroAtual) { quadroAtual = idx; svgAtual = svg(quadros[idx].svg); const h = heroi(); if (h) h.innerHTML = svgAtual; }
     raf = requestAnimationFrame(desenhar);
@@ -76,8 +76,9 @@
     if (raf) cancelAnimationFrame(raf); raf = 0;
     if (svgAtual !== null) { svgAtual = null; quadroAtual = -1; const h = heroi(); if (h && window.__arm) h.innerHTML = __arm.heroi(); } // volta à pose anterior
   }
+  const NOTURNA = 'balada'; // na Balada Noturna o DJ fica atrás da mesa: não entra na dança coletiva
   async function aplicar() {
-    if (!est || !est.ativa || RM.matches) { parar(); return; }
+    if (!est || !est.ativa || RM.matches || (planeta === NOTURNA && est.sou_dj)) { parar(); return; }
     if (!preparando) preparando = preparar().catch(e => { console.warn('[balada]', e.message); return null; }).finally(() => { preparando = null; });
     const q = await preparando; if (!q) { parar(); return; }
     if (!raf) raf = requestAnimationFrame(desenhar);
@@ -87,11 +88,26 @@
   async function atualizar() {
     const B = window.LUMI_BALADA, M = window.MUNDO;
     if (!B || !B.pronto() || !M || $('pg-mundo').hidden) { est = null; parar(); ui(); return; }
-    planeta = M.planeta;
-    try { const t0 = Date.now(), r = await B.estado(planeta), t1 = Date.now(); offset = r.agora_ms - (t0 + t1) / 2; est = r; }
-    catch (e) { est = null; }
-    ui(); aplicar();
+    planeta = M.planeta; const p = planeta;
+    try {
+      const C = window.LumiCenarioBalada, dj = p === NOTURNA && est && est.sou_dj && C;
+      const t0 = Date.now(), r = dj ? await B.presenca(p, C.presencaDJ().palco, C.presencaDJ().visual) : await B.estado(p), t1 = Date.now();
+      if (p !== (window.MUNDO && MUNDO.planeta)) return; // trocou de planeta no meio
+      if (p === NOTURNA && r.sou_dj && !(est && est.sou_dj)) return receber(p, r, r.agora_ms - (t0 + t1) / 2, true); // virou DJ: já manda presença
+      receber(p, r, r.agora_ms - (t0 + t1) / 2);
+    } catch (e) { est = null; ui(); aplicar(); }
   }
+  let revisao = -1, revPlaneta = null;
+  function receber(p, r, off, deNovo) {
+    if (revPlaneta === p && typeof r.revisao === 'number' && r.revisao < revisao && est && est.dj === r.dj) return;
+    revPlaneta = p; revisao = typeof r.revisao === 'number' ? r.revisao : -1;
+    offset = off; est = r; ultimoDj = p === NOTURNA && r.sou_dj;
+    dispatchEvent(new CustomEvent('lumi-balada-estado', { detail: { planeta: p, est: r, offset } }));
+    ui(); aplicar(); if (deNovo) atualizar();
+  }
+  let ultimoDj = false;
+  // DJ saiu da Balada Noturna: pausa a música e encerra a dança (continua sendo o DJ reservado)
+  function saiuDaNoturna() { if (ultimoDj && window.LUMI_BALADA && LUMI_BALADA.pronto()) LUMI_BALADA.sair(NOTURNA).catch(() => {}); ultimoDj = false; }
   function agendar() { clearInterval(poll); poll = setInterval(() => { if (!document.hidden) atualizar(); }, 5000); atualizar(); }
 
   // ---- controles: só aparecem para o dono ou o DJ; o aviso "Balada" aparece para todos quando está ligada
@@ -118,7 +134,7 @@
 <p class="bal-msg" id="balErro" role="alert"></p><div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="bal-acao" style="padding:0 16px">Fechar</button></div></form>`;
     document.body.append(b, t, d);
     b.onclick = () => { $('balErro').textContent = ''; uiDlg(); d.showModal(); };
-    const acao = async f => { $('balErro').textContent = ''; try { const t0 = Date.now(), r = await f(); offset = r.agora_ms - (t0 + Date.now()) / 2; est = r; ui(); uiDlg(); aplicar(); } catch (e) { $('balErro').textContent = e.message; } };
+    const acao = async f => { $('balErro').textContent = ''; try { const t0 = Date.now(), r = await f(); receber(planeta, r, r.agora_ms - (t0 + Date.now()) / 2); uiDlg(); } catch (e) { $('balErro').textContent = e.message; } };
     d.querySelector('.bal-rit').onclick = e => { const k = e.target.closest('[data-rit]'); if (k) acao(() => LUMI_BALADA.ligar(planeta, k.dataset.rit)); };
     $('balParar').onclick = () => acao(() => LUMI_BALADA.desligar(planeta));
     $('balDjOk').onclick = () => acao(() => LUMI_BALADA.dj(planeta, $('balDjIn').value));
@@ -131,7 +147,7 @@
   }
   function ui() {
     montarUI();
-    const no = !$('pg-mundo').hidden && est;
+    const no = !$('pg-mundo').hidden && est && planeta !== NOTURNA;
     $('balBtn').hidden = !(no && est.pode); $('balBtn').setAttribute('aria-pressed', String(!!(no && est.ativa)));
     $('balTag').hidden = !(no && est.ativa); if (no && est.ativa) $('balTag').textContent = `🎶 Balada · ${RIT[est.ritmo] || ''}${est.dj ? ' · DJ @' + est.dj : ''}`;
     if ($('balDlg').open) uiDlg();
@@ -149,10 +165,11 @@
     document.addEventListener('visibilitychange', () => { if (!document.hidden) atualizar(); });
     RM.addEventListener?.('change', aplicar);
     // troca de planeta / de tela: reconsulta logo
-    let ultimo = null; setInterval(() => { const p = window.MUNDO && MUNDO.planeta, vis = !$('pg-mundo').hidden; const k = vis + ':' + p; if (k !== ultimo) { ultimo = k; if (!vis) { est = null; parar(); ui(); } else atualizar(); } }, 700);
+    let ultimo = null; setInterval(() => { const p = window.MUNDO && MUNDO.planeta, vis = !$('pg-mundo').hidden; const k = vis + ':' + p; if (k !== ultimo) { ultimo = k; if (!vis || p !== NOTURNA) saiuDaNoturna(); if (!vis) { est = null; parar(); ui(); dispatchEvent(new CustomEvent('lumi-balada-estado', { detail: { planeta: null } })); } else { est = null; revPlaneta = null; parar(); atualizar(); } } }, 700);
     // mudou o visual salvo: refaz os quadros na próxima vez
     addEventListener('storage', e => { if (e.key === 'armario-aparencia-salva') { soltar(); aplicar(); } });
   }
+  addEventListener('pagehide', saiuDaNoturna);
   window.LUMI_DANCA = { _estado: () => ({ est, dancando: !!svgAtual, quadro: quadroAtual, chave }), refazer: () => { soltar(); aplicar(); } };
   (document.readyState === 'loading' ? addEventListener('DOMContentLoaded', iniciar) : setTimeout(iniciar, 0));
 })();

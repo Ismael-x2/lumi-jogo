@@ -304,6 +304,9 @@
     ligar: (p, r) => rpc('lumi_balada_ligar', { p_planeta: p, p_ritmo: r }),
     desligar: p => rpc('lumi_balada_desligar', { p_planeta: p }),
     dj: (p, u) => rpc('lumi_balada_dj', { p_planeta: p, p_usuario: u }),
+    presenca: (p, palco, visual) => rpc('lumi_balada_presenca', { p_planeta: p, p_palco: !!palco, p_visual: visual || null }),
+    sair: p => rpc('lumi_balada_sair', { p_planeta: p }),
+    mesa: (p, acao, o = {}) => rpc('lumi_balada_mesa', { p_planeta: p, p_acao: acao, p_faixa: o.faixa ?? null, p_pos: o.pos ?? null, p_efeito: o.efeito ?? null, p_rev: o.rev ?? null }),
   };
   window.LUMI_NEVE = { logado: () => !!(sb && eu), estado: () => rpc('lumi_neve_estado'), coletar: () => rpc('lumi_neve_coletar'), jogar: () => rpc('lumi_neve_jogar') };
   window.LUMI_FONTE = { logado: () => !!(sb && eu), estado: p => rpc('lumi_fonte_estado', { p_planeta: p }), coletar: p => rpc('lumi_fonte_coletar', { p_planeta: p }) };

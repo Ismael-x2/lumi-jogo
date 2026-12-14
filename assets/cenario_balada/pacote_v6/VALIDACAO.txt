@@ -1,0 +1,7 @@
+V6 — Testes realizados nesta versão
+16 PNGs RGBA, 1128 × 1394, limite inferior alfa exclusivo y=1392.
+Cenário original, fundo, bancada e DJ exemplo idênticos em bytes à V5.
+Testes Node: test_dance.mjs, test_social.mjs, test_permissoes.mjs passaram. Sintaxe de balada.mjs e social-demo.mjs aprovada.
+Prévia dos 16 quadros conferida visualmente. As imagens são ampliadas da cartela original; não são um rig articulado nem 60 quadros de dança.
+Transições de intensidade, velocidade e cor implementadas; fumaça com dissipação gradual. Meta 60 FPS, desempenho não medido.
+Não testado no navegador nem no game real. Sincronização real exige backend autoritativo; variantes vestidas, assentos e taças continuam pendentes. Não há máquina de fumaça física adicional.

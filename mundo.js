@@ -9,6 +9,7 @@
     { id: 'glacius', nome: 'Glacius', sub: 'Planeta de gelo', ceu: ['#041a2e', '#145a86', '#b9ecff'], chao: ['#e8f8ff', '#7fb3d4'], pc: '#8fe6ff', poeira: '#ffffff', lua: '#ffffff', deco: 'gelo' },
     { id: 'ignea', nome: 'Ígnea', sub: 'Planeta vulcânico', ceu: ['#140303', '#5c1206', '#ff7a2e'], chao: ['#3d1408', '#110402'], pc: '#ff8a3d', poeira: '#ffb787', lua: '#ffcf6a', deco: 'vulcoes' },
     { id: 'verdalia', nome: 'Verdália', sub: 'Floresta alienígena', ceu: ['#021a15', '#0b5040', '#78ffc6'], chao: ['#1f6e40', '#0a2b19'], pc: '#6dffb8', poeira: '#c2ffdf', lua: '#e9ffd2', deco: 'cogumelos' },
+    { id: 'balada', nome: 'Balada Noturna', sub: 'Balada com DJ', ceu: ['#0d0420', '#3a0d5c', '#f05ad8'], chao: ['#2a0f45', '#0c0418'], pc: '#ff6ae6', poeira: '#ffc6f5', lua: '#ffd6f4', deco: 'balada' },
     { id: 'prisao', nome: 'Prisão', sub: 'Planeta prisão', ceu: ['#07090d', '#1c232c', '#5d4a3a'], chao: ['#3a3f46', '#15181c'], pc: '#ffb347', poeira: '#c9c2b6', lua: '#d9dde3', deco: 'prisao' },
     { id: 'abismo', nome: 'Abismo', sub: 'Mundo sombrio', ceu: ['#000000', '#0a0720', '#2b2163'], chao: ['#16132a', '#040309'], pc: '#4df0ff', poeira: '#a6f6ff', lua: '#9e8cff', deco: 'pilares' }
   ];
@@ -181,6 +182,7 @@
     if (window.LumiFlocos) LumiFlocos.planeta(atual.id); // neve caindo no planeta de neve
     if (window.LumiCenarioGlacius) LumiCenarioGlacius.planeta(atual.id); // cenário animado do planeta de inverno
     if (window.LumiCenarioVerdalia) LumiCenarioVerdalia.planeta(atual.id); // cenário animado da floresta (Verdália)
+    if (window.LumiCenarioBalada) LumiCenarioBalada.planeta(atual.id); // Balada Noturna: palco, mesa de DJ, efeitos e som sincronizado
     const ebo = $('mBoneco');
     if (ebo) { if (temCN && !boneco && window.LumiNeve && LumiNeve.boneco) boneco = LumiNeve.boneco(ebo); if (boneco) boneco.garantir(); ebo.hidden = !temCN || !boneco; if (temCN) posX(ebo, W / 2 + BONECO.wx * W - CAM); }
     const emo = $('mMorro');
@@ -340,8 +342,8 @@
   function fecharLista() { $('mPick').classList.remove('on'); }
   $('mPickX').onclick = fecharLista;
   // ---------- NEXUS (ui_nexus_portal_planetas_001): seletor no rodapé, aberto pelo nome do planeta; portal v2 e roda ficam de reserva
-  const NX = { ignea: ['card_ignea', '#ff7848'], glacius: ['card_glaciar', '#65caff'], verdalia: ['card_verdantia', '#91e49d'], abismo: ['card_abissal', '#ce83ff'], lumi: ['card_lunar', '#9aaaff'], prisao: ['card_base', '#ffb347'] };
-  const TIPO = { lumi: 'Natal', glacius: 'Congelado', ignea: 'Vulcânico', verdalia: 'Natureza', prisao: 'Prisão', abismo: 'Sombrio' };
+  const NX = { ignea: ['card_ignea', '#ff7848'], glacius: ['card_glaciar', '#65caff'], verdalia: ['card_verdantia', '#91e49d'], abismo: ['card_abissal', '#ce83ff'], lumi: ['card_lunar', '#9aaaff'], prisao: ['card_base', '#ffb347'], balada: ['card_base', '#ff6ae6'] };
+  const TIPO = { lumi: 'Natal', glacius: 'Congelado', ignea: 'Vulcânico', verdalia: 'Natureza', prisao: 'Prisão', abismo: 'Sombrio', balada: 'Balada' };
   let nexus = null;
   function efeitoAvatar(on) {
     // o arco de teletransporte em volta do personagem foi retirado; a viagem usa só o feixe e o salto de estrelas
@@ -616,7 +618,7 @@
   const passandoPor = () => mencionarSobre(.35);
   function parouEm() { mencionarSobre(.6); }
   // ---------- painel da sala (acima do personagem): tópico do planeta + mensagens
-  const TOPICOS = { lumi: 'Bem-vindo a Lumi, o planeta natal. Respeito sempre!', glacius: 'Glacius: cuidado com o gelo, tudo escorrega aqui.', ignea: 'Ígnea: lava quente e papo quente.', verdalia: 'Verdália: a floresta é de todos, não pise nos cogumelos.', prisao: 'Planeta Prisão: comportem-se, os guardas estão de olho.', abismo: 'Abismo: fale baixo, as sombras escutam.' };
+  const TOPICOS = { balada: 'Balada Noturna: o DJ comanda a pista. Respeito sempre!', lumi: 'Bem-vindo a Lumi, o planeta natal. Respeito sempre!', glacius: 'Glacius: cuidado com o gelo, tudo escorrega aqui.', ignea: 'Ígnea: lava quente e papo quente.', verdalia: 'Verdália: a floresta é de todos, não pise nos cogumelos.', prisao: 'Planeta Prisão: comportem-se, os guardas estão de olho.', abismo: 'Abismo: fale baixo, as sombras escutam.' };
   const hora = () => new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
   const balao = svg => `<svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z" fill="currentColor"/></svg>`;
   function salaMsg(nome, texto, tipo) {
