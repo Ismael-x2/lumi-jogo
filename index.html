@@ -1004,8 +1004,8 @@ function renderV4(){const el=$('v3skins');if(!el)return;const L=L4(),its=v4Itens
  const peca=i=>`<button class="v3skin" aria-pressed="${eq[i.slot]===i.id}" data-v4item="${esc(i.id)}">${v4Miniatura(i.thumbnail)}<span>${esc(i.name)}<small>${SL[i.slot]||''}</small></span></button>`;
  const ab=grupos.find(g=>g.id===V4ABERTO);
  el.innerHTML=grupos.map(g=>g===ab?`<div class="v4menu" role="group" aria-label="Roupas de ${esc(ab.nome)}"><div class="v4menu-h"><span>${esc(ab.nome)}</span><button class="v4menu-x" data-v4skin="${esc(ab.id)}" aria-label="Fechar roupas de ${esc(ab.nome)}">×</button></div><div class="v4menu-fila">${ab.its.map(peca).join('')}</div></div>`:`<button class="v3skin v4grupo" aria-pressed="${(g.set&&st0.setId===g.id)||g.its.some(i=>eq[i.slot]===i.id)}" aria-expanded="${g===ab}" data-v4skin="${esc(g.id)}">${v4Miniatura(g.thumb)}<span>${esc(g.nome)}<small>${g.set||g.skin?'Skin':'Peças'}</small></span></button>`).join('');
- el.hidden=false;const m=el.querySelector('.v4menu-fila');if(m){m.scrollLeft=sc; // o menu começa na coluna onde estava o botão da skin (que some enquanto ele está aberto)
-  const cols=getComputedStyle(el).gridTemplateColumns.split(' ').filter(Boolean).length||1,c=grupos.indexOf(ab)%cols;el.querySelector('.v4menu').style.gridColumn=cols-c>=2?`${c+1} / -1`:'1 / -1';v4Sangria()}}
+ el.hidden=false;const m=el.querySelector('.v4menu-fila');if(m){m.scrollLeft=sc; // o menu de qualquer skin começa no início da linha e vai até a borda direita (o botão da skin some enquanto ele está aberto)
+  el.querySelector('.v4menu').style.gridColumn='1 / -1';v4Sangria()}}
 function renderV4Antigo(){const el=$('v3skins');if(!el)return;const L=L4(),its=v4Itens();if(!L||!its.length){el.innerHTML='';el.hidden=true;return}
  const st=V4S||{equipped:{}};const SLOT={chapeu:'Chapéu',oculos:'Óculos',mascara:'Máscara',corrente:'Corrente',casaco:'Casaco',camisa:'Camisa',calcas:'Calça',sapatos:'Calçado',cabelo:'Cabelo',rosto:'Rosto',costas:'Costas',acessorios:'Acessório'};
  el.innerHTML=`<button class="v3skin" aria-pressed="${st.setId===L.cfg.legacySet.id}" data-v4set="${esc(L.cfg.legacySet.id)}">${v4Miniatura(L.cfg.legacySet.thumbnail)}<span>Guardião Azul<small>Conjunto</small></span></button>`
@@ -1074,13 +1074,17 @@ function fixaRolagem(fn){const se=document.scrollingElement||document.documentEl
 // o menu de peças vai até a borda direita da tela (só na largura; a altura não muda)
 function v4Sangria(){const el=$('v3skins'),mn=el&&el.querySelector('.v4menu');if(!mn)return;mn.style.marginRight='';const r=el.getBoundingClientRect();if(!r.width)return;const g=Math.max(0,Math.floor(document.documentElement.clientWidth-r.right));mn.style.marginRight=g?-g+'px':'';mn.classList.toggle('v4menu-borda',g>0)}
 addEventListener('resize',v4Sangria);
+// cabeça: cabelo e chapéu/gorro não vão juntos; o que saiu fica guardado e volta quando o outro é tirado
+const V4CAB=['cabelo','chapeu'];let V4GUARDA=null;
 $('v3skins').addEventListener('click',e=>{const sk=e.target.closest('[data-v4skin]');if(sk){const id=sk.dataset.v4skin;V4ABERTO=V4ABERTO===id?null:id;fixaRolagem(renderV4);const f=V4ABERTO?$('v3skins').querySelector('.v4menu-x'):[...$('v3skins').querySelectorAll('[data-v4skin]')].find(x=>x.dataset.v4skin===id);if(f)f.focus({preventScroll:true});return}
  const b=e.target.closest('[data-v4set],[data-v4item]');if(!b)return;const L=L4();if(!L)return;
  let base=v4Estado(BPOSE),acao;
- if(b.dataset.v4set)acao={type:'set',id:base.setId===b.dataset.v4set?null:b.dataset.v4set};
- else{const it=L.cat[b.dataset.v4item];if(base.setId)base={...base,setId:null,equipped:{}}; // peça avulsa: sai do modo conjunto
-  acao=base.equipped[it.slot]===it.id?{type:'remove',slot:it.slot}:{type:'equip',id:it.id}}
+ if(b.dataset.v4set){acao={type:'set',id:base.setId===b.dataset.v4set?null:b.dataset.v4set};V4GUARDA=null}
+ else{const it=L.cat[b.dataset.v4item];if(base.setId){let cheio=null;if(it.slot==='cabelo')try{cheio=L.V.change(base,{type:'remove',slot:'-'},L.cat,v4Posse(),v4Opts())}catch(er){}base=cheio?{...cheio,setId:null}:{...base,setId:null,equipped:{}}} // cabelo sobre o conjunto: só o chapéu sai // peça avulsa: sai do modo conjunto
+  acao=base.equipped[it.slot]===it.id?{type:'remove',slot:it.slot}:{type:'equip',id:it.id};
+  if(acao.type==='equip'&&V4CAB.includes(it.slot)){const fora=V4CAB.find(s=>s!==it.slot&&base.equipped[s]);{const mesmo=it.slot==='chapeu'&&base.equipped.chapeu,g=(V4GUARDA||[]).filter(x=>x.id!==it.id);if(fora)g.push({slot:fora,id:base.equipped[fora]});if(mesmo&&mesmo!==it.id)g.push({slot:'chapeu',id:mesmo});V4GUARDA=g.length?g.slice(-3):null} // pilha: o que saiu da cabeça volta na ordem inversaif(fora){const eq={...base.equipped};delete eq[fora];base={...base,equipped:eq}}}}
  let n;try{n=L.V.change(base,acao,L.cat,v4Posse(),v4Opts())}catch(er){toast(er.message.includes('Bolsos')?'Essa peça não combina nessa pose de bolso: volte para a pose neutra.':er.message.includes('Casaco')?'Esse casaco não abre sobre essa camisa.':'Não dá para vestir essa peça agora.');return}
+ if(acao.type==='remove'&&V4GUARDA&&V4CAB.includes(acao.slot)){const g=V4GUARDA.pop();if(g)try{n=L.V.change(n,{type:'equip',id:g.id},L.cat,v4Posse(),v4Opts())}catch(er){}if(!V4GUARDA.length)V4GUARDA=null} // tirou o cabelo: o chapéu/gorro guardado volta
  if(worn.size){hist.push([...worn]);worn=new Set()} // corpo novo: as roupas antigas (corpo v1) saem
  V4S=v4Vazio(n)?null:{setId:n.setId,equipped:n.equipped};fixaRolagem(()=>{render();const k=b.dataset.v4item,nb=k&&[...$('v3skins').querySelectorAll('[data-v4item]')].find(x=>x.dataset.v4item===k);if(nb)nb.focus({preventScroll:true})});save();
  if(acao.type==='equip'){const it=L.cat[acao.id];falar(fraseDe(it&&it.name,it&&it.slot))}else if(acao.type==='set'&&acao.id)falar('humm.. gostei dessa skin')});
@@ -1105,7 +1109,7 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){ca
 $('up').onclick=()=>goTo(Math.max(cur-1,0));
 $('down').onclick=()=>goTo(Math.min(cur+1,SLIDES().length-1));
 $('undo').onclick=()=>{if(hist.length){worn=new Set(hist.pop());render();save()}};
-$('clear').onclick=()=>{if(!v4Vazio(V4S)&&!worn.size){V4S=null;render();save();return}commit(new Set())};
+$('clear').onclick=()=>{V4GUARDA=null;if(!v4Vazio(V4S)&&!worn.size){V4S=null;render();save();return}commit(new Set())};
 $('save').onclick=saveLook;
 // ---------- VAULT — Cofre Lendário (prévia de interface; loja, posse e preços vêm do servidor)
 let vi=0,trying=null;
