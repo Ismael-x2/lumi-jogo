@@ -1,4 +1,5 @@
 -- Evento Natal & Ano Novo: trilha gratuita de sininhos (10 por dia, até 3 dias), tudo decidido no servidor.
+-- Aplicada no Supabase em 15/12/2026 (teste desfeito antes: 9 casos ok).
 -- Premium, entrega secreta, aventura e histórias NÃO estão implementadas (sem preço, prêmio ou conteúdo definidos).
 create table if not exists lumi_evento_resgates (
   jogador_id uuid not null references auth.users(id) on delete cascade,
