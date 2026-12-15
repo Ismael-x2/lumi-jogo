@@ -152,6 +152,7 @@ body:not([data-page=mundo]) .wrap>header{padding-left:50px}
 .pf-ic svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pf-ic.l{left:calc(14px + env(safe-area-inset-left))}.pf-icr{position:absolute;right:calc(14px + env(safe-area-inset-right));top:calc(14px + env(safe-area-inset-top));display:flex;gap:10px}.pf-icr .pf-ic{position:static}
 body[data-page=perfil] .tab-handle{display:none}
+body[data-page=natal] .tab-handle,body[data-page=natal] .troca{display:none} /* a tela do evento tem o próprio botão Voltar no topo */
 .pf-head{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:-120px auto 0;max-width:1100px;padding:0 max(4vw,14px)}
 .pf-id{min-width:0;flex:1}.pf-id h1{font:700 clamp(30px,8.6vw,46px)/1.05 Rubik,system-ui,sans-serif;margin:0;letter-spacing:-.02em;overflow-wrap:anywhere}
 .pf-user{color:var(--mute);font-size:16px;margin:6px 0 14px}
@@ -476,6 +477,7 @@ body:has(#pg-mundo:not([hidden])) #toast{display:none}
 @media (prefers-reduced-motion:reduce){.mbeam i,.mportal::after{animation:none}}
 </style>
 
+<link rel="stylesheet" href="eventos/natal_ano_novo/evento.css">
 </head>
 <body>
 <div class="edge" id="edge" aria-hidden="true"></div>
@@ -486,7 +488,7 @@ body:has(#pg-mundo:not([hidden])) #toast{display:none}
 <nav class="drawer" id="drawer" aria-label="Menu principal" aria-hidden="true">
  <button class="dr-perfil" id="drPerfil" data-go="perfil" aria-label="Abrir perfil do personagem. Seu dinheiro: 0 u.c"><span class="dr-foto" id="drFoto" aria-hidden="true"></span><span><strong id="drNome">Jogador</strong><span class="dr-saldo" id="drSaldo" aria-label="Seu dinheiro: 0 u.c"><b id="drSaldoVal">0</b><span>u.c</span><img src="assets/fonte/premio_moeda.png" alt="" draggable="false"></span><small>Ver perfil</small></span></button>
  <form id="drBusca" class="dr-busca" role="search"><input id="drBuscaIn" placeholder="Buscar @jogador" autocomplete="off" autocapitalize="none" aria-label="Buscar perfil por @usuário"></form>
- <button id="drNatal"><picture class="menu-natal-icon" aria-hidden="true"><source media="(prefers-reduced-motion: reduce)" srcset="assets/natal/arvore_natal.png"><source type="image/webp" srcset="assets/natal/arvore_natal_animada.webp"><img src="assets/natal/arvore_natal.png" alt="" width="256" height="256" decoding="async"></picture>Natal &amp; Ano Novo</button>
+ <button id="drNatal" data-go="natal"><picture class="menu-natal-icon" aria-hidden="true"><source media="(prefers-reduced-motion: reduce)" srcset="assets/natal/arvore_natal.png"><source type="image/webp" srcset="assets/natal/arvore_natal_animada.webp"><img src="assets/natal/arvore_natal.png" alt="" width="256" height="256" decoding="async"></picture>Natal &amp; Ano Novo</button>
  <button data-go="mundo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><ellipse cx="12" cy="12" rx="11" ry="3.5" transform="rotate(-20 12 12)"/></svg>Planetas</button>
  <button data-go="menu"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Menu</button>
  <button data-go="roupas"><svg viewBox="0 0 24 24"><path d="M8 3l-5 3 2 5 3-1v11h8V10l3 1 2-5-5-3a4 4 0 0 1-8 0z"/></svg>Roupas</button>
@@ -648,6 +650,7 @@ body:has(#pg-mundo:not([hidden])) #toast{display:none}
  <div class="soon"><strong>Roleta Premium — teste</strong>Saldo, custo e prêmios são de demonstração: nada é cobrado nem entregue ao inventário. Prêmios, chances e custo reais precisam vir do servidor.</div>
  <iframe src="loteria/index.html" title="Roleta Premium" loading="lazy" style="width:100%;height:min(1150px,175vh);border:0;border-radius:12px;background:#100c1b;margin-top:10px"></iframe>
 </div>
+<section class="page" id="pg-natal" hidden aria-label="Natal &amp; Ano Novo"></section>
 <section class="page" id="pg-mundo" hidden aria-label="Planetas">
  <svg class="msky" id="mSky" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
  <div class="mportal" id="mPortal" aria-hidden="true"></div>
@@ -1076,7 +1079,6 @@ function fixaRolagem(fn){const se=document.scrollingElement||document.documentEl
 // o menu de peças vai até a borda direita da tela (só na largura; a altura não muda)
 function v4Sangria(){const el=$('v3skins'),mn=el&&el.querySelector('.v4menu');if(!mn)return;mn.style.marginRight='';const r=el.getBoundingClientRect();if(!r.width)return;const g=Math.max(0,Math.floor(document.documentElement.clientWidth-r.right));mn.style.marginRight=g?-g+'px':'';mn.classList.toggle('v4menu-borda',g>0)}
 addEventListener('resize',v4Sangria);
-$('drNatal').addEventListener('click',()=>toast('Natal & Ano Novo: em breve!')); // destino ainda não definido pelo proprietário
 // cabeça: cabelo e chapéu/gorro não vão juntos; o que saiu fica guardado e volta quando o outro é tirado
 const V4CAB=['cabelo','chapeu'];let V4GUARDA=null;
 $('v3skins').addEventListener('click',e=>{const sk=e.target.closest('[data-v4skin]');if(sk){const id=sk.dataset.v4skin;V4ABERTO=V4ABERTO===id?null:id;fixaRolagem(renderV4);const f=V4ABERTO?$('v3skins').querySelector('.v4menu-x'):[...$('v3skins').querySelectorAll('[data-v4skin]')].find(x=>x.dataset.v4skin===id);if(f)f.focus({preventScroll:true});return}
@@ -1176,13 +1178,19 @@ document.addEventListener('visibilitychange',()=>{if(!actx)return;if(document.hi
 mApply();
 // ---------- navegação: Menu, Roupas (Armário), Loteria, VAULT
 let page='mundo',ULTIMA='';
+// Natal & Ano Novo: a tela monta ao entrar e limpa (timer, cliques) ao sair; dados só do servidor
+let natalFim=null,natalVez=0;
+function natalTela(on){if(!on){if(natalFim){natalFim();natalFim=null}natalVez++;return}if(natalFim)return;const vez=++natalVez;
+ import('./eventos/natal_ano_novo/evento.mjs').then(m=>{if(vez!==natalVez||page!=='natal')return;const N=window.LUMI_NATAL;
+  natalFim=m.mountNatal($('pg-natal'),{getState:()=>N?N.estado():Promise.reject(new Error('Servidor indisponível.')),claim:t=>N?N.pegar(t):Promise.reject(new Error('Servidor indisponível.')),onBack:()=>go('mundo')})})
+ .catch(()=>{$('pg-natal').textContent='Não foi possível abrir o evento.'})}
 function go(p,push=true){
  menu(false);let alvo=null;if(typeof p==='string'&&p.startsWith('perfil/')){alvo=decodeURIComponent(p.slice(7)).replace(/^@/,'').toLowerCase()||null;p='perfil'}
  if(p==='vault'){page='vault';ULTIMA='vault';openVault();markNav();return}
- trying=null;$('vault').hidden=true;page=['menu','loteria','roupas','perfil'].includes(p)?p:'mundo';
+ trying=null;$('vault').hidden=true;page=['menu','loteria','roupas','perfil','natal'].includes(p)?p:'mundo';natalTela(page==='natal');
  if(page==='perfil')perfil(alvo);
  if(page!=='mundo')ULTIMA=page==='perfil'&&alvo?'perfil/'+alvo:page;
- for(const id of ['menu','roupas','loteria','mundo','perfil'])$('pg-'+id).hidden=id!==page;
+ for(const id of ['menu','roupas','loteria','mundo','perfil','natal'])$('pg-'+id).hidden=id!==page;
  const h=page==='mundo'?'':'#'+page+(page==='perfil'&&alvo?'/'+encodeURIComponent(alvo):'');
  if(window.MUNDO)MUNDO.show(page==='mundo');
  if(push&&location.hash!==h)history.replaceState(null,'',h||location.pathname+location.search);

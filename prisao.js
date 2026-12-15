@@ -300,6 +300,11 @@
   // balada coletiva: estado público por planeta; ligar/desligar só dono ou DJ (o servidor confere)
   // multiplayer: cliente do Supabase (canais de presença) e visual do corpo novo salvo na conta
   window.LUMI_SB = () => (sb && eu ? sb : null);
+  // evento Natal & Ano Novo: estado e resgate decididos no servidor (data em America/Sao_Paulo)
+  window.LUMI_NATAL = {
+    estado: () => { if (!sb || !eu) return Promise.reject(new Error('Entre na sua conta para participar do evento.')); return rpc('lumi_natal_estado'); },
+    pegar: t => { if (!sb || !eu) return Promise.reject(new Error('Entre na sua conta para pegar os sininhos.')); return rpc('lumi_natal_pegar', { p_trilha: t }); },
+  };
   window.LUMI_CHAT = {
     enviar: (p, t) => rpc('lumi_chat_enviar', { p_planeta: p, p_texto: t }),
     recentes: p => rpc('lumi_chat_recentes', { p_planeta: p }),
