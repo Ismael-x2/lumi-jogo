@@ -912,11 +912,11 @@ const v4Estado=(id,s=V4S)=>({baseId:'base_aprovada_v2',pose:v3Pose(id),equipped:
 // camada: do atlas sem perda (recortada e devolvida à posição original) ou arquivo inteiro
 // recorte por clipPath (svg aninhado herdaria o CSS de tamanho das telas); ids únicos por camada desenhada
 let V4CLIP=0;
-function v4Camada(f){const L=L4(),a=L&&L.atlas[f];if(!a)return `<image href="${V4_ARQ[f]||'vestuario_v4/'+f}" x="0" y="0" width="1128" height="1394"/>`;
+function v4Camada(f){const L=L4(),a=L&&L.atlas[f];if(!a)return `<image href="${V4_ARQ[f]||'vestuario_v4/'+f+(L&&L.versao?'?v='+L.versao:'')}" x="0" y="0" width="1128" height="1394"/>`;
  const [W,H]=L.atlasSize[a.a],id='v4c'+(++V4CLIP);
- return `<clipPath id="${id}"><rect x="${a.dx}" y="${a.dy}" width="${a.w}" height="${a.h}"/></clipPath><image href="vestuario_v4/atlas_${a.a}.png" x="${a.dx-a.sx}" y="${a.dy-a.sy}" width="${W}" height="${H}" clip-path="url(#${id})"/>`}
+ return `<clipPath id="${id}"><rect x="${a.dx}" y="${a.dy}" width="${a.w}" height="${a.h}"/></clipPath><image href="vestuario_v4/atlas_${a.a}.png${L.versao?'?v='+L.versao:''}" x="${a.dx-a.sx}" y="${a.dy-a.sy}" width="${W}" height="${H}" clip-path="url(#${id})"/>`}
 function v4Miniatura(f){const L=L4(),a=L&&L.atlas[f];const W=a?a.W:1128,H=a?a.H:1394;
- return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${a?v4Camada(f):`<image href="${V4_ARQ[f]||'vestuario_v4/'+f}" x="0" y="0" width="${W}" height="${H}"/>`}</svg>`}
+ return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${a?v4Camada(f):`<image href="${V4_ARQ[f]||'vestuario_v4/'+f+(L&&L.versao?'?v='+L.versao:'')}" x="0" y="0" width="${W}" height="${H}"/>`}</svg>`}
 function v4Svg(id){const L=L4();if(!L||v4Vazio(V4S)||!v4Itens().length)return null;
  try{return L.V.renderPlan(v4Estado(id),L.cat,v4Posse(),v4Opts()).layers.map(l=>v4Camada(l.file)).join('')}catch(e){console.warn('[vestuário v4]',e.message);return null}}
 addEventListener('lumi-vestuario-v4',()=>{try{const L=L4();if(!v4Itens().length)V4S=null; // sem peças no catálogo: nem o conjunto antigo salvo aparece
@@ -1383,11 +1383,11 @@ load().then(()=>{
 <script src="boneco_neve.js"></script>
 <script type="module">
 // vestiário V4.1 por membros e poses: resolvedor, catálogo (8 peças + conjunto legado) e atlas sem perda
-import cfg from './vestuario_v4/config.mjs';
-import catalogo from './vestuario_v4/catalogo.mjs';
-import * as V from './vestuario_v4/vestuario.mjs';
-import atlas, {atlasSize} from './vestuario_v4/atlas.mjs';
-try{window.LumiVestuarioV4={cfg,V,cat:V.indexCatalog(catalogo),atlas,atlasSize};dispatchEvent(new Event('lumi-vestuario-v4'))}catch(e){console.error('[vestuário v4] catálogo inválido:',e.message)}
+import cfg from './vestuario_v4/config.mjs?v=ca980c3696';
+import catalogo from './vestuario_v4/catalogo.mjs?v=ca980c3696';
+import * as V from './vestuario_v4/vestuario.mjs?v=ca980c3696';
+import atlas, {atlasSize} from './vestuario_v4/atlas.mjs?v=ca980c3696';
+try{window.LumiVestuarioV4={cfg,V,cat:V.indexCatalog(catalogo),atlas,atlasSize,versao:'ca980c3696'};dispatchEvent(new Event('lumi-vestuario-v4'))}catch(e){console.error('[vestuário v4] catálogo inválido:',e.message)}
 </script>
 <script src="emojis.js"></script>
 <script src="mundo.js"></script>
