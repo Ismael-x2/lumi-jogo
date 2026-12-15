@@ -995,9 +995,11 @@ let V4ABERTO=null; // skin com o menu de roupas aberto
 function renderV4(){const el=$('v3skins');if(!el)return;const L=L4(),its=v4Itens();if(!L||!its.length){el.innerHTML='';el.hidden=true;return}
  const sc=(el.querySelector('.v4menu-fila')||{}).scrollLeft||0,st0=V4S||{equipped:{}},eq=st0.equipped||{},LS=L.cfg.legacySet.id,ehG=i=>i.id.startsWith('item_guardiao_azul_');
  const grupos=[{id:LS,nome:'Guardião Azul',thumb:L.cfg.legacySet.thumbnail,set:true,its:its.filter(ehG)}];
- const ehN=i=>i.id.startsWith('item_natal_'),natal=its.filter(ehN); // coleção Guardião de Natal (peças avulsas, sem conjunto legado)
- if(natal.length)grupos.push({id:'natal',nome:'Guardião de Natal',thumb:'natal/miniatura_conjunto.png',skin:true,its:natal}); // miniatura: as 9 peças montadas no corpo base (pose neutra)
- const resto=its.filter(i=>!ehG(i)&&!ehN(i));if(resto.length)grupos.push({id:'outras',nome:'Outras peças',thumb:resto[0].thumbnail,its:resto});
+ // skins de peças avulsas: card com a MINIATURA DA SKIN COMPLETA (regra do proprietário). Skin nova = uma linha aqui
+ // + miniatura gerada das camadas reais com: python3 tools/miniatura_skin.py <prefixo> vestuario_v4/<pasta>/miniatura_conjunto.png
+ const COLECOES=[{pre:'item_natal_',id:'natal',nome:'Guardião de Natal',thumb:'natal/miniatura_conjunto.png'}];
+ for(const c of COLECOES){const p=its.filter(i=>i.id.startsWith(c.pre));if(p.length)grupos.push({id:c.id,nome:c.nome,thumb:c.thumb,skin:true,its:p})}
+ const ehN=i=>COLECOES.some(c=>i.id.startsWith(c.pre)),resto=its.filter(i=>!ehG(i)&&!ehN(i));if(resto.length)grupos.push({id:'outras',nome:'Outras peças',thumb:resto[0].thumbnail,its:resto});
  const SL={chapeu:'Chapéu',oculos:'Óculos',mascara:'Máscara',corrente:'Corrente',casaco:'Casaco',camisa:'Camisa',calcas:'Calça',sapatos:'Calçado',cabelo:'Cabelo',rosto:'Rosto',costas:'Costas',acessorios:'Acessório'};
  const peca=i=>`<button class="v3skin" aria-pressed="${eq[i.slot]===i.id}" data-v4item="${esc(i.id)}">${v4Miniatura(i.thumbnail)}<span>${esc(i.name)}<small>${SL[i.slot]||''}</small></span></button>`;
  const ab=grupos.find(g=>g.id===V4ABERTO);
