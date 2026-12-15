@@ -1,2 +1,4 @@
-80 referências PNG de roupas verificadas: dimensões, RGBA e transparência. Quatro bases idênticas byte a byte ao pacote V4.1. Prévia de 24 montagens revisada visualmente em escala reduzida. Ajustes por posicionamento e recorte; as variantes de bolsos da jaqueta representam mãos nos bolsos do casaco e não garantem coincidência anatômica perfeita com a base. Não houve teste no game nem atualização das variantes de dança.
-Testes Node: OK
+1024 estados (256 combinações × 4 poses), 4096 trocas de pose, remoções, propriedade e fixture de outra coleção: passaram em Node. Montagens de 7 seleções × 4 poses conferidas em prévia estática. Camiseta corrigida nas axilas por ajuste do tecido original. Nenhum teste no servidor real do game. A fixture usa a mesma arte com outros IDs; não comprova encaixe de roupas futuras. Dança anterior não atualizada.
+
+
+Correção V4.3: o pescoço/peito visível da jaqueta foi incorporado diretamente em tronco.png da jaqueta nas 4 poses, para evitar sumiço do pescoço quando a máscara não estiver equipada ou quando o motor ignorar a peça auxiliar pele_abertura.
