@@ -996,12 +996,12 @@ function renderV4(){const el=$('v3skins');if(!el)return;const L=L4(),its=v4Itens
  const sc=(el.querySelector('.v4menu-fila')||{}).scrollLeft||0,st0=V4S||{equipped:{}},eq=st0.equipped||{},LS=L.cfg.legacySet.id,ehG=i=>i.id.startsWith('item_guardiao_azul_');
  const grupos=[{id:LS,nome:'Guardião Azul',thumb:L.cfg.legacySet.thumbnail,set:true,its:its.filter(ehG)}];
  const ehN=i=>i.id.startsWith('item_natal_'),natal=its.filter(ehN); // coleção Guardião de Natal (peças avulsas, sem conjunto legado)
- if(natal.length)grupos.push({id:'natal',nome:'Guardião de Natal',thumb:(natal.find(i=>i.slot==='casaco')||natal[0]).thumbnail,its:natal});
+ if(natal.length)grupos.push({id:'natal',nome:'Guardião de Natal',thumb:'natal/miniatura_conjunto.png',skin:true,its:natal}); // miniatura: as 9 peças montadas no corpo base (pose neutra)
  const resto=its.filter(i=>!ehG(i)&&!ehN(i));if(resto.length)grupos.push({id:'outras',nome:'Outras peças',thumb:resto[0].thumbnail,its:resto});
  const SL={chapeu:'Chapéu',oculos:'Óculos',mascara:'Máscara',corrente:'Corrente',casaco:'Casaco',camisa:'Camisa',calcas:'Calça',sapatos:'Calçado',cabelo:'Cabelo',rosto:'Rosto',costas:'Costas',acessorios:'Acessório'};
  const peca=i=>`<button class="v3skin" aria-pressed="${eq[i.slot]===i.id}" data-v4item="${esc(i.id)}">${v4Miniatura(i.thumbnail)}<span>${esc(i.name)}<small>${SL[i.slot]||''}</small></span></button>`;
  const ab=grupos.find(g=>g.id===V4ABERTO);
- el.innerHTML=grupos.map(g=>g===ab?`<div class="v4menu" role="group" aria-label="Roupas de ${esc(ab.nome)}"><div class="v4menu-h"><span>${esc(ab.nome)}</span><button class="v4menu-x" data-v4skin="${esc(ab.id)}" aria-label="Fechar roupas de ${esc(ab.nome)}">×</button></div><div class="v4menu-fila">${ab.its.map(peca).join('')}</div></div>`:`<button class="v3skin v4grupo" aria-pressed="${(g.set&&st0.setId===g.id)||g.its.some(i=>eq[i.slot]===i.id)}" aria-expanded="${g===ab}" data-v4skin="${esc(g.id)}">${v4Miniatura(g.thumb)}<span>${esc(g.nome)}<small>${g.set?'Skin':'Peças'}</small></span></button>`).join('');
+ el.innerHTML=grupos.map(g=>g===ab?`<div class="v4menu" role="group" aria-label="Roupas de ${esc(ab.nome)}"><div class="v4menu-h"><span>${esc(ab.nome)}</span><button class="v4menu-x" data-v4skin="${esc(ab.id)}" aria-label="Fechar roupas de ${esc(ab.nome)}">×</button></div><div class="v4menu-fila">${ab.its.map(peca).join('')}</div></div>`:`<button class="v3skin v4grupo" aria-pressed="${(g.set&&st0.setId===g.id)||g.its.some(i=>eq[i.slot]===i.id)}" aria-expanded="${g===ab}" data-v4skin="${esc(g.id)}">${v4Miniatura(g.thumb)}<span>${esc(g.nome)}<small>${g.set||g.skin?'Skin':'Peças'}</small></span></button>`).join('');
  el.hidden=false;const m=el.querySelector('.v4menu-fila');if(m){m.scrollLeft=sc; // o menu começa na coluna onde estava o botão da skin (que some enquanto ele está aberto)
   const cols=getComputedStyle(el).gridTemplateColumns.split(' ').filter(Boolean).length||1,c=grupos.indexOf(ab)%cols;el.querySelector('.v4menu').style.gridColumn=cols-c>=2?`${c+1} / -1`:'1 / -1';v4Sangria()}}
 function renderV4Antigo(){const el=$('v3skins');if(!el)return;const L=L4(),its=v4Itens();if(!L||!its.length){el.innerHTML='';el.hidden=true;return}
@@ -1396,11 +1396,11 @@ load().then(()=>{
 <script src="boneco_neve.js"></script>
 <script type="module">
 // vestiário V4.1 por membros e poses: resolvedor, catálogo (8 peças + conjunto legado) e atlas sem perda
-import cfg from './vestuario_v4/config.mjs?v=8eb15c6bea';
-import catalogo from './vestuario_v4/catalogo.mjs?v=8eb15c6bea';
-import * as V from './vestuario_v4/vestuario.mjs?v=8eb15c6bea';
-import atlas, {atlasSize} from './vestuario_v4/atlas.mjs?v=8eb15c6bea';
-try{window.LumiVestuarioV4={cfg,V,cat:V.indexCatalog(catalogo),atlas,atlasSize,versao:'8eb15c6bea'};dispatchEvent(new Event('lumi-vestuario-v4'))}catch(e){console.error('[vestuário v4] catálogo inválido:',e.message)}
+import cfg from './vestuario_v4/config.mjs?v=166b36a072';
+import catalogo from './vestuario_v4/catalogo.mjs?v=166b36a072';
+import * as V from './vestuario_v4/vestuario.mjs?v=166b36a072';
+import atlas, {atlasSize} from './vestuario_v4/atlas.mjs?v=166b36a072';
+try{window.LumiVestuarioV4={cfg,V,cat:V.indexCatalog(catalogo),atlas,atlasSize,versao:'166b36a072'};dispatchEvent(new Event('lumi-vestuario-v4'))}catch(e){console.error('[vestuário v4] catálogo inválido:',e.message)}
 </script>
 <script src="emojis.js"></script>
 <script src="mundo.js"></script>
