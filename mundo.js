@@ -727,6 +727,7 @@
   // ao abrir a tela: na primeira vez o personagem nasce; depois só redesenha com o visual salvo
   // card de lançamento do Pato Juliette removido em 14/12/2026 junto com as skins antigas
   window.MUNDO = {
+    heroi() { if (!busy) heroi(); }, // redesenha o personagem com a aparência salva
     show(on) {
       if (!on) { fecharLista(); abrirChat(false); return; }
       requestAnimationFrame(() => {

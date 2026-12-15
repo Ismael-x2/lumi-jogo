@@ -16,9 +16,10 @@
   function minhaPos() { const M = window.MUNDO; if (!M) return null; const [wx, my] = M.pos, [W, H] = tela(); return { x: wx / W, y: my / H }; }
   function meuPalco() { const C = window.LumiCenarioBalada, d = window.LUMI_DANCA && LUMI_DANCA._estado().est; return !!(C && d && d.sou_dj && C.presencaDJ().palco && window.MUNDO && MUNDO.planeta === 'balada'); }
   function visualAtual() {
-    const ids = window.__arm && __arm.danca ? __arm.danca() : null; let pose = 'neutra';
-    try { pose = (JSON.parse(localStorage.getItem('armario-aparencia-salva') || '{}').basePose) || 'neutra'; } catch (e) {}
-    return { itens: ids || [], pose };
+    let sv = {}; try { sv = JSON.parse(localStorage.getItem('armario-aparencia-salva') || '{}') || {}; } catch (e) {}
+    if (sv.preset && window.__arm && __arm.preset && __arm.preset(sv.preset)) return { itens: [], pose: 'neutra', preset: sv.preset }; // visual inicial inteiro
+    const ids = window.__arm && __arm.danca ? __arm.danca() : null;
+    return { itens: ids || [], pose: sv.basePose || 'neutra' };
   }
 
   // ---------- meu estado no canal
@@ -33,7 +34,14 @@
   addEventListener('lumi-mover', e => { const [W, H] = tela(); const d = e.detail; enviar({ x: +(d.x / W).toFixed(4), y: +(d.y / H).toFixed(4), dur: Math.round(d.dur), alt: Math.round(d.alt / H * 1000) / 1000, pulo: Date.now() }); });
   async function salvarVisual() {
     if (!window.LUMI_VISUAL || !window.LUMI_SB || !LUMI_SB()) return;
-    try { const r = await LUMI_VISUAL.salvar(visualAtual()); versaoVisual = r.em_ms || Date.now(); if (eu) perfis.delete(eu); enviar(); } catch (e) { console.warn('[multiplayer] visual', e.message); }
+    try {
+      const r = await LUMI_VISUAL.salvar(visualAtual()); versaoVisual = r.em_ms || Date.now(); if (eu) perfis.delete(eu); enviar();
+      // outro aparelho sem aparência salva: adota o visual inicial que o servidor guarda (corpo feminino nunca vira o masculino)
+      const v = r.visual; let sv = null; try { sv = JSON.parse(localStorage.getItem('armario-aparencia-salva') || 'null'); } catch (e) {}
+      if (v && v.preset && window.__arm && __arm.preset && __arm.preset(v.preset) && (!sv || sv.preset !== v.preset) && (!sv || !sv.v4 && !(sv.worn || []).length)) {
+        __arm.salvarLookInicial(v); if (window.MUNDO && MUNDO.heroi) MUNDO.heroi();
+      }
+    } catch (e) { console.warn('[multiplayer] visual', e.message); }
   }
 
   // ---------- entrar / sair do canal do planeta

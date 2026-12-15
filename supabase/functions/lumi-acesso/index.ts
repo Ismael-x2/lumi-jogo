@@ -1,5 +1,5 @@
 // lumi-acesso — entrada sem senha do Lumi.
-// criar     {genero, visual, usuario?} → cria o personagem; código na tela (ou por SMS se vier celular e o Twilio estiver ligado)
+// criar     {genero, starterPresetId (ou visual), usuario?} → cria o personagem; código na tela (ou por SMS se vier celular e o Twilio estiver ligado)
 // entrar    {codigo}                  → devolve token_hash para o app abrir a sessão (verifyOtp)
 // recuperar {telefone}                → novo código por SMS (só para celular já confirmado); resposta sempre igual
 // vincular  {telefone} + JWT          → conta antiga (e-mail) ganha código e celular
@@ -76,7 +76,7 @@ function visualLimpo(v: any) {
   return { itens, pose };
 }
 
-// criar {genero, visual, usuario?, nome?, telefone?}: o @usuário é opcional (dá para pular); sem celular o código aparece na tela
+// criar {genero, starterPresetId | visual, usuario?, nome?, telefone?}: o @usuário é opcional (dá para pular); sem celular o código aparece na tela
 async function criar(b: any, ip: string) {
   const genero = b.genero === 'feminino' ? 'feminino' : b.genero === 'masculino' ? 'masculino' : null;
   if (!genero) throw new Error('Escolha o sexo do personagem.');
@@ -85,8 +85,19 @@ async function criar(b: any, ip: string) {
   if (usuario) { const { data: x } = await db.from('lumi_jogadores').select('user_id').ilike('usuario', usuario).maybeSingle(); if (x) throw new Error(`O @${usuario} já é de outro jogador. Escolha outro ou pule.`); }
   let nome = String(b.nome ?? '').trim().replace(/\s+/g, ' ') || usuario || 'Jogador' + Math.floor(1000 + Math.random() * 9000);
   if (nome.length > 24 || /[<>]/.test(nome)) throw new Error('O nome precisa ter de 1 a 24 letras.');
-  const visual = b.visual ? visualLimpo(b.visual) : null;
-  if (b.visual && !visual) throw new Error('Visual inválido.');
+  // visual inicial gratuito (pacote criacao_personagem_20_skins_v1): o ID é conferido no banco e precisa ser do mesmo sexo
+  let visual: any = null, baseId: string | null = null, presetId: string | null = null;
+  if (b.starterPresetId !== undefined && b.starterPresetId !== null) {
+    const id = String(b.starterPresetId);
+    if (!/^inicial_(masculino|feminino)_[0-9]{2}$/.test(id)) throw new Error('Visual inicial inválido.');
+    const { data: pr } = await db.from('lumi_presets_iniciais').select('id, genero, base_id, ativo').eq('id', id).maybeSingle();
+    if (!pr || !pr.ativo || pr.genero !== genero) throw new Error('Visual inicial inválido.');
+    presetId = pr.id; baseId = pr.base_id; visual = { itens: [], pose: 'neutra', preset: pr.id };
+  } else {
+    if (genero === 'feminino') throw new Error('Escolha um visual para o personagem.'); // nunca cai no corpo masculino
+    visual = b.visual ? visualLimpo(b.visual) : null;
+    if (b.visual && !visual) throw new Error('Visual inválido.');
+  }
   const tel = b.telefone ? normTel(b.telefone) : null;
   if (await contar('criar', 'ip', ip, atras(36e5)) >= 5) throw new Error('Muitos personagens criados daqui. Tente mais tarde.');
   if (tel) { const { data: ja } = await db.from('lumi_acesso').select('user_id').eq('telefone', tel).maybeSingle(); if (ja) throw new Error('Este celular já tem um personagem. Toque em "Perdi meu código".'); }
@@ -99,7 +110,7 @@ async function criar(b: any, ip: string) {
   const uid = u.user.id;
   try {
     if (!usuario) { usuario = userSlug(nome); for (let i = 0; i < 5; i++) { const { data: x } = await db.from('lumi_jogadores').select('user_id').ilike('usuario', usuario).maybeSingle(); if (!x) break; usuario = userSlug(nome); } }
-    const { error: e1 } = await db.from('lumi_jogadores').insert({ user_id: uid, nome, genero, usuario, visual_v4: visual, visual_v4_em: visual ? new Date().toISOString() : null }); if (e1) throw e1;
+    const { error: e1 } = await db.from('lumi_jogadores').insert({ user_id: uid, nome, genero, usuario, base_id: baseId, starter_preset_id: presetId, visual_v4: visual, visual_v4_em: visual ? new Date().toISOString() : null }); if (e1) throw e1;
     const { error: e2 } = await db.from('lumi_acesso').insert({ user_id: uid, telefone: tel, codigo_hash: await hmac(codigo), codigo_via: via }); if (e2) throw e2;
     if (via === 'sms') await enviarSms(tel!, codigo, ip);
   } catch (e) {

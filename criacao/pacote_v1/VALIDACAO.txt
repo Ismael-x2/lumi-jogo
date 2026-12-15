@@ -1,0 +1,1 @@
+20 presets PNG RGBA conferidos: dimensões, transparência, linha dos pés, miniaturas e IDs. 5 PNGs de base conferidos. Teste Node: 20 seleções e rejeição de ID incompatível aprovados. Sem teste dentro do game.

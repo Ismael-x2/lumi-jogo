@@ -23,6 +23,7 @@
 .en-car::-webkit-scrollbar{display:none}
 .en-look{flex:0 0 min(48vw,230px);scroll-snap-align:center;aspect-ratio:3/4.1;border-radius:28px;border:3px solid transparent;display:grid;place-items:center;padding:6px;transition:transform .3s,opacity .3s,border-color .3s,background .3s;opacity:.38;transform:scale(.84);cursor:pointer;background:transparent}
 .en-look svg{width:100%;height:100%;pointer-events:none}
+.en-nome{margin:6px 0 0;text-align:center;font:700 17px Rubik,system-ui;color:#f3e9ff;min-height:22px}
 .en-look.on{opacity:1;transform:scale(1);border-color:#c28bff;background:linear-gradient(180deg,#7d4dff30,#ff6ad520);box-shadow:0 0 30px #a65cff55,inset 0 0 20px #ffffff10}
 .en-dica{text-align:center;color:#ffffff70;font-size:clamp(15px,4.4vw,18px);margin:14px 0 6px}
 .en-nota{text-align:center;color:#ffd78a;font-size:13px;min-height:1.2em;margin:0 0 8px}
@@ -83,19 +84,21 @@
 
   // ---------- carrossel de visuais (deslizar para os lados; o do meio é o escolhido)
   function montarLooks() {
-    looks = (window.__arm && __arm.looksIniciais ? __arm.looksIniciais() : []).map(l => ({ ...l, svg: l.svg.replace('viewBox="0 0 1128 1394"', 'viewBox="250 90 630 1310"') }));
+    looks = (window.__arm && __arm.looksIniciais ? __arm.looksIniciais(estado.genero) : []).map(l => ({ ...l, svg: l.svg.replace('viewBox="0 0 1128 1394"', l.visual && l.visual.preset ? 'viewBox="180 18 770 1384"' : 'viewBox="250 90 630 1310"') })); // visuais inteiros: enquadra cabelo e braços de todos
     const car = $('.en-car');
     car.innerHTML = looks.map((l, i) => `<button type="button" class="en-look" data-i="${i}" aria-label="Visual ${i + 1}: ${l.nome.replace(/"/g, '')}">${l.svg}</button>`).join('');
     if (!looks.length) car.innerHTML = '<p class="en-dica">Carregando visuais…</p>';
     estado.look = Math.min(estado.look, Math.max(0, looks.length - 1));
     marcar();
   }
-  function marcar() { el.querySelectorAll('.en-look').forEach((b, i) => { b.classList.toggle('on', i === estado.look); b.setAttribute('aria-pressed', String(i === estado.look)); }); }
+  function marcar() { el.querySelectorAll('.en-look').forEach((b, i) => { b.classList.toggle('on', i === estado.look); b.setAttribute('aria-pressed', String(i === estado.look)); }); const n = $('#enNome'); if (n) n.textContent = looks[estado.look] ? looks[estado.look].nome : ''; }
   function irLook(i, suave = true) { const b = el.querySelectorAll('.en-look')[i]; if (!b) return; const car = $('.en-car'); car.scrollTo({ left: b.offsetLeft - (car.clientWidth - b.clientWidth) / 2, behavior: suave ? 'smooth' : 'auto' }); estado.look = i; marcar(); }
   function noCentro() { const car = $('.en-car'), c = car.scrollLeft + car.clientWidth / 2; let m = 0, d = 1e9; el.querySelectorAll('.en-look').forEach((b, i) => { const x = Math.abs(b.offsetLeft + b.clientWidth / 2 - c); if (x < d) { d = x; m = i; } }); if (m !== estado.look) { estado.look = m; marcar(); } }
   function sexo(g) {
     estado.genero = g; el.querySelectorAll('[data-sexo]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.sexo === g)));
-    $('#enNota').textContent = g === 'feminino' ? 'Visuais femininos chegam em breve. Por enquanto, escolha um destes.' : '';
+    // só os 10 visuais gratuitos do sexo escolhido; volta para o primeiro e centraliza
+    if (el.querySelector('.en-car')) { estado.look = 0; montarLooks(); requestAnimationFrame(() => irLook(0, false)); }
+    $('#enNota').textContent = '';
   }
 
   async function entrarCom(codigo, btn, err) {
@@ -116,7 +119,7 @@
  <section class="en-passo" data-p="p1"><div class="en-topo">Passo 1 de 2</div><div class="en-barras" aria-hidden="true"><i class="on"></i><i></i></div>
   <h1>Selecione o seu sexo</h1><p class="en-sub">Você pode alterar a sua aparência quando desejar</p>
   <div class="en-sexo" role="radiogroup" aria-label="Sexo"><button type="button" role="radio" data-sexo="feminino" aria-checked="false">Feminino</button><button type="button" role="radio" data-sexo="masculino" aria-checked="true">Masculino</button></div>
-  <div class="en-car" aria-label="Visuais"></div>
+  <div class="en-car" aria-label="Visuais"></div><p class="en-nome" id="enNome" aria-live="polite"></p>
   <p class="en-dica">Deslize para a direita e para a esquerda</p><p class="en-nota" id="enNota"></p>
   <button class="en-btn" id="enProx">Próxima</button><button type="button" class="en-link" data-ir="contas">Minhas contas</button></section>
  <section class="en-passo" data-p="p2"><div class="en-topo">Passo 2 de 2</div><div class="en-barras" aria-hidden="true"><i class="on"></i><i class="on"></i></div>
@@ -167,7 +170,8 @@
       if (u && !/^[a-z0-9_.]{3,24}$/.test(u)) { err.textContent = 'Use de 3 a 24 letras, números, _ ou ponto (sem espaço).'; return; }
       const look = looks[estado.look]; btn.disabled = true; err.textContent = '';
       try {
-        const d = await api({ acao: 'criar', genero: estado.genero, usuario: u || undefined, visual: look ? look.visual : null });
+        const pre = look && look.visual && look.visual.preset;
+        const d = await api({ acao: 'criar', genero: estado.genero, usuario: u || undefined, ...(pre ? { starterPresetId: pre } : { visual: look ? look.visual : null }) });
         if (look && window.__arm && __arm.salvarLookInicial) __arm.salvarLookInicial(look.visual); // nasce com o visual escolhido
         try { const p = JSON.parse(localStorage.getItem('lumi.perfil.v1') || '{}'); localStorage.setItem('lumi.perfil.v1', JSON.stringify({ ...p, nome: d.nome, user: d.usuario })); } catch (x) {}
         $('#enHeroi').innerHTML = look ? look.svg : '';

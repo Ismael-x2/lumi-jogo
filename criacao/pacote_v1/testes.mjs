@@ -1,0 +1,2 @@
+import assert from 'node:assert/strict';import {obterIniciais,selecionarInicial} from './seletor.mjs';import {catalogo} from './catalogo_iniciais.mjs';
+assert.equal(new Set(catalogo.presets.map(p=>p.id)).size,20);for(const g of ['masculino','feminino']){assert.equal(obterIniciais(g).length,10);for(const p of obterIniciais(g)){assert.equal(selecionarInicial(g,p.id).starterPresetId,p.id);assert.equal(p.preco,0)}}assert.throws(()=>selecionarInicial('feminino','inicial_masculino_01'));console.log('20 seleções e rejeição de ID incompatível: OK');

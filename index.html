@@ -478,6 +478,7 @@ body:has(#pg-mundo:not([hidden])) #toast{display:none}
 </style>
 
 <link rel="stylesheet" href="eventos/natal_ano_novo/evento.css">
+<script src="criacao/presets.js"></script>
 </head>
 <body>
 <div class="edge" id="edge" aria-hidden="true"></div>
@@ -801,6 +802,7 @@ function save(){if(worn.size&&!v4Vazio(V4S)){V4S=null;renderV4()}updateSaveBtn()
 const lookKey=()=>JSON.stringify({v4:worn.size?null:V4S,b:BPOSE,w:[...worn].sort(),p:Object.fromEntries([...worn].filter(id=>BY[id].poseOptions).map(id=>[id,poseOf(BY[id])]))});
 let savedKey=null;
 function saveLook(){
+ if(corpoFeminino()){toast('As roupas do Armário ainda não servem no corpo feminino. Seu visual inicial continua.');return}
  const data={worn:[...worn],variants:VSEL,poses:POSE,basePose:BPOSE,v4:worn.size||v4Vazio(V4S)?null:V4S,savedAt:new Date().toISOString()};
  try{localStorage.setItem('armario-aparencia-salva',JSON.stringify(data));SAVED=data;savedKey=lookKey();if(window.LUMI_MP)LUMI_MP.salvarVisual();toast('Aparência salva. Você vai nascer com esse visual.')}
  catch(e){toast('Não deu para salvar neste navegador.')}
@@ -1350,36 +1352,56 @@ $('vreel').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefa
 $('vtry').onclick=()=>{if(trying){trying=null;renderVault();return}
  const col=COLS[vi],n=new Set(worn);for(const id of col.setIds||col.itemIds){const it=BY[id];if(!it)continue;const g=it.variantGroup&&VG[it.variantGroup];equip(n,g?selOf(g):id)}
  trying={set:normalize(n),poses:col.poses};renderVault()};
+// visuais iniciais da criação (criacao/presets.js): PNG inteiro na pose neutra, recortado de um atlas sem perda.
+// Não são roupas modulares: nada da base por baixo, nada do Armário por cima, sem outras poses.
+const PRE=()=>window.LUMI_PRESETS;
+function presetOk(id){const P=PRE();return !!(P&&typeof id==='string'&&Object.prototype.hasOwnProperty.call(P.itens,id))}
+function presetSrc(id){const P=PRE();return `criacao/presets_${P.itens[id].a}.png?v=${P.versao}`}
+function presetDesc(id){const a=PRE().itens[id];return {src:presetSrc(id),box:[a.sx,a.sy,a.w,a.h,a.dx,a.dy]}}
+function presetSvg(id,label){const P=PRE(),a=P.itens[id],[W,H]=P.atlasSize[a.a],c='pre'+(++V4CLIP);
+ return `<svg viewBox="0 0 1128 1394" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(label)}"><ellipse cx="531" cy="1384" rx="250" ry="18" fill="var(--floor)" opacity=".55"/><clipPath id="${c}"><rect x="${a.dx}" y="${a.dy}" width="${a.w}" height="${a.h}"/></clipPath><image href="${presetSrc(id)}" x="${a.dx-a.sx}" y="${a.dy-a.sy}" width="${W}" height="${H}" clip-path="url(#${c})"/></svg>`}
+const savedPreset=()=>SAVED&&presetOk(SAVED.preset)?SAVED.preset:null;
+const corpoFeminino=()=>!!(SAVED&&SAVED.baseId==='base_feminina_v1');
 // tela Planetas: desenha o personagem com a aparência salva (sem visual salvo, o personagem base)
 window.__arm={
  // peças do corpo novo que o seu personagem salvo está usando (para a dança da balada); [] = corpo base
- danca(){const sv=SAVED;if(!sv)return [];if((sv.worn||[]).some(id=>BY[id]))return null; // roupa antiga sem dança: fica parado
+ danca(){const sv=SAVED;if(!sv)return [];if(savedPreset())return null; // visual inicial inteiro: sem quadros de dança, fica parado
+  if((sv.worn||[]).some(id=>BY[id]))return null; // roupa antiga sem dança: fica parado
   const s=sv.v4||(sv.v3Skin?{setId:sv.v3Skin,equipped:{}}:null),L=L4();if(v4Vazio(s))return [];
   if(!L||!v4Itens().length)return [];
   try{L.V.checkState(v4Estado(sv.basePose||BPOSE_NEUTRA,s),L.cat,v4Posse(),v4Opts())}catch(e){return []}
   return s.setId?[s.setId]:Object.values(s.equipped)},
- abrirLoja(skinId){const j=Math.max(0,COLS.findIndex(c=>c.id===skinId));go('roupas');openVault();vgo(j,false);requestAnimationFrame(()=>scrollTo(0,0))},heroi(){const sv=SAVED&&Array.isArray(SAVED.worn)?SAVED:null;
+ abrirLoja(skinId){const j=Math.max(0,COLS.findIndex(c=>c.id===skinId));go('roupas');openVault();vgo(j,false);requestAnimationFrame(()=>scrollTo(0,0))},heroi(){if(savedPreset())return presetSvg(savedPreset(),'Seu personagem');const sv=SAVED&&Array.isArray(SAVED.worn)?SAVED:null;
  const set=sv?normalize(new Set(sv.worn.filter(id=>BY[id]))):new Set();
  const kb=BPOSE,ks=V4S;BPOSE=sv&&BPOSES.some(b=>b.id===sv.basePose)?sv.basePose:BPOSE_NEUTRA;V4S=sv?(sv.v4||(sv.v3Skin?{setId:sv.v3Skin,equipped:{}}:null)):null;try{return withPoses(sv?sv.poses:{},()=>figure(set,'Seu personagem'))}finally{BPOSE=kb;V4S=ks}},
  // visuais do carrossel da criação: só skins completas, na pose do personagem base (neutra); sem skin liberada, o corpo base na mesma pose (Guardião só no ambiente de teste)
- looksIniciais(){const L=L4(),out=[];
+ // visuais iniciais da criação: os 10 gratuitos do sexo escolhido (pacote de 20); sem o pacote, o carrossel antigo
+ preset(id){return presetOk(id)?{id,...PRE().itens[id]}:null},
+ looksIniciais(genero){const P=PRE();
+  if(P){const g=genero==='feminino'?'feminino':'masculino';
+   return Object.entries(P.itens).filter(([,p])=>p.genero===g).map(([id,p])=>({id,nome:p.nome,visual:{itens:[],pose:'neutra',preset:id},svg:presetSvg(id,p.nome)}))}
+  const L=L4(),out=[];
   if(L&&v4Itens().length){const set=L.cfg&&L.cfg.legacySet&&L.cfg.legacySet.id||'skin_guardiao_azul_001';
    try{L.V.checkState(v4Estado(BPOSE_NEUTRA,{setId:set,equipped:{}}),L.cat,v4Posse(),v4Opts());out.push({id:'set:'+BPOSE_NEUTRA,nome:'Guardião Azul',visual:{itens:[set],pose:BPOSE_NEUTRA}})}catch(e){}}
   if(!out.length)out.push({id:'base:'+BPOSE_NEUTRA,nome:'Básico',visual:{itens:[],pose:BPOSE_NEUTRA}});
   return out.map(l=>({...l,svg:this.figuraV4(l.visual,'')}))},
  // o visual escolhido na criação vira a aparência salva (nasce com ele)
- salvarLookInicial(vis){const s=(vis.itens||[]).find(x=>x.startsWith('skin_')),pose=BPOSES.some(b=>b.id===vis.pose)?vis.pose:BPOSE_NEUTRA;
+ salvarLookInicial(vis){
+  if(vis&&presetOk(vis.preset)){const p=PRE().itens[vis.preset];
+   const data={worn:[],variants:{},poses:{},basePose:BPOSE_NEUTRA,v4:null,preset:vis.preset,baseId:p.baseId,savedAt:new Date().toISOString()};
+   try{localStorage.setItem('armario-aparencia-salva',JSON.stringify(data))}catch(e){}SAVED=data;savedKey=null;return}
+  const s=(vis.itens||[]).find(x=>x.startsWith('skin_')),pose=BPOSES.some(b=>b.id===vis.pose)?vis.pose:BPOSE_NEUTRA;
   const data={worn:[],variants:{},poses:{},basePose:pose,v4:(vis.itens||[]).length?(s?{setId:s,equipped:{}}:{setId:null,equipped:Object.fromEntries(vis.itens.map(id=>[(v4Itens().find(i=>i.id===id)||{}).slot,id]).filter(x=>x[0]))}):null,savedAt:new Date().toISOString()};
   try{localStorage.setItem('armario-aparencia-salva',JSON.stringify(data))}catch(e){}SAVED=data;savedKey=null},
  // camadas de um visual para desenhar em canvas (card do perfil): recortes do atlas, arquivos inteiros e recorte por alfa
- camadasDe(vis){const L=L4(),ids=(vis&&Array.isArray(vis.itens)?vis.itens:[]).filter(x=>typeof x==='string');let s=null;
+ camadasDe(vis){if(vis&&presetOk(vis.preset))return [presetDesc(vis.preset)];const L=L4(),ids=(vis&&Array.isArray(vis.itens)?vis.itens:[]).filter(x=>typeof x==='string');let s=null;
   if(L&&v4Itens().length&&ids.length){const set=ids.find(x=>x.startsWith('skin_'));if(set)s={setId:set,equipped:{}};else{s={setId:null,equipped:{}};for(const id of ids){const it=v4Itens().find(i=>i.id===id);if(it)s.equipped[it.slot]=id}}}
   const pose=vis&&BPOSES.some(b=>b.id===vis.pose)?vis.pose:BPOSE_NEUTRA,ver=L&&L.versao?'?v='+L.versao:'';
   const desc=f=>{const a=L&&L.atlas[f];return a?{src:`vestuario_v4/atlas_${a.a}.png${ver}`,box:[a.sx,a.sy,a.w,a.h,a.dx,a.dy]}:{src:V4_ARQ[f]||'vestuario_v4/'+f+ver}};
   let lays=null;if(L&&!v4Vazio(s))try{lays=L.V.renderPlan(v4Estado(pose,s),L.cat,v4Posse(),v4Opts()).layers}catch(e){}
   return lays?lays.map(l=>({...desc(l.file),clip:l.clip?desc(l.clip):null})):bposeCamadas(pose).map(f=>({src:f}))},
  // visual público do DJ (itens do corpo novo + pose, saneados no servidor); combinação inválida cai no corpo base
- figuraV4(vis,nome){const L=L4(),ids=(vis&&Array.isArray(vis.itens)?vis.itens:[]).filter(x=>typeof x==='string');let s=null;
+ figuraV4(vis,nome){if(vis&&presetOk(vis.preset))return presetSvg(vis.preset,'Personagem '+(nome||''));const L=L4(),ids=(vis&&Array.isArray(vis.itens)?vis.itens:[]).filter(x=>typeof x==='string');let s=null;
   if(L&&v4Itens().length&&ids.length){const set=ids.find(x=>x.startsWith('skin_'));if(set)s={setId:set,equipped:{}};else{s={setId:null,equipped:{}};for(const id of ids){const it=v4Itens().find(i=>i.id===id);if(it)s.equipped[it.slot]=id}}}
   const pose=vis&&BPOSES.some(b=>b.id===vis.pose)?vis.pose:BPOSE_NEUTRA,kb=BPOSE,ks=V4S;BPOSE=pose;V4S=s;
   try{if(!v4Vazio(s))try{L.V.checkState(v4Estado(pose,s),L.cat,v4Posse(),v4Opts())}catch(e){V4S=null}return figure(new Set(),'DJ '+(nome||''))}finally{BPOSE=kb;V4S=ks}},

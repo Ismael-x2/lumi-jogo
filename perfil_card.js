@@ -21,6 +21,7 @@
     return c;
   }
   function visualMeu() {
+    try { const sv = JSON.parse(localStorage.getItem('armario-aparencia-salva') || '{}') || {}; if (sv.preset) return { itens: [], pose: 'neutra', preset: sv.preset }; } catch (e) {}
     const ids = window.__arm && __arm.danca ? __arm.danca() : null; if (ids === null) return null; // roupa antiga sem camadas do corpo novo: fica a figura
     let pose; try { pose = JSON.parse(localStorage.getItem('armario-aparencia-salva') || '{}').basePose; } catch (e) {}
     return { itens: ids, pose };
