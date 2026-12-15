@@ -1,7 +1,7 @@
-# Contrato universal de roupas — V4.2
-Base oficial imutável `base_aprovada_v2`; canvas RGBA 1128×1394; origem (0,0); âncora (536,1392). Poses: neutra, duas_maos_bolso, uma_mao_bolso, maos_atras. Um ID de inventário por peça, uma miniatura neutra, variantes por pose. Coleção é agrupamento visual, não restrição de equipagem. Ao trocar pose, preservar todos os itens. Calça, calçado, camiseta e jaqueta independentes. Não bloquear por pocketProfile ou compatibleInnerIds. Perfis de bolso são metadados de encaixe, que devem orientar a arte. Todas as novas roupas devem seguir os contornos e âncoras da V2, incluindo entrada dos bolsos, cintura, tornozelos e mãos. Em uma pose de bolso, a arte deve acomodar a mão conforme a região de encaixe; se a peça nova apresentar colisão, corrigir a variante em vez de impor uma coleção.
-Camadas: inferior 20, pés 30, superior 40–49, cabeça 60, corrente 75, máscara 80, óculos 85, chapéu 95. Camisa sob casaco com substituição superior deve ter withOuterParts (tecido isolado, sem pele/membros duplicados). Não exigir ID específico de camisa. Acessórios são overlays, roupas com pele substituem a região correspondente. Preservar validação de posse e exclusividade por slot, e validar conflitos anatômicos reais. Novas poses exigem variantes das peças que precisarem de novo encaixe; não recriar automaticamente todas as roupas antigas. Não prometer compatibilidade visual de artes futuras não testadas.
-Aprovação: `teste` é ambiente de teste, `approved` com `visualValidation:true` após conferir o jogo. Migração não destrutiva e idempotente no servidor, preservando propriedade e IDs. Ao editar conjunto, passar aos itens individuais pertencentes ao jogador. Não alterar base, inventário, dança V6 ou planetas. O sistema atual é referência de integração e precisa ser aplicado ao código real do jogo.
-
-
-Correção V4.3: o pescoço/peito visível da jaqueta foi incorporado diretamente em tronco.png da jaqueta nas 4 poses, para evitar sumiço do pescoço quando a máscara não estiver equipada ou quando o motor ignorar a peça auxiliar pele_abertura.
+# Contrato universal V5 (compatível com a base V2 / schema 4)
+Canvas 1128×1394, âncora 536,1392, origem 0,0; quatro poses oficiais. IDs/slots originais.
+- Roupas anatômicas substituem superior, inferior ou pés; `integratedParts` ou `parts`, nunca ambos.
+- Casaco com camisa: `withInnerIntegratedParts`/`withInnerParts`, camisa `withOuterParts`, `innerClip` opcional aplicado exclusivamente ao tecido interno. O pescoço está na região superior, não na máscara.
+- Acessórios da cabeça podem ser pré-compostos quando todos os acessórios são conhecidos; para misturas entre coleções, compor uma única cabeça em camadas, mantendo pescoço e torso independentes.
+- Não bloquear por coleção. Não garantir encaixe de arte futura sem teste visual. Validar posse/slot e não desequipar automaticamente ao mudar pose.
+- Dança anterior é backup e não foi atualizada.

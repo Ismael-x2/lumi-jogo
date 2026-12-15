@@ -26,9 +26,35 @@ export function checkState(s,cat,owned,{allowTest=false}={}){
  return true;
 }
 export function change(s,a,cat,owned,opts={}){let n={...s,equipped:{...s.equipped}};if(a.type==='pose')n.pose=normalizePose(a.pose);else if(a.type==='set'){n.setId=a.id||null;n.equipped={};}else if(a.type==='equip'){if(n.setId){n.equipped=Object.fromEntries(Object.values(cat).filter(i=>i.id.startsWith('item_guardiao_azul_')&&owned.has(i.id)&&canUse(i,opts.allowTest)).map(i=>[i.slot,i.id]));n.setId=null;}const i=cat[a.id];if(!i)fail('Item desconhecido');for(const [slot,id] of Object.entries(n.equipped))if(i.group&&cat[id]?.group===i.group&&!(i.group==='superior'&&['camisa','casaco'].includes(i.slot)&&['camisa','casaco'].includes(slot)&&slot!==i.slot))delete n.equipped[slot];n.equipped[i.slot]=i.id;}else if(a.type==='remove'){if(n.setId){n.equipped=Object.fromEntries(Object.values(cat).filter(i=>i.id.startsWith('item_guardiao_azul_')&&owned.has(i.id)&&canUse(i,opts.allowTest)).map(i=>[i.slot,i.id]));n.setId=null;}delete n.equipped[a.slot];}else fail('Ação inválida');checkState(n,cat,owned,opts);n.revision=(s.revision||0)+1;return n;}
-export function renderPlan(s,cat,owned,opts={}){checkState(s,cat,owned,opts);let layers=[];if(s.setId)layers=[{file:cfg.legacySet.variants[s.pose],z:0}];else {const items=Object.values(s.equipped).map(id=>cat[id]),replaced=new Set(items.map(i=>i.group).filter(Boolean));if(!replaced.size)layers.push({file:`base/${s.pose}.png`,z:0});else for(const [g,z] of Object.entries(cfg.groupZ))if(!replaced.has(g))layers.push({file:`membros/${s.pose}/${g}.png`,z});for(const i of items)for(const l of (i.slot==='camisa'&&items.some(j=>j.slot==='casaco'&&j.group==='superior')?i.variants[s.pose].withOuterParts||[]:i.variants[s.pose].parts))if(!l.hidden)layers.push({...l,source:i.id});layers.sort((a,b)=>a.z-b.z||String(a.source||'').localeCompare(String(b.source||'')));}return {canvas:cfg.canvas,anchor:cfg.anchor,poseId:s.pose,layers};}
+export function renderPlan(s,cat,owned,opts={}){
+ checkState(s,cat,owned,opts);let layers=[];
+ if(s.setId) layers=[{file:cfg.legacySet.variants[s.pose],z:0}];
+ else {
+  const items=Object.values(s.equipped).map(id=>cat[id]), replaced=new Set(items.map(i=>i.group).filter(Boolean));
+  const slots=['mascara','oculos','chapeu'], ids=['item_guardiao_azul_mascara','item_guardiao_azul_oculos','item_guardiao_azul_bucket'];
+  const headItems=items.filter(i=>slots.includes(i.slot)), mask=headItems.reduce((n,i)=>n|(1<<slots.indexOf(i.slot)),0);
+  // Integrated heads are safe only when no foreign head/neck accessories need their own ordering.
+  const baked=mask!==0 && !replaced.has('cabeca') && headItems.every(i=>i.id===ids[slots.indexOf(i.slot)]&&i.variants[s.pose].integratedHead) && !items.some(i=>['rosto','cabelo','acessorios','corrente'].includes(i.slot));
+  if(baked) replaced.add('cabeca');
+  if(!replaced.size) layers.push({file:`base/${s.pose}.png`,z:0});
+  else for(const [g,z] of Object.entries(cfg.groupZ)) if(!replaced.has(g))layers.push({file:`membros/${s.pose}/${g}.png`,z});
+  if(baked)layers.push({file:`cabecas_integradas/${s.pose}/${String(mask).padStart(2,'0')}.png`,z:60,member:'cabeca_integrada'});
+  const outer=items.find(i=>i.slot==='casaco'&&i.group==='superior'), inner=items.find(i=>i.slot==='camisa');
+  for(const i of items){if(baked&&headItems.includes(i))continue;const v=i.variants[s.pose];
+   const parts=i===inner&&outer?v.withOuterParts||[]:i===outer&&inner?v.withInnerIntegratedParts||v.withInnerParts||v.parts:v.integratedParts||v.parts;
+   for(const l of parts)if(!l.hidden)layers.push({...l,source:i.id,...(i===inner&&outer&&outer.variants[s.pose].innerClip?{clip:outer.variants[s.pose].innerClip}:{})});
+  }
+  layers.sort((a,b)=>a.z-b.z||String(a.source||'').localeCompare(String(b.source||'')));
+ }
+ return {canvas:cfg.canvas,anchor:cfg.anchor,poseId:s.pose,layers};
+}
 // Migration is a proposal only. Server must verify entitlement and commit atomically.
 export function migrationProposal(oldOwned,items){if(!oldOwned.has(cfg.legacySet.id))return [];return items.filter(i=>i.id.startsWith('item_guardiao_azul_')&&i.status==='approved').map(i=>i.id);}
-export async function prepareAvatar(plan,loader=loadPNG){const b=document.createElement('canvas');[b.width,b.height]=plan.canvas;const imgs=await Promise.all(plan.layers.map(x=>loader(x.file)));const ctx=b.getContext('2d');imgs.forEach(im=>ctx.drawImage(im,0,0));return b;}
+export async function prepareAvatar(plan,loader=loadPNG){
+ const b=document.createElement('canvas');[b.width,b.height]=plan.canvas;
+ const loaded=await Promise.all(plan.layers.map(async l=>({im:await loader(l.file),mask:l.clip?await loader(l.clip):null})));
+ const ctx=b.getContext('2d');const temp=document.createElement('canvas');[temp.width,temp.height]=plan.canvas;const t=temp.getContext('2d');
+ for(const {im,mask} of loaded){if(!mask){ctx.drawImage(im,0,0);continue;}t.globalCompositeOperation='source-over';t.clearRect(0,0,temp.width,temp.height);t.drawImage(im,0,0);t.globalCompositeOperation='destination-in';t.drawImage(mask,0,0);t.globalCompositeOperation='source-over';ctx.drawImage(temp,0,0);}return b;
+}
 export function loadPNG(path){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>im.naturalWidth===cfg.canvas[0]&&im.naturalHeight===cfg.canvas[1]?ok(im):no(Error('Canvas incorreto'));im.onerror=()=>no(Error('PNG ausente: '+path));im.src=path;});}
 export function createWardrobe({canvas,catalog,owned,initial=newState(),options={}}){let state=initial,ticket=0;return {getState:()=>structuredClone(state),async apply(a){const t=++ticket,n=a?change(state,a,catalog,owned,options):state;const b=await prepareAvatar(renderPlan(n,catalog,owned,options));if(t!==ticket)return false;canvas.width=b.width;canvas.height=b.height;canvas.getContext('2d').drawImage(b,0,0);state=n;return true;}};}
