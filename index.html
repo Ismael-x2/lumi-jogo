@@ -1085,7 +1085,8 @@ $('v3skins').addEventListener('click',e=>{const sk=e.target.closest('[data-v4ski
  if(b.dataset.v4set){acao={type:'set',id:base.setId===b.dataset.v4set?null:b.dataset.v4set};V4GUARDA=null}
  else{const it=L.cat[b.dataset.v4item];if(base.setId){let cheio=null;if(it.slot==='cabelo')try{cheio=L.V.change(base,{type:'remove',slot:'-'},L.cat,v4Posse(),v4Opts())}catch(er){}base=cheio?{...cheio,setId:null}:{...base,setId:null,equipped:{}}} // cabelo sobre o conjunto: só o chapéu sai // peça avulsa: sai do modo conjunto
   acao=base.equipped[it.slot]===it.id?{type:'remove',slot:it.slot}:{type:'equip',id:it.id};
-  if(acao.type==='equip'&&V4CAB.includes(it.slot)){const fora=V4CAB.find(s=>s!==it.slot&&base.equipped[s]);{const mesmo=it.slot==='chapeu'&&base.equipped.chapeu,g=(V4GUARDA||[]).filter(x=>x.id!==it.id);if(fora)g.push({slot:fora,id:base.equipped[fora]});if(mesmo&&mesmo!==it.id)g.push({slot:'chapeu',id:mesmo});V4GUARDA=g.length?g.slice(-3):null} // pilha: o que saiu da cabeça volta na ordem inversaif(fora){const eq={...base.equipped};delete eq[fora];base={...base,equipped:eq}}}}
+  if(acao.type==='equip'&&V4CAB.includes(it.slot)){const fora=V4CAB.find(s=>s!==it.slot&&base.equipped[s]);{const mesmo=it.slot==='chapeu'&&base.equipped.chapeu,g=(V4GUARDA||[]).filter(x=>x.id!==it.id);if(fora)g.push({slot:fora,id:base.equipped[fora]});if(mesmo&&mesmo!==it.id)g.push({slot:'chapeu',id:mesmo});V4GUARDA=g.length?g.slice(-3):null} // pilha: o que saiu da cabeça volta na ordem inversa
+   if(fora){const eq={...base.equipped};delete eq[fora];base={...base,equipped:eq}}}}
  let n;try{n=L.V.change(base,acao,L.cat,v4Posse(),v4Opts())}catch(er){toast(er.message.includes('Bolsos')?'Essa peça não combina nessa pose de bolso: volte para a pose neutra.':er.message.includes('Casaco')?'Esse casaco não abre sobre essa camisa.':'Não dá para vestir essa peça agora.');return}
  if(acao.type==='remove'&&V4GUARDA&&V4CAB.includes(acao.slot)){const g=V4GUARDA.pop();if(g)try{n=L.V.change(n,{type:'equip',id:g.id},L.cat,v4Posse(),v4Opts())}catch(er){}if(!V4GUARDA.length)V4GUARDA=null} // tirou o cabelo: o chapéu/gorro guardado volta
  if(worn.size){hist.push([...worn]);worn=new Set()} // corpo novo: as roupas antigas (corpo v1) saem
@@ -1381,7 +1382,7 @@ window.__vest={get worn(){return [...worn]},get cur(){return cur},go:goTo,
   applyingSkin=true;const n=setOf(k);applyingSkin=false;hist.push([...worn]);worn=normalize(n);render();save();
   toast('Traje equipado. Toque em Salvar roupa para nascer com ele.');return true}};
 load().then(()=>{
- setTimeout(()=>go(location.hash.slice(1),false),0);
+ setTimeout(()=>{const hs=location.hash.slice(1);go(hs.startsWith('perfil/')?hs:'mundo')},0); // o jogo sempre abre na tela inicial (planeta); só link de perfil abre direto
  const i=SLIDES().findIndex((k,j)=>j>0&&sameSet(setOf(k),worn));
  savedKey=SAVED?lookKey():JSON.stringify({w:[],p:{}});
  cur=i>0?i:0;MEM[cur]=snapState();renderReel();updateSaveBtn();renderTabs();renderGrid();$('clear').disabled=!worn.size;
