@@ -152,7 +152,7 @@ body:not([data-page=mundo]) .wrap>header{padding-left:50px}
 .pf-ic svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pf-ic.l{left:calc(14px + env(safe-area-inset-left))}.pf-icr{position:absolute;right:calc(14px + env(safe-area-inset-right));top:calc(14px + env(safe-area-inset-top));display:flex;gap:10px}.pf-icr .pf-ic{position:static}
 body[data-page=perfil] .tab-handle{display:none}
-body[data-page=natal] .tab-handle,body[data-page=natal] .troca{display:none} /* a tela do evento tem o próprio botão Voltar no topo */
+html body[data-page=natal] :is(.tab-handle,.troca){display:none} /* a tela do evento tem o próprio botão Voltar no topo */
 .pf-head{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:-120px auto 0;max-width:1100px;padding:0 max(4vw,14px)}
 .pf-id{min-width:0;flex:1}.pf-id h1{font:700 clamp(30px,8.6vw,46px)/1.05 Rubik,system-ui,sans-serif;margin:0;letter-spacing:-.02em;overflow-wrap:anywhere}
 .pf-user{color:var(--mute);font-size:16px;margin:6px 0 14px}
