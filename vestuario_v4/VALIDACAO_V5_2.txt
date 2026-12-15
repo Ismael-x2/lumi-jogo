@@ -1,0 +1,5 @@
+V5.2 — atualização de dois itens, usando a base oficial V2 e a arte estática existente.
+Testes executados sobre o catálogo V5 completo mesclado com os dois itens revision 7:
+1024 estados independentes; 4096 trocas de pose; 20 verificações específicas do módulo superior, incluindo camisa de outro ID simulada. Todos passaram.
+12 montagens visuais locais: quatro poses x camiseta, jaqueta, ambas. Veja previa.jpg.
+Não foi possível executar o game real, verificar o cache da aplicação, nem testar outras artes de roupas não fornecidas. As variantes de dança não foram alteradas. Os PNGs dos módulos incluem o pescoço original; a camiseta teve o interior da gola corrigido. A jaqueta usa um módulo único com mangas e mãos integradas, reaproveitando a arte V5.1. A camisa externa é simulada com a mesma arte e outro ID, não validação visual de uma coleção diferente.

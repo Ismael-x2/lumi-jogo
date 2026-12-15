@@ -40,9 +40,13 @@ export function renderPlan(s,cat,owned,opts={}){
   else for(const [g,z] of Object.entries(cfg.groupZ)) if(!replaced.has(g))layers.push({file:`membros/${s.pose}/${g}.png`,z});
   if(baked)layers.push({file:`cabecas_integradas/${s.pose}/${String(mask).padStart(2,'0')}.png`,z:60,member:'cabeca_integrada'});
   const outer=items.find(i=>i.slot==='casaco'&&i.group==='superior'), inner=items.find(i=>i.slot==='camisa');
+  const cachedInner=outer&&inner?outer.variants[s.pose].precomposedInnerById?.[inner.id]:null;
+  const cached=Array.isArray(cachedInner?.parts)&&cachedInner.innerRevision===inner?.revision?cachedInner.parts:null;
   for(const i of items){if(baked&&headItems.includes(i))continue;const v=i.variants[s.pose];
+   if(cached&&i===inner)continue;
+   if(cached&&i===outer){for(const l of cached)layers.push({...l,source:i.id});continue;}
    const parts=i===inner&&outer?v.withOuterParts||[]:i===outer&&inner?v.withInnerIntegratedParts||v.withInnerParts||v.parts:v.integratedParts||v.parts;
-   for(const l of parts)if(!l.hidden)layers.push({...l,source:i.id,...(i===inner&&outer&&outer.variants[s.pose].innerClip?{clip:outer.variants[s.pose].innerClip}:{})});
+   for(const l of parts)if(!l.hidden){const ov=outer?.variants[s.pose];const clipped=i===inner&&ov?.innerClip;layers.push({...l,source:i.id,...(clipped?{clip:ov.innerClip,...(ov.innerLayerMode==='visibleOpeningAbove'?{z:49}:{})}:{})});}
   }
   layers.sort((a,b)=>a.z-b.z||String(a.source||'').localeCompare(String(b.source||'')));
  }
