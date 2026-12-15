@@ -1,0 +1,10 @@
+MENU NATAL & ANO NOVO
+- assets/arvore_natal_original.png: arte aprovada original, 1254 × 1254 RGBA.
+- assets/arvore_natal.png: versão estática 256 × 256 RGBA.
+- assets/arvore_natal_128.png: versão compacta estática.
+- assets/arvore_natal_animada.webp: 32 quadros lossless, 100 ms por quadro, loop infinito. Silhueta e transparência fixas.
+- menu-natal.js e menu-natal.css: integração de referência, sem dependências.
+- index.html: demonstração (sirva a pasta via HTTP local, por exemplo python -m http.server 8000).
+- PROMPT_CLAUDE.txt: instruções para integrar ao jogo existente.
+
+O código-fonte do jogo não foi fornecido: o destino do clique e as classes reais precisam ser conectados pelo Claude. Nenhuma alteração foi aplicada diretamente ao jogo.
