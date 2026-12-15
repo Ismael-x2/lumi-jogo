@@ -125,7 +125,7 @@
     const inv = a.inventario || {};
     $('gmInv').innerHTML = niv.map((n, i) => {
       const tem = inv[n.id] || 0, prox = niv[i + 1], q = n.combinar_qtd;
-      const comb = q && prox ? `<div class="gm-mini"><i style="width:${Math.min(100, 100 * tem / q)}%"></i></div><span class="cb">${Math.min(tem, q)}/${q} → 1 ${esc(prox.nome)}</span><button data-comb="${esc(n.id)}" data-txt="Usar ${q} ${esc(n.nome)} → 1 ${esc(prox.nome)}" ${tem >= q ? '' : 'disabled'}>Combinar</button>` : '<span class="cb">Pedra máxima</span>';
+      const comb = q && prox ? `<div class="gm-mini"><i style="width:${Math.min(100, 100 * tem / q)}%"></i></div><span class="cb">${Math.min(tem, q)}/${q} → 1 ${esc(prox.nome)} (sobe sozinho)</span>${tem >= q ? `<button data-comb="${esc(n.id)}" data-txt="Usar ${q} ${esc(n.nome)} → 1 ${esc(prox.nome)}">Combinar</button>` : ''}` : '<span class="cb">Pedra máxima</span>';
       const pt = n.id === 'bronze' ? (a.credito || 0) % 5 : 0;
       return `<div class="gm-cel ${tem || pt ? '' : 'vazia'}" style="--c:${esc(n.cor)}">${tem ? `<b class="qt">${tem}</b>` : ''}<div class="gm-ico">${tem || !pt ? icone(N(n), 52) : lumiEstrelaParcial(pt, 52, true)}</div>${pt ? `<span class="cb">${tem ? lumiEstrelaParcial(pt, 18, true) + ' ' : ''}${pt}/5 pontos de bronze (5 = 1 estrela)</span>` : ''}<span class="nm">${esc(n.nome)}</span><span class="rr" style="color:${esc(n.cor)}">${esc(n.raridade)}</span>${comb}</div>`;
     }).join('');
@@ -133,10 +133,10 @@
     const cq = (a.conquistas || []).map(c => { const n = niv.find(x => x.id === c.nivel); return `<li>${c.feita ? '✅' : '⬜'} <b>${esc(c.nome)}</b> — ${c.qtd} ${esc(n ? n.nome : c.nivel)}<small>${esc(c.descricao)}</small></li>`; }).join('');
     $('gmComo').innerHTML = `<ul class="gm-como">
       <li><b>Compra</b> — o valor pago vira pedras na hora, das maiores para as menores.<small>O Dono lança depois do pagamento. Cada pagamento só vale uma vez.${a.credito ? ` Você tem ${a.credito} de 5 pontas na próxima estrela de bronze.` : ''}</small></li>
-      <li><b>Combinação</b> — junte pedras iguais para ganhar a pedra seguinte. O custo aparece em cada pedra antes de confirmar.</li>
+      <li><b>Sobe sozinho</b> — juntou pedras iguais suficientes, elas viram a pedra seguinte na hora e a sua autoridade sobe: 3 Bronze → 1 Prata, 3 Prata → 1 Ouro, 4 Ouro → 1 Ouro grande, 5 Ouro grande → 1 Rubi.<small>Os pontos não mudam; só a pedra.</small></li>
       <li><b>Eventos, desafios e atividades especiais</b> — digite o código abaixo. Cada código vale uma vez por jogador.</li>
       <li><b>Recompensas oficiais</b> — dadas pelo Dono.</li>
-      <li><b>Limite</b> — pedras grátis (conquistas, eventos e recompensas) vão até <b>${esc(teto ? teto.nome : 'Ouro')}</b>, no máximo ${a.gratis_limite} pontos por dia. Hoje: ${a.gratis_hoje}/${a.gratis_limite}.<small>Rubi e acima só por compra ou combinação.</small></li>
+      <li><b>Limite</b> — pedras grátis (conquistas, eventos e recompensas) vão até <b>${esc(teto ? teto.nome : 'Ouro')}</b>, no máximo ${a.gratis_limite} pontos por dia. Hoje: ${a.gratis_hoje}/${a.gratis_limite}.<small>Rubi e acima vêm por compra ou juntando pedras.</small></li>
       ${cq}</ul>`;
     const ops = niv.filter(n => n.ordem <= (teto ? teto.ordem : 3)).map(n => `<option value="${esc(n.id)}">${esc(n.nome)} (${n.valor} pts)</option>`).join('');
     $('gmEvPedra').innerHTML = ops; $('gmRPedra').innerHTML = ops;
