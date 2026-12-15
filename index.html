@@ -31,7 +31,7 @@ header{padding:18px 0 12px}
 .btn{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:500}
 .btn:hover:not(:disabled){border-color:var(--acc)}.btn:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.stage{position:relative;border-radius:22px;overflow:hidden;background:radial-gradient(ellipse 50% 60% at 50% 42%,var(--spot),var(--panel) 70%);border:1px solid var(--line);height:min(61vh,610px)}
+.stage{position:relative;border-radius:22px;overflow:hidden;background:radial-gradient(ellipse 50% 60% at 50% 42%,var(--spot),var(--panel) 70%);border:1px solid var(--line);height:min(46vh,460px)}
 .reel{height:100%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior:contain;scrollbar-width:none}
 .reel::-webkit-scrollbar{display:none}
 .slide{flex:none;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:56px 20px 16px 120px;transition:opacity .45s ease,transform .45s ease;opacity:.35;transform:scale(.9)}
@@ -39,6 +39,13 @@ header{padding:18px 0 12px}
 .slide svg{flex:1;min-height:0;width:100%;display:block}
 .balloon{position:relative;padding:8px 18px;border-radius:99px;background:var(--card);border:1.5px solid var(--acc);font-family:"Russo One",Rubik,sans-serif;font-size:15px;white-space:nowrap;box-shadow:0 4px 14px rgb(40 20 80/.18)}
 .balloon::before{content:"";position:absolute;left:50%;top:-7px;width:12px;height:12px;background:var(--card);border-left:1.5px solid var(--acc);border-top:1.5px solid var(--acc);transform:translateX(-50%) rotate(45deg)}
+.fala{position:absolute;z-index:3;padding:3px 9px;border-radius:10px;background:var(--card);color:var(--ink);border:1px solid var(--acc);font:500 11px/1.25 Rubik,system-ui,sans-serif;white-space:nowrap;box-shadow:0 4px 14px rgb(40 20 80/.18);pointer-events:none;animation:falaIn .2s ease-out;transition:opacity .3s}
+.fala[hidden]{display:none}.fala.sai{opacity:0}
+.fala::before{content:"";position:absolute;left:var(--cauda,10px);bottom:-4px;width:7px;height:7px;background:var(--card);border-right:1px solid var(--acc);border-bottom:1px solid var(--acc);transform:translateX(-50%) rotate(45deg)}
+.fala.digitando::after{content:"";display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-2px;background:var(--acc);animation:falaCursor .5s steps(1) infinite}
+@keyframes falaIn{from{opacity:0;transform:translateY(6px) scale(.9)}}
+@keyframes falaCursor{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.fala{animation:none}.fala.digitando::after{animation:none}}
 .side{position:absolute;left:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:2}
 .side .save{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#140d1f)}.side .save:disabled{background:var(--card);color:var(--mute);border-color:var(--line);opacity:1}
 .side .btn{padding:0 14px;box-shadow:0 2px 10px rgb(40 20 80/.12)}
@@ -283,8 +290,8 @@ body[data-page=roupas] .tabs{top:calc(52px + env(safe-area-inset-top))}
 .vopts{position:absolute;top:9px;right:2px;display:flex;flex-direction:column;gap:5px;max-height:calc(100% - 50px);overflow-y:auto;scrollbar-width:none}.vopts::-webkit-scrollbar{display:none}.vopt{position:relative;flex:none;width:28px;height:28px;border:1.5px solid var(--line);border-radius:50%;background:var(--card);padding:2px;cursor:pointer;display:grid;place-items:center;box-shadow:0 1px 4px rgb(0 0 0/.25)}.vopt>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .vopt[aria-disabled=true]{opacity:.45}
 .vopt svg{width:100%;height:100%;border-radius:50%}.vopt[aria-checked=true]{border-color:var(--acc);color:var(--ink);background:var(--accbg)}
-.card .n{font-weight:500;font-size:12px;line-height:1.25;margin-top:4px;min-height:2.5em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-@media(max-width:600px){.stage{height:54vh}.slide{padding:56px 8px 14px 96px}.side{left:8px}.side .btn{padding:0 10px;font-size:14px}.nav{right:8px}.grid{gap:8px}:root{--cardw:76px}}
+.card .n{font-weight:500;font-size:11px;line-height:1.25;margin-top:4px;min-height:2.5em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:600px){.stage{height:40vh;min-height:240px}.slide{padding:56px 8px 14px 96px}.side{left:8px}.side .btn{padding:0 10px;font-size:14px}.nav{right:8px}.grid{gap:8px}:root{--cardw:76px}}
 .promo{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:#0008;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:16px}
 .promo[hidden]{display:none}
 .promo-card{position:relative;width:min(92vw,78vh,560px);aspect-ratio:1;animation:promoIn .45s cubic-bezier(.2,1.3,.4,1)}
@@ -311,11 +318,12 @@ body[data-page=roupas] .tabs{top:calc(52px + env(safe-area-inset-top))}
 #pg-mundo .mbtn{background:#0b0820eb}
 #pg-mundo .mfcard,#pg-mundo .mdig{background:#0b0820d9}
 .bposes{display:flex;gap:8px;overflow-x:auto;padding:12px 0 0;flex-wrap:wrap}
-.v3skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(22%,80px),1fr));gap:6px;padding:12px 0 0}.v3skins[hidden]{display:none}
-.v4menu{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(22%,80px),1fr));gap:6px;max-height:min(48vh,340px);overflow-y:auto;overscroll-behavior:contain;padding:0 8px 8px;border:2px solid var(--line);border-radius:14px;background:var(--panel)}
-.v4menu-h{grid-column:1/-1;position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0 4px;background:var(--panel);font:600 13px/1.2 inherit}
+.v3skins{display:grid;grid-template-columns:repeat(auto-fill,var(--cardw));justify-content:start;align-items:start;gap:8px;padding:12px 0 0;container-type:inline-size}.v3skins[hidden]{display:none}
+.v4menu{grid-column:1/-1;padding:0 8px 8px;border:2px solid var(--line);border-radius:14px;background:var(--panel)}.v4menu.v4menu-borda{border-right:0;border-radius:14px 0 0 14px;padding-right:0}
+.v4menu-fila{display:grid;grid-auto-flow:column;grid-auto-columns:min(calc((100cqw - 48px)/4),var(--cardw));gap:8px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 2px;padding:2px 2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}.v4menu-fila::-webkit-scrollbar{display:none}.v4menu-fila>*{scroll-snap-align:start}
+.v4menu-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0 4px;background:var(--panel);font:600 13px/1.2 inherit}
 .v4menu-x{width:32px;height:32px;flex:none;border:0;border-radius:50%;background:none;color:inherit;font-size:22px;line-height:1;cursor:pointer}
-.v3skin{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:4px 4px 6px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:inherit;font:600 11px/1.2 inherit;cursor:pointer;text-align:center}.v3skin>span{display:block;overflow-wrap:anywhere}
+.v3skin{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:6px 4px;border-radius:14px;border:2px solid var(--line);background:var(--panel);color:inherit;font:600 11px/1.2 inherit;cursor:pointer;text-align:center}.v3skin>span{display:block;overflow-wrap:anywhere}
 .v3skin img,.v3skin>svg{width:100%;height:auto;aspect-ratio:1;flex:none;border-radius:9px;object-fit:contain;padding:3px;box-sizing:border-box;background:radial-gradient(circle at 50% 38%,#f6f2fc,#bfb0db);filter:drop-shadow(0 1px 1px #0005)}.v3skin small{display:block;margin-top:1px;font-weight:400;font-size:10px;opacity:.7}.v3skin em{font-style:normal;font-size:10px;padding:1px 6px;border-radius:99px;background:#e3f08a;color:#2b2b2b;margin-left:4px}
 .v3skin[aria-pressed="true"]{border-color:#e3f08a;box-shadow:0 0 0 2px #e3f08a55}
 .bpose{display:flex;flex-direction:column;align-items:center;gap:4px;width:var(--cardw);box-sizing:border-box;padding:6px 4px;border-radius:14px;border:2px solid var(--line);background:var(--panel);color:inherit;font:600 11px/1.2 inherit;cursor:pointer}
@@ -954,18 +962,19 @@ function renderReel(){
   if(i===cur){set=worn;nm=nameOf(worn);fig=figure(set,nm)}
   else if(MEM[i]){const kp={...POSE},kv={...VSEL};POSE={...MEM[i].poses};VSEL={...MEM[i].vsel};set=normalize(new Set(MEM[i].worn.filter(id=>BY[id])));nm=nameOf(set);fig=figure(set,nm);POSE=kp;VSEL=kv}
   else{set=setOf(k);nm=k.name;const keep={...POSE};Object.assign(POSE,k.poses||{});fig=figure(set,nm);POSE=keep}
-  return `<section class="slide${i===cur?' act':''}" data-i="${i}">${fig}<span class="balloon">${esc(nm)}</span></section>`}).join('');
+  return `<section class="slide${i===cur?' act':''}" data-i="${i}">${fig}</section>`}).join('');
  $('dots').innerHTML=L.map((_,i)=>`<i class="${i===cur?'on':''}"></i>`).join('');
  $('up').disabled=cur===0;$('down').disabled=cur===L.length-1;
 }
 function refreshCurrent(){
  const sl=$('reel').children[cur];if(!sl)return renderReel();
- const nm=nameOf(worn);sl.innerHTML=`${figure(worn,nm)}<span class="balloon">${esc(nm)}</span>`;
+ const nm=nameOf(worn);sl.innerHTML=`${figure(worn,nm)}`;
 }
 function goTo(i,smooth=true){const r=$('reel');r.scrollTo({left:i*r.clientWidth,behavior:smooth?'smooth':'instant'})}
 function onSnap(){
  const r=$('reel'),i=Math.round(r.scrollLeft/r.clientWidth);
  if(i===cur||applying)return;
+ calar();
  MEM[cur]=snapState();
  cur=i;const k=SLIDES()[i];
  for(const [j,el] of [...r.children].entries())el.classList.toggle('act',j===i);
@@ -982,15 +991,15 @@ function renderBPoses(){const el=$('bposes');if(!el)return;const livre=!worn.siz
  el.innerHTML=BPOSES.map(b=>`<button class="bpose" role="radio" aria-checked="${b.id===BPOSE}" data-bpose="${b.id}"${livre?'':' aria-disabled="true"'}><svg viewBox="300 380 540 520" aria-hidden="true">${bposeCamadas(b.id,true).map(f=>`<image href="${f}" x="0" y="0" width="1128" height="1394"/>`).join('')}</svg><span>${b.nome}</span></button>`).join('')} // sem aviso fixo embaixo: ele empurrava a tela ao vestir/tirar; o aviso aparece no toque da pose bloqueada
 let V4ABERTO=null; // skin com o menu de roupas aberto
 function renderV4(){const el=$('v3skins');if(!el)return;const L=L4(),its=v4Itens();if(!L||!its.length){el.innerHTML='';el.hidden=true;return}
- const sc=(el.querySelector('.v4menu')||{}).scrollTop||0,st0=V4S||{equipped:{}},eq=st0.equipped||{},LS=L.cfg.legacySet.id,ehG=i=>i.id.startsWith('item_guardiao_azul_');
+ const sc=(el.querySelector('.v4menu-fila')||{}).scrollLeft||0,st0=V4S||{equipped:{}},eq=st0.equipped||{},LS=L.cfg.legacySet.id,ehG=i=>i.id.startsWith('item_guardiao_azul_');
  const grupos=[{id:LS,nome:'Guardião Azul',thumb:L.cfg.legacySet.thumbnail,set:true,its:its.filter(ehG)}];
  const resto=its.filter(i=>!ehG(i));if(resto.length)grupos.push({id:'outras',nome:'Outras peças',thumb:resto[0].thumbnail,its:resto});
  const SL={chapeu:'Chapéu',oculos:'Óculos',mascara:'Máscara',corrente:'Corrente',casaco:'Casaco',camisa:'Camisa',calcas:'Calça',sapatos:'Calçado',cabelo:'Cabelo',rosto:'Rosto',costas:'Costas',acessorios:'Acessório'};
  const peca=i=>`<button class="v3skin" aria-pressed="${eq[i.slot]===i.id}" data-v4item="${esc(i.id)}">${v4Miniatura(i.thumbnail)}<span>${esc(i.name)}<small>${SL[i.slot]||''}</small></span></button>`;
  const ab=grupos.find(g=>g.id===V4ABERTO);
- el.innerHTML=grupos.map(g=>`<button class="v3skin v4grupo" aria-pressed="${(g.set&&st0.setId===g.id)||g.its.some(i=>eq[i.slot]===i.id)}" aria-expanded="${g===ab}" data-v4skin="${esc(g.id)}">${v4Miniatura(g.thumb)}<span>${esc(g.nome)}<small>${g.set?'Skin':'Peças'}</small></span></button>`).join('')
-  +(ab?`<div class="v4menu" role="group" aria-label="Roupas de ${esc(ab.nome)}"><div class="v4menu-h"><span>${esc(ab.nome)}</span><button class="v4menu-x" data-v4skin="${esc(ab.id)}" aria-label="Fechar roupas de ${esc(ab.nome)}">×</button></div>${ab.its.map(peca).join('')}</div>`:'');
- el.hidden=false;const m=el.querySelector('.v4menu');if(m)m.scrollTop=sc}
+ el.innerHTML=grupos.map(g=>g===ab?`<div class="v4menu" role="group" aria-label="Roupas de ${esc(ab.nome)}"><div class="v4menu-h"><span>${esc(ab.nome)}</span><button class="v4menu-x" data-v4skin="${esc(ab.id)}" aria-label="Fechar roupas de ${esc(ab.nome)}">×</button></div><div class="v4menu-fila">${ab.its.map(peca).join('')}</div></div>`:`<button class="v3skin v4grupo" aria-pressed="${(g.set&&st0.setId===g.id)||g.its.some(i=>eq[i.slot]===i.id)}" aria-expanded="${g===ab}" data-v4skin="${esc(g.id)}">${v4Miniatura(g.thumb)}<span>${esc(g.nome)}<small>${g.set?'Skin':'Peças'}</small></span></button>`).join('');
+ el.hidden=false;const m=el.querySelector('.v4menu-fila');if(m){m.scrollLeft=sc; // o menu começa na coluna onde estava o botão da skin (que some enquanto ele está aberto)
+  const cols=getComputedStyle(el).gridTemplateColumns.split(' ').filter(Boolean).length||1,c=grupos.indexOf(ab)%cols;el.querySelector('.v4menu').style.gridColumn=cols-c>=2?`${c+1} / -1`:'1 / -1';v4Sangria()}}
 function renderV4Antigo(){const el=$('v3skins');if(!el)return;const L=L4(),its=v4Itens();if(!L||!its.length){el.innerHTML='';el.hidden=true;return}
  const st=V4S||{equipped:{}};const SLOT={chapeu:'Chapéu',oculos:'Óculos',mascara:'Máscara',corrente:'Corrente',casaco:'Casaco',camisa:'Camisa',calcas:'Calça',sapatos:'Calçado',cabelo:'Cabelo',rosto:'Rosto',costas:'Costas',acessorios:'Acessório'};
  el.innerHTML=`<button class="v3skin" aria-pressed="${st.setId===L.cfg.legacySet.id}" data-v4set="${esc(L.cfg.legacySet.id)}">${v4Miniatura(L.cfg.legacySet.thumbnail)}<span>Guardião Azul<small>Conjunto</small></span></button>`
@@ -1029,11 +1038,35 @@ function fitThumbs(){for(const sv of $('grid').querySelectorAll('.card svg')){
  fitBox(srcs).then(b=>{if(!sv.isConnected)return;sv.style.visibility='';aplicaFit(sv,b)})}}
 function render(){refreshCurrent();renderTabs();renderGrid();updateSaveBtn();$('undo').disabled=!hist.length;$('clear').disabled=!worn.size&&v4Vazio(V4S)}
 
+// balão de fala: sai da boca do personagem ao vestir uma peça nova, digitando letra por letra
+const FALA_TXT='humm.. gostei dessa roupa',BOCA=[600,440],CABECA=[740,150]; // ponto da boca no desenho 1128×1394 (estimado)
+let falaT=0,falaF=0;
+// o que ele diz: reconhece a peça pela primeira palavra do nome (Jaqueta azul -> "dessa jaqueta"); sem palavra conhecida, usa o tipo da peça
+const PECA_DE={bucket:'desse bucket',boné:'desse boné',bone:'desse boné',chapéu:'desse chapéu',gorro:'desse gorro',óculos:'desse óculos',oculos:'desse óculos',máscara:'dessa máscara',mascara:'dessa máscara',corrente:'dessa corrente',colar:'desse colar',calça:'dessa calça',bermuda:'dessa bermuda',short:'desse short',tênis:'desse tênis',tenis:'desse tênis',bota:'dessa bota',sapato:'desse sapato',jaqueta:'dessa jaqueta',casaco:'desse casaco',moletom:'desse moletom',camiseta:'dessa camiseta',camisa:'dessa camisa',regata:'dessa regata',cabelo:'desse cabelo',asas:'dessas asas',mochila:'dessa mochila',capa:'dessa capa'};
+const SLOT_DE={chapeu:'desse chapéu',oculos:'desse óculos',mascara:'dessa máscara',corrente:'dessa corrente',casaco:'desse casaco',camisa:'dessa camisa',calcas:'dessa calça',sapatos:'desse calçado',cabelo:'desse cabelo',rosto:'desse rosto',acessorios:'desse acessório'};
+function fraseDe(nome,slot){const w=String(nome||'').trim().split(/\s+/)[0].toLowerCase();return 'humm.. gostei '+(PECA_DE[w]||SLOT_DE[slot]||'dessa roupa')}
+function falar(txt){const T=txt||FALA_TXT,st=$('reel').parentElement,sl=$('reel').children[cur],sv=sl&&sl.querySelector('svg');if(!st||!sv)return;
+ let b=$('fala');if(!b){b=document.createElement('div');b.id='fala';b.className='fala';b.setAttribute('role','status');st.append(b)}
+ clearInterval(falaT);clearTimeout(falaF);
+ const r=sv.getBoundingClientRect(),R=st.getBoundingClientRect(),s=Math.min(r.width/1128,r.height/1394);
+ const mx=r.left-R.left+(r.width-1128*s)/2+BOCA[0]*s,my=r.top-R.top+(r.height-1394*s)/2+BOCA[1]*s;
+ b.style.width='';b.textContent=T;b.classList.remove('sai','digitando');b.hidden=false;const w=b.offsetWidth+6;b.style.width=w+'px';
+ const ox=r.left-R.left+(r.width-1128*s)/2,oy=r.top-R.top+(r.height-1394*s)/2,ladoX=ox+CABECA[0]*s;let x,y;
+  if(ladoX+w+8<=R.width){x=ladoX;y=my-8}else{x=Math.max(8,Math.min(R.width-w-8,mx-w/2));y=Math.max(b.offsetHeight+4,oy+CABECA[1]*s-8)}
+  b.style.left=x+'px';b.style.bottom=(R.height-y)+'px';b.style.setProperty('--cauda',Math.max(8,Math.min(w-8,mx-x))+'px');
+ const fim=()=>{b.classList.remove('digitando');falaF=setTimeout(()=>{b.classList.add('sai');falaF=setTimeout(()=>{b.hidden=true},300)},2200)};
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){fim();return}
+ let n=0;b.textContent='';b.classList.add('digitando');
+ falaT=setInterval(()=>{b.textContent=T.slice(0,++n);if(n>=T.length){clearInterval(falaT);fim()}},60)}
+function calar(){const b=$('fala');if(b){clearInterval(falaT);clearTimeout(falaF);b.hidden=true}}
 $('bposes').addEventListener('click',e=>{const b=e.target.closest('[data-bpose]');if(!b)return;
  if(worn.size){toast('Tire as roupas para usar as poses do corpo novo: elas ainda não têm versão para essas poses.');return}
  const L=L4();if(L&&!v4Vazio(V4S)){try{L.V.change(v4Estado(BPOSE),{type:'pose',pose:v3Pose(b.dataset.bpose)},L.cat,v4Posse(),v4Opts())}catch(er){toast(er.message.includes('Bolsos')?'Essas peças não combinam nessa pose de bolso.':'Essa pose não serve para as peças vestidas.');return}} // não troca a pose se a combinação não for válida
  BPOSE=b.dataset.bpose;refreshCurrent();renderBPoses();save()});
-$('v3skins').addEventListener('click',e=>{const sk=e.target.closest('[data-v4skin]');if(sk){V4ABERTO=V4ABERTO===sk.dataset.v4skin?null:sk.dataset.v4skin;renderV4();return}
+// o menu de peças vai até a borda direita da tela (só na largura; a altura não muda)
+function v4Sangria(){const el=$('v3skins'),mn=el&&el.querySelector('.v4menu');if(!mn)return;mn.style.marginRight='';const r=el.getBoundingClientRect();if(!r.width)return;const g=Math.max(0,Math.floor(document.documentElement.clientWidth-r.right));mn.style.marginRight=g?-g+'px':'';mn.classList.toggle('v4menu-borda',g>0)}
+addEventListener('resize',v4Sangria);
+$('v3skins').addEventListener('click',e=>{const sk=e.target.closest('[data-v4skin]');if(sk){const id=sk.dataset.v4skin;V4ABERTO=V4ABERTO===id?null:id;renderV4();const f=V4ABERTO?$('v3skins').querySelector('.v4menu-x'):[...$('v3skins').querySelectorAll('[data-v4skin]')].find(x=>x.dataset.v4skin===id);if(f)f.focus({preventScroll:true});return}
  const b=e.target.closest('[data-v4set],[data-v4item]');if(!b)return;const L=L4();if(!L)return;
  let base=v4Estado(BPOSE),acao;
  if(b.dataset.v4set)acao={type:'set',id:base.setId===b.dataset.v4set?null:b.dataset.v4set};
@@ -1041,7 +1074,8 @@ $('v3skins').addEventListener('click',e=>{const sk=e.target.closest('[data-v4ski
   acao=base.equipped[it.slot]===it.id?{type:'remove',slot:it.slot}:{type:'equip',id:it.id}}
  let n;try{n=L.V.change(base,acao,L.cat,v4Posse(),v4Opts())}catch(er){toast(er.message.includes('Bolsos')?'Essa peça não combina nessa pose de bolso: volte para a pose neutra.':er.message.includes('Casaco')?'Esse casaco não abre sobre essa camisa.':'Não dá para vestir essa peça agora.');return}
  if(worn.size){hist.push([...worn]);worn=new Set()} // corpo novo: as roupas antigas (corpo v1) saem
- V4S=v4Vazio(n)?null:{setId:n.setId,equipped:n.equipped};render();save()});
+ V4S=v4Vazio(n)?null:{setId:n.setId,equipped:n.equipped};render();save();
+ if(acao.type==='equip'){const it=L.cat[acao.id];falar(fraseDe(it&&it.name,it&&it.slot))}else if(acao.type==='set'&&acao.id)falar('humm.. gostei dessa skin')});
 $('grid').addEventListener('click',e=>{
  const ps=e.target.closest('[data-pose]');
  if(ps){const it=BY[ps.dataset.item],o=it.poseOptions.find(o=>o.id===ps.dataset.pose),n=new Set(worn);
@@ -1052,8 +1086,8 @@ $('grid').addEventListener('click',e=>{
  if(o){const g=VG[o.dataset.vg],id=o.dataset.v,n=new Set(worn);
   if(worn.has(id)){g.itemIds.forEach(x=>n.delete(x));commit(n);return} // tocar de novo na variante vestida tira a peça
   VSEL[g.id]=id;
-  g.itemIds.forEach(x=>n.delete(x));equip(n,id);if(guard(n,id))commit(n);return}
- const b=e.target.closest('.vmain,button.card');if(b)toggle(b.dataset.id)});
+  g.itemIds.forEach(x=>n.delete(x));equip(n,id);if(guard(n,id)){commit(n);falar(fraseDe(BY[id]&&BY[id].name))}return}
+ const b=e.target.closest('.vmain,button.card');if(b){const tinha=worn.has(b.dataset.id);toggle(b.dataset.id);if(!tinha&&worn.has(b.dataset.id)){const it=BY[b.dataset.id];falar(fraseDe(it&&it.name))}}});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){cat=b.dataset.cat;renderTabs();renderGrid()}});
 {let t;const r=$('reel');
  if('onscrollend' in window)r.addEventListener('scrollend',onSnap);
