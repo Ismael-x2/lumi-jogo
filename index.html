@@ -166,7 +166,7 @@ body[data-page=perfil] .tab-handle{display:none}
 .pf-col-tit{margin:4px 0 10px;font-size:20px}.pf-col{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
 .pf-col-it{padding:10px 8px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);text-align:center;display:grid;gap:4px;justify-items:center;box-shadow:0 0 0 1px color-mix(in srgb,var(--c,#a98bff) 35%,transparent)}
 .pf-col-it img,.pf-col-it .ph{width:64px;height:64px;object-fit:contain;display:grid;place-items:center;font-size:34px}.pf-col-it b{font-size:13px}.pf-col-it small{font-size:10px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;color:var(--c)}
-.pf-col-vazia{grid-column:1/-1;padding:18px;border-radius:16px;border:1.5px dashed var(--line);color:var(--mute);text-align:center;font-size:14px}.pf-body .perfil-fig{display:none}
+.pf-col-vazia{grid-column:1/-1;padding:18px;border-radius:16px;border:1.5px dashed var(--line);color:var(--mute);text-align:center;font-size:14px}.pf-body .perfil-fig{background:none;overflow:hidden}.perfil-fig canvas{width:100%;height:100%;display:block;border-radius:18px}
 .rec-pac{display:grid;gap:8px;margin:8px 0}.rec-pac button{display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:0 16px;border-radius:14px;border:2px solid var(--acc);background:var(--accbg);color:var(--ink);font:600 16px/1 inherit;cursor:pointer}.rec-pac button:disabled{opacity:.5;cursor:wait}
 .rec-pix{display:grid;justify-items:center;gap:8px;margin:6px 0}.rec-pix img{border-radius:12px;background:#fff;padding:6px}.rec-val{margin:0;font-weight:700}
 .rec-cola{display:flex;gap:6px;width:100%}.rec-cola input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--panel);color:var(--ink);font-size:13px}
@@ -1284,11 +1284,11 @@ async function perfil(alvo){
   const ids=(Array.isArray(d.visual)?d.visual:[]).filter(id=>BY[id]);
   $('pfNome').textContent=d.nome;$('pfUser').textContent='@'+d.usuario;$('pfVer').toggleAttribute('hidden',!d.verificado);
   $('pfRecado').textContent=d.recado||'';$('pfBal').hidden=!d.recado;
-  banMostrar(d.banner&&window.LUMI_MIDIA?banRemoto(LUMI_MIDIA.url(d.banner),d.banner_video):null);$('pfFig').innerHTML=d.visual_v4&&__arm.figuraV4?__arm.figuraV4(d.visual_v4,d.nome):__arm.figura(ids,d.nome);$('pfFoto').innerHTML=d.foto&&window.LUMI_MIDIA?`<img src="${esc(LUMI_MIDIA.url(d.foto))}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`:__arm.figura(ids,d.nome).replace('viewBox="0 0 1128 1394"','viewBox="299 90 500 500"').replace('preserveAspectRatio="xMidYMid meet"','preserveAspectRatio="xMidYMid slice"');
+  banMostrar(d.banner&&window.LUMI_MIDIA?banRemoto(LUMI_MIDIA.url(d.banner),d.banner_video):null);$('pfFig').innerHTML=d.visual_v4&&__arm.figuraV4?__arm.figuraV4(d.visual_v4,d.nome):__arm.figura(ids,d.nome);if(window.LumiCard)LumiCard.mostrar($('pfFig'),d.visual_v4||null);$('pfFoto').innerHTML=d.foto&&window.LUMI_MIDIA?`<img src="${esc(LUMI_MIDIA.url(d.foto))}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`:__arm.figura(ids,d.nome).replace('viewBox="0 0 1128 1394"','viewBox="299 90 500 500"').replace('preserveAspectRatio="xMidYMid meet"','preserveAspectRatio="xMidYMid slice"');
   pfNivel(null);pfAutoridade(d.cargo,d.nivel&&d.nivel.ordem,null,d.inventario||{},d.pontas||0);$('pfPecas').textContent=ids.length;$('pfPlaneta').textContent=d.cargo;$('pfPlanetaLbl').textContent='Cargo';$('pfVisual').textContent=pfVisual(ids);pfColecao(d.colecao,true);return}
  PF_VISTO=null;pfModo(false);$('pfPlanetaLbl').textContent='Planeta';
  const sv=SAVED&&Array.isArray(SAVED.worn)?SAVED.worn.filter(id=>BY[id]):[];
- $('pfFig').innerHTML=window.__arm?__arm.heroi():'';$('pfFoto').innerHTML=fotoConta();
+ $('pfFig').innerHTML=window.__arm?__arm.heroi():'';if(window.LumiCard)LumiCard.mostrar($('pfFig'),'eu');$('pfFoto').innerHTML=fotoConta();
  $('pfNome').textContent=PF.nome;$('pfUser').textContent=PF.user?'@'+PF.user:'Sem @usuário';$('pfRecado').textContent=PF.recado;$('pfBal').hidden=!PF.recado;
  $('pfVer').toggleAttribute('hidden',!(window.LUMI_EU&&LUMI_EU.cargo&&LUMI_EU.cargo.dono));pfNivel(null);{const A=window.LUMI_AUT,L=window.LUMI_NIVEIS||[];if(!A&&!/netlify\.app$/.test(location.hostname))pfAutPrevia();else pfAutoridade(A&&A.titulo,A&&(L.find(n=>n.id===A.nivelId)||{}).ordem,A&&A.proximo,A&&A.inventario,A&&A.pontas)}
  $('pfPlaneta').textContent=($('mName')?.textContent||'—').trim();$('pfPecas').textContent=sv.length;
@@ -1353,6 +1353,13 @@ window.__arm={
  salvarLookInicial(vis){const s=(vis.itens||[]).find(x=>x.startsWith('skin_')),pose=BPOSES.some(b=>b.id===vis.pose)?vis.pose:BPOSE_NEUTRA;
   const data={worn:[],variants:{},poses:{},basePose:pose,v4:(vis.itens||[]).length?(s?{setId:s,equipped:{}}:{setId:null,equipped:Object.fromEntries(vis.itens.map(id=>[(v4Itens().find(i=>i.id===id)||{}).slot,id]).filter(x=>x[0]))}):null,savedAt:new Date().toISOString()};
   try{localStorage.setItem('armario-aparencia-salva',JSON.stringify(data))}catch(e){}SAVED=data;savedKey=null},
+ // camadas de um visual para desenhar em canvas (card do perfil): recortes do atlas, arquivos inteiros e recorte por alfa
+ camadasDe(vis){const L=L4(),ids=(vis&&Array.isArray(vis.itens)?vis.itens:[]).filter(x=>typeof x==='string');let s=null;
+  if(L&&v4Itens().length&&ids.length){const set=ids.find(x=>x.startsWith('skin_'));if(set)s={setId:set,equipped:{}};else{s={setId:null,equipped:{}};for(const id of ids){const it=v4Itens().find(i=>i.id===id);if(it)s.equipped[it.slot]=id}}}
+  const pose=vis&&BPOSES.some(b=>b.id===vis.pose)?vis.pose:BPOSE_NEUTRA,ver=L&&L.versao?'?v='+L.versao:'';
+  const desc=f=>{const a=L&&L.atlas[f];return a?{src:`vestuario_v4/atlas_${a.a}.png${ver}`,box:[a.sx,a.sy,a.w,a.h,a.dx,a.dy]}:{src:V4_ARQ[f]||'vestuario_v4/'+f+ver}};
+  let lays=null;if(L&&!v4Vazio(s))try{lays=L.V.renderPlan(v4Estado(pose,s),L.cat,v4Posse(),v4Opts()).layers}catch(e){}
+  return lays?lays.map(l=>({...desc(l.file),clip:l.clip?desc(l.clip):null})):bposeCamadas(pose).map(f=>({src:f}))},
  // visual público do DJ (itens do corpo novo + pose, saneados no servidor); combinação inválida cai no corpo base
  figuraV4(vis,nome){const L=L4(),ids=(vis&&Array.isArray(vis.itens)?vis.itens:[]).filter(x=>typeof x==='string');let s=null;
   if(L&&v4Itens().length&&ids.length){const set=ids.find(x=>x.startsWith('skin_'));if(set)s={setId:set,equipped:{}};else{s={setId:null,equipped:{}};for(const id of ids){const it=v4Itens().find(i=>i.id===id);if(it)s.equipped[it.slot]=id}}}
@@ -1400,6 +1407,7 @@ try{window.LumiVestuarioV4={cfg,V,cat:V.indexCatalog(catalogo),atlas,atlasSize,v
 <script src="balada.js"></script>
 <script src="multiplayer.js"></script>
 <script src="entrada.js"></script>
+<script src="perfil_card.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <script src="prisao.js"></script>
 
