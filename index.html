@@ -1063,10 +1063,12 @@ $('bposes').addEventListener('click',e=>{const b=e.target.closest('[data-bpose]'
  if(worn.size){toast('Tire as roupas para usar as poses do corpo novo: elas ainda não têm versão para essas poses.');return}
  const L=L4();if(L&&!v4Vazio(V4S)){try{L.V.change(v4Estado(BPOSE),{type:'pose',pose:v3Pose(b.dataset.bpose)},L.cat,v4Posse(),v4Opts())}catch(er){toast(er.message.includes('Bolsos')?'Essas peças não combinam nessa pose de bolso.':'Essa pose não serve para as peças vestidas.');return}} // não troca a pose se a combinação não for válida
  BPOSE=b.dataset.bpose;refreshCurrent();renderBPoses();save()});
+// ao vestir/abrir o menu a tela fica onde está: só rola se o jogador rolar
+function fixaRolagem(fn){const se=document.scrollingElement||document.documentElement,y=se.scrollTop;fn();const volta=()=>{if(Math.abs(se.scrollTop-y)>1)se.scrollTop=y};volta();requestAnimationFrame(volta);setTimeout(volta,150)}
 // o menu de peças vai até a borda direita da tela (só na largura; a altura não muda)
 function v4Sangria(){const el=$('v3skins'),mn=el&&el.querySelector('.v4menu');if(!mn)return;mn.style.marginRight='';const r=el.getBoundingClientRect();if(!r.width)return;const g=Math.max(0,Math.floor(document.documentElement.clientWidth-r.right));mn.style.marginRight=g?-g+'px':'';mn.classList.toggle('v4menu-borda',g>0)}
 addEventListener('resize',v4Sangria);
-$('v3skins').addEventListener('click',e=>{const sk=e.target.closest('[data-v4skin]');if(sk){const id=sk.dataset.v4skin;V4ABERTO=V4ABERTO===id?null:id;renderV4();const f=V4ABERTO?$('v3skins').querySelector('.v4menu-x'):[...$('v3skins').querySelectorAll('[data-v4skin]')].find(x=>x.dataset.v4skin===id);if(f)f.focus({preventScroll:true});return}
+$('v3skins').addEventListener('click',e=>{const sk=e.target.closest('[data-v4skin]');if(sk){const id=sk.dataset.v4skin;V4ABERTO=V4ABERTO===id?null:id;fixaRolagem(renderV4);const f=V4ABERTO?$('v3skins').querySelector('.v4menu-x'):[...$('v3skins').querySelectorAll('[data-v4skin]')].find(x=>x.dataset.v4skin===id);if(f)f.focus({preventScroll:true});return}
  const b=e.target.closest('[data-v4set],[data-v4item]');if(!b)return;const L=L4();if(!L)return;
  let base=v4Estado(BPOSE),acao;
  if(b.dataset.v4set)acao={type:'set',id:base.setId===b.dataset.v4set?null:b.dataset.v4set};
@@ -1074,7 +1076,7 @@ $('v3skins').addEventListener('click',e=>{const sk=e.target.closest('[data-v4ski
   acao=base.equipped[it.slot]===it.id?{type:'remove',slot:it.slot}:{type:'equip',id:it.id}}
  let n;try{n=L.V.change(base,acao,L.cat,v4Posse(),v4Opts())}catch(er){toast(er.message.includes('Bolsos')?'Essa peça não combina nessa pose de bolso: volte para a pose neutra.':er.message.includes('Casaco')?'Esse casaco não abre sobre essa camisa.':'Não dá para vestir essa peça agora.');return}
  if(worn.size){hist.push([...worn]);worn=new Set()} // corpo novo: as roupas antigas (corpo v1) saem
- V4S=v4Vazio(n)?null:{setId:n.setId,equipped:n.equipped};render();save();
+ V4S=v4Vazio(n)?null:{setId:n.setId,equipped:n.equipped};fixaRolagem(()=>{render();const k=b.dataset.v4item,nb=k&&[...$('v3skins').querySelectorAll('[data-v4item]')].find(x=>x.dataset.v4item===k);if(nb)nb.focus({preventScroll:true})});save();
  if(acao.type==='equip'){const it=L.cat[acao.id];falar(fraseDe(it&&it.name,it&&it.slot))}else if(acao.type==='set'&&acao.id)falar('humm.. gostei dessa skin')});
 $('grid').addEventListener('click',e=>{
  const ps=e.target.closest('[data-pose]');
