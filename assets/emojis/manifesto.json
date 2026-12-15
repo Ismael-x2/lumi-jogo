@@ -362,6 +362,118 @@
       "token": ":olhar_de_lado:",
       "file": "emojis/olhar_de_lado.png",
       "category": "expressoes"
+    },
+    {
+      "id": "emoji_pensativo",
+      "label": "pensativo",
+      "token": ":pensativo:",
+      "file": "emojis/pensativo.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_segredo",
+      "label": "segredo",
+      "token": ":segredo:",
+      "file": "emojis/segredo.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_boca_ziper",
+      "label": "boca com zíper",
+      "token": ":boca_ziper:",
+      "file": "emojis/boca_ziper.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_nerd",
+      "label": "nerd",
+      "token": ":nerd:",
+      "file": "emojis/nerd.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_olhos_de_estrela",
+      "label": "olhos de estrela",
+      "token": ":olhos_de_estrela:",
+      "file": "emojis/olhos_de_estrela.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_cabeca_explodindo",
+      "label": "cabeça explodindo",
+      "token": ":cabeca_explodindo:",
+      "file": "emojis/cabeca_explodindo.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_congelado",
+      "label": "congelado",
+      "token": ":congelado:",
+      "file": "emojis/congelado.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_calor",
+      "label": "calor",
+      "token": ":calor:",
+      "file": "emojis/calor.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_bocejando",
+      "label": "bocejando",
+      "token": ":bocejando:",
+      "file": "emojis/bocejando.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_espirrando",
+      "label": "espirrando",
+      "token": ":espirrando:",
+      "file": "emojis/espirrando.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_cowboy",
+      "label": "cowboy",
+      "token": ":cowboy:",
+      "file": "emojis/cowboy.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_monoculo",
+      "label": "monóculo",
+      "token": ":monoculo:",
+      "file": "emojis/monoculo.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_mascara_medica",
+      "label": "máscara médica",
+      "token": ":mascara_medica:",
+      "file": "emojis/mascara_medica.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_olhos_de_dinheiro",
+      "label": "olhos de dinheiro",
+      "token": ":olhos_de_dinheiro:",
+      "file": "emojis/olhos_de_dinheiro.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_espiando",
+      "label": "espiando",
+      "token": ":espiando:",
+      "file": "emojis/espiando.png",
+      "category": "expressoes"
+    },
+    {
+      "id": "emoji_saudacao",
+      "label": "saudação",
+      "token": ":saudacao:",
+      "file": "emojis/saudacao.png",
+      "category": "expressoes"
     }
   ],
   "chatDisplayPx": 24,
