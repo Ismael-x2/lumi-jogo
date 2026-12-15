@@ -1,0 +1,3 @@
+52 PNGs de roupa/miniatura/recorte verificados: RGBA 1128 x 1394 com transparência.
+1024 planos, 4096 trocas de pose, 36 pares camisa/casaco nas quatro poses validados na lógica com Natal e Azul V5.2.
+Montagem visual local das quatro poses, sobretudo e camiseta independentes. Ainda falta teste visual dentro do jogo e com roupas de outras coleções.

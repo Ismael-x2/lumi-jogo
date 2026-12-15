@@ -1969,5 +1969,1045 @@
     ]
    }
   }
+ },
+ {
+  "id": "item_imperador_chamas_cabelo",
+  "name": "Cabelo do Imperador",
+  "slot": "cabelo",
+  "group": null,
+  "status": "teste",
+  "revision": 1,
+  "compatibleBaseModels": [
+   "base_aprovada_v2"
+  ],
+  "anchorProfile": "v2_536_1392",
+  "thumbnail": "roupas/item_imperador_chamas_cabelo/miniatura_neutra.png",
+  "variants": {
+   "neutra": {
+    "parts": [
+     {
+      "member": "cabelo",
+      "file": "roupas/item_imperador_chamas_cabelo/neutra/membro_integrado.png",
+      "z": 90
+     }
+    ],
+    "integratedParts": [
+     {
+      "member": "membro_integrado",
+      "file": "roupas/item_imperador_chamas_cabelo/neutra/membro_integrado.png",
+      "z": 90
+     }
+    ]
+   },
+   "duas_maos_bolso": {
+    "parts": [
+     {
+      "member": "cabelo",
+      "file": "roupas/item_imperador_chamas_cabelo/duas_maos_bolso/membro_integrado.png",
+      "z": 90
+     }
+    ],
+    "integratedParts": [
+     {
+      "member": "membro_integrado",
+      "file": "roupas/item_imperador_chamas_cabelo/duas_maos_bolso/membro_integrado.png",
+      "z": 90
+     }
+    ]
+   },
+   "uma_mao_bolso": {
+    "parts": [
+     {
+      "member": "cabelo",
+      "file": "roupas/item_imperador_chamas_cabelo/uma_mao_bolso/membro_integrado.png",
+      "z": 90
+     }
+    ],
+    "integratedParts": [
+     {
+      "member": "membro_integrado",
+      "file": "roupas/item_imperador_chamas_cabelo/uma_mao_bolso/membro_integrado.png",
+      "z": 90
+     }
+    ]
+   },
+   "maos_atras": {
+    "parts": [
+     {
+      "member": "cabelo",
+      "file": "roupas/item_imperador_chamas_cabelo/maos_atras/membro_integrado.png",
+      "z": 90
+     }
+    ],
+    "integratedParts": [
+     {
+      "member": "membro_integrado",
+      "file": "roupas/item_imperador_chamas_cabelo/maos_atras/membro_integrado.png",
+      "z": 90
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "item_imperador_chamas_oculos",
+  "name": "Óculos de âmbar",
+  "slot": "oculos",
+  "group": null,
+  "status": "teste",
+  "revision": 1,
+  "compatibleBaseModels": [
+   "base_aprovada_v2"
+  ],
+  "anchorProfile": "v2_536_1392",
+  "thumbnail": "roupas/item_imperador_chamas_oculos/miniatura_neutra.png",
+  "variants": {
+   "neutra": {
+    "parts": [
+     {
+      "member": "oculos",
+      "file": "roupas/item_imperador_chamas_oculos/neutra/membro_integrado.png",
+      "z": 85
+     }
+    ],
+    "integratedParts": [
+     {
+      "member": "membro_integrado",
+      "file": "roupas/item_imperador_chamas_oculos/neutra/membro_integrado.png",
+      "z": 85
+     }
+    ]
+   },
+   "duas_maos_bolso": {
+    "parts": [
+     {
+      "member": "oculos",
+      "file": "roupas/item_imperador_chamas_oculos/duas_maos_bolso/membro_integrado.png",
+      "z": 85
+     }
+    ],
+    "integratedParts": [
+     {
+      "member": "membro_integrado",
+      "file": "roupas/item_imperador_chamas_oculos/duas_maos_bolso/membro_integrado.png",
+      "z": 85
+     }
+    ]
+   },
+   "uma_mao_bolso": {
+    "parts": [
+     {
+      "member": "oculos",
+      "file": "roupas/item_imperador_chamas_oculos/uma_mao_bolso/membro_integrado.png",
+      "z": 85
+     }
+    ],
+    "integratedParts": [
+     {
+      "member": "membro_integrado",
+      "file": "roupas/item_imperador_chamas_oculos/uma_mao_bolso/membro_integrado.png",
+      "z": 85
+     }
+    ]
+   },
+   "maos_atras": {
+    "parts": [
+     {
+      "member": "oculos",
+      "file": "roupas/item_imperador_chamas_oculos/maos_atras/membro_integrado.png",
+      "z": 85
+     }
+    ],
+    "integratedParts": [
+     {
+      "member": "membro_integrado",
+      "file": "roupas/item_imperador_chamas_oculos/maos_atras/membro_integrado.png",
+      "z": 85
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "item_imperador_chamas_mascara",
+  "name": "Máscara das Chamas",
+  "slot": "mascara",
+  "group": null,
+  "status": "teste",
+  "revision": 1,
+  "compatibleBaseModels": [
+   "base_aprovada_v2"
+  ],
+  "anchorProfile": "v2_536_1392",
+  "thumbnail": "roupas/item_imperador_chamas_mascara/miniatura_neutra.png",
+  "variants": {
+   "neutra": {
+    "parts": [
+     {
+      "member": "mascara",
+      "file": "roupas/item_imperador_chamas_mascara/neutra/membro_integrado.png",
+      "z": 80
+     }
+    ],
+    "integratedParts": [
+     {
+      "member": "membro_integrado",
+      "file": "roupas/item_imperador_chamas_mascara/neutra/membro_integrado.png",
+      "z": 80
+     }
+    ]
+   },
+   "duas_maos_bolso": {
+    "parts": [
+     {
+      "member": "mascara",
+      "file": "roupas/item_imperador_chamas_mascara/duas_maos_bolso/membro_integrado.png",
+      "z": 80
+     }
+    ],
+    "integratedParts": [
+     {
+      "member": "membro_integrado",
+      "file": "roupas/item_imperador_chamas_mascara/duas_maos_bolso/membro_integrado.png",
+      "z": 80
+     }
+    ]
+   },
+   "uma_mao_bolso": {
+    "parts": [
+     {
+      "member": "mascara",
+      "file": "roupas/item_imperador_chamas_mascara/uma_mao_bolso/membro_integrado.png",
+      "z": 80
+     }
+    ],
+    "integratedParts": [
+     {
+      "member": "membro_integrado",
+      "file": "roupas/item_imperador_chamas_mascara/uma_mao_bolso/membro_integrado.png",
+      "z": 80
+     }
+    ]
+   },
+   "maos_atras": {
+    "parts": [
+     {
+      "member": "mascara",
+      "file": "roupas/item_imperador_chamas_mascara/maos_atras/membro_integrado.png",
+      "z": 80
+     }
+    ],
+    "integratedParts": [
+     {
+      "member": "membro_integrado",
+      "file": "roupas/item_imperador_chamas_mascara/maos_atras/membro_integrado.png",
+      "z": 80
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "item_imperador_chamas_colar",
+  "name": "Colar da Coroa",
+  "slot": "corrente",
+  "group": null,
+  "status": "teste",
+  "revision": 1,
+  "compatibleBaseModels": [
+   "base_aprovada_v2"
+  ],
+  "anchorProfile": "v2_536_1392",
+  "thumbnail": "roupas/item_imperador_chamas_colar/miniatura_neutra.png",
+  "variants": {
+   "neutra": {
+    "parts": [
+     {
+      "member": "corrente",
+      "file": "roupas/item_imperador_chamas_colar/neutra/membro_integrado.png",
+      "z": 75
+     }
+    ],
+    "integratedParts": [
+     {
+      "member": "membro_integrado",
+      "file": "roupas/item_imperador_chamas_colar/neutra/membro_integrado.png",
+      "z": 75
+     }
+    ]
+   },
+   "duas_maos_bolso": {
+    "parts": [
+     {
+      "member": "corrente",
+      "file": "roupas/item_imperador_chamas_colar/duas_maos_bolso/membro_integrado.png",
+      "z": 75
+     }
+    ],
+    "integratedParts": [
+     {
+      "member": "membro_integrado",
+      "file": "roupas/item_imperador_chamas_colar/duas_maos_bolso/membro_integrado.png",
+      "z": 75
+     }
+    ]
+   },
+   "uma_mao_bolso": {
+    "parts": [
+     {
+      "member": "corrente",
+      "file": "roupas/item_imperador_chamas_colar/uma_mao_bolso/membro_integrado.png",
+      "z": 75
+     }
+    ],
+    "integratedParts": [
+     {
+      "member": "membro_integrado",
+      "file": "roupas/item_imperador_chamas_colar/uma_mao_bolso/membro_integrado.png",
+      "z": 75
+     }
+    ]
+   },
+   "maos_atras": {
+    "parts": [
+     {
+      "member": "corrente",
+      "file": "roupas/item_imperador_chamas_colar/maos_atras/membro_integrado.png",
+      "z": 75
+     }
+    ],
+    "integratedParts": [
+     {
+      "member": "membro_integrado",
+      "file": "roupas/item_imperador_chamas_colar/maos_atras/membro_integrado.png",
+      "z": 75
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "item_imperador_chamas_sobretudo",
+  "name": "Sobretudo do Dragão",
+  "slot": "casaco",
+  "group": "superior",
+  "status": "teste",
+  "revision": 1,
+  "compatibleBaseModels": [
+   "base_aprovada_v2"
+  ],
+  "anchorProfile": "v2_536_1392",
+  "thumbnail": "roupas/item_imperador_chamas_sobretudo/miniatura_neutra.png",
+  "variants": {
+   "neutra": {
+    "parts": [
+     {
+      "member": "tronco",
+      "file": "roupas/item_imperador_chamas_sobretudo/neutra/membro_integrado.png",
+      "z": 48
+     },
+     {
+      "member": "braco_direito",
+      "hidden": true
+     },
+     {
+      "member": "braco_esquerdo",
+      "hidden": true
+     },
+     {
+      "member": "mao_direita",
+      "hidden": true
+     },
+     {
+      "member": "mao_esquerda",
+      "hidden": true
+     }
+    ],
+    "integratedParts": [
+     {
+      "member": "membro_integrado",
+      "file": "roupas/item_imperador_chamas_sobretudo/neutra/membro_integrado.png",
+      "z": 48
+     }
+    ],
+    "acceptsUniversalInner": true,
+    "integratedBody": true,
+    "withInnerParts": [
+     {
+      "member": "tronco",
+      "file": "roupas/item_imperador_chamas_sobretudo/neutra/membro_integrado.png",
+      "z": 48
+     },
+     {
+      "member": "braco_direito",
+      "hidden": true
+     },
+     {
+      "member": "braco_esquerdo",
+      "hidden": true
+     },
+     {
+      "member": "mao_direita",
+      "hidden": true
+     },
+     {
+      "member": "mao_esquerda",
+      "hidden": true
+     }
+    ],
+    "withInnerIntegratedParts": [
+     {
+      "member": "membro_integrado",
+      "file": "roupas/item_imperador_chamas_sobretudo/neutra/membro_integrado.png",
+      "z": 48
+     }
+    ],
+    "innerClip": "roupas/item_imperador_chamas_sobretudo/neutra/limite_abertura.png",
+    "innerLayerMode": "visibleOpeningAbove",
+    "precomposedInnerById": {
+     "item_imperador_chamas_camiseta": {
+      "innerRevision": 1,
+      "parts": [
+       {
+        "member": "membro_integrado",
+        "file": "roupas/item_imperador_chamas_sobretudo/neutra/membro_com_camiseta.png",
+        "z": 48
+       }
+      ]
+     }
+    }
+   },
+   "duas_maos_bolso": {
+    "parts": [
+     {
+      "member": "tronco",
+      "file": "roupas/item_imperador_chamas_sobretudo/duas_maos_bolso/membro_integrado.png",
+      "z": 48
+     },
+     {
+      "member": "braco_direito",
+      "hidden": true
+     },
+     {
+      "member": "braco_esquerdo",
+      "hidden": true
+     },
+     {
+      "member": "mao_direita",
+      "hidden": true
+     },
+     {
+      "member": "mao_esquerda",
+      "hidden": true
+     }
+    ],
+    "integratedParts": [
+     {
+      "member": "membro_integrado",
+      "file": "roupas/item_imperador_chamas_sobretudo/duas_maos_bolso/membro_integrado.png",
+      "z": 48
+     }
+    ],
+    "pocketProfile": "v2_pocket_standard",
+    "pocketPolicy": "independent",
+    "acceptsUniversalInner": true,
+    "integratedBody": true,
+    "withInnerParts": [
+     {
+      "member": "tronco",
+      "file": "roupas/item_imperador_chamas_sobretudo/duas_maos_bolso/membro_integrado.png",
+      "z": 48
+     },
+     {
+      "member": "braco_direito",
+      "hidden": true
+     },
+     {
+      "member": "braco_esquerdo",
+      "hidden": true
+     },
+     {
+      "member": "mao_direita",
+      "hidden": true
+     },
+     {
+      "member": "mao_esquerda",
+      "hidden": true
+     }
+    ],
+    "withInnerIntegratedParts": [
+     {
+      "member": "membro_integrado",
+      "file": "roupas/item_imperador_chamas_sobretudo/duas_maos_bolso/membro_integrado.png",
+      "z": 48
+     }
+    ],
+    "innerClip": "roupas/item_imperador_chamas_sobretudo/duas_maos_bolso/limite_abertura.png",
+    "innerLayerMode": "visibleOpeningAbove",
+    "precomposedInnerById": {
+     "item_imperador_chamas_camiseta": {
+      "innerRevision": 1,
+      "parts": [
+       {
+        "member": "membro_integrado",
+        "file": "roupas/item_imperador_chamas_sobretudo/duas_maos_bolso/membro_com_camiseta.png",
+        "z": 48
+       }
+      ]
+     }
+    }
+   },
+   "uma_mao_bolso": {
+    "parts": [
+     {
+      "member": "tronco",
+      "file": "roupas/item_imperador_chamas_sobretudo/uma_mao_bolso/membro_integrado.png",
+      "z": 48
+     },
+     {
+      "member": "braco_direito",
+      "hidden": true
+     },
+     {
+      "member": "braco_esquerdo",
+      "hidden": true
+     },
+     {
+      "member": "mao_direita",
+      "hidden": true
+     },
+     {
+      "member": "mao_esquerda",
+      "hidden": true
+     }
+    ],
+    "integratedParts": [
+     {
+      "member": "membro_integrado",
+      "file": "roupas/item_imperador_chamas_sobretudo/uma_mao_bolso/membro_integrado.png",
+      "z": 48
+     }
+    ],
+    "pocketProfile": "v2_pocket_standard",
+    "pocketPolicy": "independent",
+    "acceptsUniversalInner": true,
+    "integratedBody": true,
+    "withInnerParts": [
+     {
+      "member": "tronco",
+      "file": "roupas/item_imperador_chamas_sobretudo/uma_mao_bolso/membro_integrado.png",
+      "z": 48
+     },
+     {
+      "member": "braco_direito",
+      "hidden": true
+     },
+     {
+      "member": "braco_esquerdo",
+      "hidden": true
+     },
+     {
+      "member": "mao_direita",
+      "hidden": true
+     },
+     {
+      "member": "mao_esquerda",
+      "hidden": true
+     }
+    ],
+    "withInnerIntegratedParts": [
+     {
+      "member": "membro_integrado",
+      "file": "roupas/item_imperador_chamas_sobretudo/uma_mao_bolso/membro_integrado.png",
+      "z": 48
+     }
+    ],
+    "innerClip": "roupas/item_imperador_chamas_sobretudo/uma_mao_bolso/limite_abertura.png",
+    "innerLayerMode": "visibleOpeningAbove",
+    "precomposedInnerById": {
+     "item_imperador_chamas_camiseta": {
+      "innerRevision": 1,
+      "parts": [
+       {
+        "member": "membro_integrado",
+        "file": "roupas/item_imperador_chamas_sobretudo/uma_mao_bolso/membro_com_camiseta.png",
+        "z": 48
+       }
+      ]
+     }
+    }
+   },
+   "maos_atras": {
+    "parts": [
+     {
+      "member": "tronco",
+      "file": "roupas/item_imperador_chamas_sobretudo/maos_atras/membro_integrado.png",
+      "z": 48
+     },
+     {
+      "member": "braco_direito",
+      "hidden": true
+     },
+     {
+      "member": "braco_esquerdo",
+      "hidden": true
+     },
+     {
+      "member": "mao_direita",
+      "hidden": true
+     },
+     {
+      "member": "mao_esquerda",
+      "hidden": true
+     }
+    ],
+    "integratedParts": [
+     {
+      "member": "membro_integrado",
+      "file": "roupas/item_imperador_chamas_sobretudo/maos_atras/membro_integrado.png",
+      "z": 48
+     }
+    ],
+    "acceptsUniversalInner": true,
+    "integratedBody": true,
+    "withInnerParts": [
+     {
+      "member": "tronco",
+      "file": "roupas/item_imperador_chamas_sobretudo/maos_atras/membro_integrado.png",
+      "z": 48
+     },
+     {
+      "member": "braco_direito",
+      "hidden": true
+     },
+     {
+      "member": "braco_esquerdo",
+      "hidden": true
+     },
+     {
+      "member": "mao_direita",
+      "hidden": true
+     },
+     {
+      "member": "mao_esquerda",
+      "hidden": true
+     }
+    ],
+    "withInnerIntegratedParts": [
+     {
+      "member": "membro_integrado",
+      "file": "roupas/item_imperador_chamas_sobretudo/maos_atras/membro_integrado.png",
+      "z": 48
+     }
+    ],
+    "innerClip": "roupas/item_imperador_chamas_sobretudo/maos_atras/limite_abertura.png",
+    "innerLayerMode": "visibleOpeningAbove",
+    "precomposedInnerById": {
+     "item_imperador_chamas_camiseta": {
+      "innerRevision": 1,
+      "parts": [
+       {
+        "member": "membro_integrado",
+        "file": "roupas/item_imperador_chamas_sobretudo/maos_atras/membro_com_camiseta.png",
+        "z": 48
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "item_imperador_chamas_camiseta",
+  "name": "Camiseta da Coroa",
+  "slot": "camisa",
+  "group": "superior",
+  "status": "teste",
+  "revision": 1,
+  "compatibleBaseModels": [
+   "base_aprovada_v2"
+  ],
+  "anchorProfile": "v2_536_1392",
+  "thumbnail": "roupas/item_imperador_chamas_camiseta/miniatura_neutra.png",
+  "variants": {
+   "neutra": {
+    "parts": [
+     {
+      "member": "tronco",
+      "file": "roupas/item_imperador_chamas_camiseta/neutra/membro_integrado.png",
+      "z": 40
+     },
+     {
+      "member": "braco_direito",
+      "hidden": true
+     },
+     {
+      "member": "braco_esquerdo",
+      "hidden": true
+     },
+     {
+      "member": "mao_direita",
+      "hidden": true
+     },
+     {
+      "member": "mao_esquerda",
+      "hidden": true
+     }
+    ],
+    "integratedParts": [
+     {
+      "member": "membro_integrado",
+      "file": "roupas/item_imperador_chamas_camiseta/neutra/membro_integrado.png",
+      "z": 40
+     }
+    ],
+    "withOuterParts": [
+     {
+      "member": "tecido_interno",
+      "file": "roupas/item_imperador_chamas_camiseta/neutra/tecido_interno.png",
+      "z": 44
+     }
+    ],
+    "innerInterface": "v2_fabric_only",
+    "integratedBody": true
+   },
+   "duas_maos_bolso": {
+    "parts": [
+     {
+      "member": "tronco",
+      "file": "roupas/item_imperador_chamas_camiseta/duas_maos_bolso/membro_integrado.png",
+      "z": 40
+     },
+     {
+      "member": "braco_direito",
+      "hidden": true
+     },
+     {
+      "member": "braco_esquerdo",
+      "hidden": true
+     },
+     {
+      "member": "mao_direita",
+      "hidden": true
+     },
+     {
+      "member": "mao_esquerda",
+      "hidden": true
+     }
+    ],
+    "integratedParts": [
+     {
+      "member": "membro_integrado",
+      "file": "roupas/item_imperador_chamas_camiseta/duas_maos_bolso/membro_integrado.png",
+      "z": 40
+     }
+    ],
+    "pocketProfile": "v2_pocket_standard",
+    "pocketPolicy": "independent",
+    "withOuterParts": [
+     {
+      "member": "tecido_interno",
+      "file": "roupas/item_imperador_chamas_camiseta/duas_maos_bolso/tecido_interno.png",
+      "z": 44
+     }
+    ],
+    "innerInterface": "v2_fabric_only",
+    "integratedBody": true
+   },
+   "uma_mao_bolso": {
+    "parts": [
+     {
+      "member": "tronco",
+      "file": "roupas/item_imperador_chamas_camiseta/uma_mao_bolso/membro_integrado.png",
+      "z": 40
+     },
+     {
+      "member": "braco_direito",
+      "hidden": true
+     },
+     {
+      "member": "braco_esquerdo",
+      "hidden": true
+     },
+     {
+      "member": "mao_direita",
+      "hidden": true
+     },
+     {
+      "member": "mao_esquerda",
+      "hidden": true
+     }
+    ],
+    "integratedParts": [
+     {
+      "member": "membro_integrado",
+      "file": "roupas/item_imperador_chamas_camiseta/uma_mao_bolso/membro_integrado.png",
+      "z": 40
+     }
+    ],
+    "pocketProfile": "v2_pocket_standard",
+    "pocketPolicy": "independent",
+    "withOuterParts": [
+     {
+      "member": "tecido_interno",
+      "file": "roupas/item_imperador_chamas_camiseta/uma_mao_bolso/tecido_interno.png",
+      "z": 44
+     }
+    ],
+    "innerInterface": "v2_fabric_only",
+    "integratedBody": true
+   },
+   "maos_atras": {
+    "parts": [
+     {
+      "member": "tronco",
+      "file": "roupas/item_imperador_chamas_camiseta/maos_atras/membro_integrado.png",
+      "z": 40
+     },
+     {
+      "member": "braco_direito",
+      "hidden": true
+     },
+     {
+      "member": "braco_esquerdo",
+      "hidden": true
+     },
+     {
+      "member": "mao_direita",
+      "hidden": true
+     },
+     {
+      "member": "mao_esquerda",
+      "hidden": true
+     }
+    ],
+    "integratedParts": [
+     {
+      "member": "membro_integrado",
+      "file": "roupas/item_imperador_chamas_camiseta/maos_atras/membro_integrado.png",
+      "z": 40
+     }
+    ],
+    "withOuterParts": [
+     {
+      "member": "tecido_interno",
+      "file": "roupas/item_imperador_chamas_camiseta/maos_atras/tecido_interno.png",
+      "z": 44
+     }
+    ],
+    "innerInterface": "v2_fabric_only",
+    "integratedBody": true
+   }
+  }
+ },
+ {
+  "id": "item_imperador_chamas_calca",
+  "name": "Calça das Chamas",
+  "slot": "calcas",
+  "group": "inferior",
+  "status": "teste",
+  "revision": 1,
+  "compatibleBaseModels": [
+   "base_aprovada_v2"
+  ],
+  "anchorProfile": "v2_536_1392",
+  "thumbnail": "roupas/item_imperador_chamas_calca/miniatura_neutra.png",
+  "variants": {
+   "neutra": {
+    "parts": [
+     {
+      "member": "cos",
+      "file": "roupas/item_imperador_chamas_calca/neutra/membro_integrado.png",
+      "z": 20
+     },
+     {
+      "member": "perna_direita",
+      "hidden": true
+     },
+     {
+      "member": "perna_esquerda",
+      "hidden": true
+     }
+    ],
+    "integratedParts": [
+     {
+      "member": "membro_integrado",
+      "file": "roupas/item_imperador_chamas_calca/neutra/membro_integrado.png",
+      "z": 20
+     }
+    ]
+   },
+   "duas_maos_bolso": {
+    "parts": [
+     {
+      "member": "cos",
+      "file": "roupas/item_imperador_chamas_calca/duas_maos_bolso/membro_integrado.png",
+      "z": 20
+     },
+     {
+      "member": "perna_direita",
+      "hidden": true
+     },
+     {
+      "member": "perna_esquerda",
+      "hidden": true
+     }
+    ],
+    "integratedParts": [
+     {
+      "member": "membro_integrado",
+      "file": "roupas/item_imperador_chamas_calca/duas_maos_bolso/membro_integrado.png",
+      "z": 20
+     }
+    ],
+    "pocketProfile": "v2_pocket_standard",
+    "pocketPolicy": "independent"
+   },
+   "uma_mao_bolso": {
+    "parts": [
+     {
+      "member": "cos",
+      "file": "roupas/item_imperador_chamas_calca/uma_mao_bolso/membro_integrado.png",
+      "z": 20
+     },
+     {
+      "member": "perna_direita",
+      "hidden": true
+     },
+     {
+      "member": "perna_esquerda",
+      "hidden": true
+     }
+    ],
+    "integratedParts": [
+     {
+      "member": "membro_integrado",
+      "file": "roupas/item_imperador_chamas_calca/uma_mao_bolso/membro_integrado.png",
+      "z": 20
+     }
+    ],
+    "pocketProfile": "v2_pocket_standard",
+    "pocketPolicy": "independent"
+   },
+   "maos_atras": {
+    "parts": [
+     {
+      "member": "cos",
+      "file": "roupas/item_imperador_chamas_calca/maos_atras/membro_integrado.png",
+      "z": 20
+     },
+     {
+      "member": "perna_direita",
+      "hidden": true
+     },
+     {
+      "member": "perna_esquerda",
+      "hidden": true
+     }
+    ],
+    "integratedParts": [
+     {
+      "member": "membro_integrado",
+      "file": "roupas/item_imperador_chamas_calca/maos_atras/membro_integrado.png",
+      "z": 20
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "item_imperador_chamas_botas",
+  "name": "Botas Imperiais",
+  "slot": "sapatos",
+  "group": "pes",
+  "status": "teste",
+  "revision": 1,
+  "compatibleBaseModels": [
+   "base_aprovada_v2"
+  ],
+  "anchorProfile": "v2_536_1392",
+  "thumbnail": "roupas/item_imperador_chamas_botas/miniatura_neutra.png",
+  "variants": {
+   "neutra": {
+    "parts": [
+     {
+      "member": "pe_direito",
+      "file": "roupas/item_imperador_chamas_botas/neutra/membro_integrado.png",
+      "z": 30
+     },
+     {
+      "member": "pe_esquerdo",
+      "hidden": true
+     }
+    ],
+    "integratedParts": [
+     {
+      "member": "membro_integrado",
+      "file": "roupas/item_imperador_chamas_botas/neutra/membro_integrado.png",
+      "z": 30
+     }
+    ]
+   },
+   "duas_maos_bolso": {
+    "parts": [
+     {
+      "member": "pe_direito",
+      "file": "roupas/item_imperador_chamas_botas/duas_maos_bolso/membro_integrado.png",
+      "z": 30
+     },
+     {
+      "member": "pe_esquerdo",
+      "hidden": true
+     }
+    ],
+    "integratedParts": [
+     {
+      "member": "membro_integrado",
+      "file": "roupas/item_imperador_chamas_botas/duas_maos_bolso/membro_integrado.png",
+      "z": 30
+     }
+    ]
+   },
+   "uma_mao_bolso": {
+    "parts": [
+     {
+      "member": "pe_direito",
+      "file": "roupas/item_imperador_chamas_botas/uma_mao_bolso/membro_integrado.png",
+      "z": 30
+     },
+     {
+      "member": "pe_esquerdo",
+      "hidden": true
+     }
+    ],
+    "integratedParts": [
+     {
+      "member": "membro_integrado",
+      "file": "roupas/item_imperador_chamas_botas/uma_mao_bolso/membro_integrado.png",
+      "z": 30
+     }
+    ]
+   },
+   "maos_atras": {
+    "parts": [
+     {
+      "member": "pe_direito",
+      "file": "roupas/item_imperador_chamas_botas/maos_atras/membro_integrado.png",
+      "z": 30
+     },
+     {
+      "member": "pe_esquerdo",
+      "hidden": true
+     }
+    ],
+    "integratedParts": [
+     {
+      "member": "membro_integrado",
+      "file": "roupas/item_imperador_chamas_botas/maos_atras/membro_integrado.png",
+      "z": 30
+     }
+    ]
+   }
+  }
  }
 ]

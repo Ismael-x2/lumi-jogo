@@ -997,7 +997,7 @@ function renderV4(){const el=$('v3skins');if(!el)return;const L=L4(),its=v4Itens
  const grupos=[{id:LS,nome:'Guardião Azul',thumb:L.cfg.legacySet.thumbnail,set:true,its:its.filter(ehG)}];
  // skins de peças avulsas: card com a MINIATURA DA SKIN COMPLETA (regra do proprietário). Skin nova = uma linha aqui
  // + miniatura gerada das camadas reais com: python3 tools/miniatura_skin.py <prefixo> vestuario_v4/<pasta>/miniatura_conjunto.png
- const COLECOES=[{pre:'item_natal_',id:'natal',nome:'Guardião de Natal',thumb:'natal/miniatura_conjunto.png'}];
+ const COLECOES=[{pre:'item_natal_',id:'natal',nome:'Guardião de Natal',thumb:'natal/miniatura_conjunto.png'},{pre:'item_imperador_chamas_',id:'imperador',nome:'Imperador das Chamas',thumb:'imperador/miniatura_conjunto.png'}];
  for(const c of COLECOES){const p=its.filter(i=>i.id.startsWith(c.pre));if(p.length)grupos.push({id:c.id,nome:c.nome,thumb:c.thumb,skin:true,its:p})}
  const ehN=i=>COLECOES.some(c=>i.id.startsWith(c.pre)),resto=its.filter(i=>!ehG(i)&&!ehN(i));if(resto.length)grupos.push({id:'outras',nome:'Outras peças',thumb:resto[0].thumbnail,its:resto});
  const SL={chapeu:'Chapéu',oculos:'Óculos',mascara:'Máscara',corrente:'Corrente',casaco:'Casaco',camisa:'Camisa',calcas:'Calça',sapatos:'Calçado',cabelo:'Cabelo',rosto:'Rosto',costas:'Costas',acessorios:'Acessório'};
@@ -1398,11 +1398,11 @@ load().then(()=>{
 <script src="boneco_neve.js"></script>
 <script type="module">
 // vestiário V4.1 por membros e poses: resolvedor, catálogo (8 peças + conjunto legado) e atlas sem perda
-import cfg from './vestuario_v4/config.mjs?v=166b36a072';
-import catalogo from './vestuario_v4/catalogo.mjs?v=166b36a072';
-import * as V from './vestuario_v4/vestuario.mjs?v=166b36a072';
-import atlas, {atlasSize} from './vestuario_v4/atlas.mjs?v=166b36a072';
-try{window.LumiVestuarioV4={cfg,V,cat:V.indexCatalog(catalogo),atlas,atlasSize,versao:'166b36a072'};dispatchEvent(new Event('lumi-vestuario-v4'))}catch(e){console.error('[vestuário v4] catálogo inválido:',e.message)}
+import cfg from './vestuario_v4/config.mjs?v=f9a0083647';
+import catalogo from './vestuario_v4/catalogo.mjs?v=f9a0083647';
+import * as V from './vestuario_v4/vestuario.mjs?v=f9a0083647';
+import atlas, {atlasSize} from './vestuario_v4/atlas.mjs?v=f9a0083647';
+try{window.LumiVestuarioV4={cfg,V,cat:V.indexCatalog(catalogo),atlas,atlasSize,versao:'f9a0083647'};dispatchEvent(new Event('lumi-vestuario-v4'))}catch(e){console.error('[vestuário v4] catálogo inválido:',e.message)}
 </script>
 <script src="emojis.js"></script>
 <script src="mundo.js"></script>
