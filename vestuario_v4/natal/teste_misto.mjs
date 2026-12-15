@@ -1,0 +1,4 @@
+import {readFileSync} from 'node:fs';import cfg from './config.mjs';import natal from './catalogo_natal.mjs';import {indexCatalog,renderPlan,newState} from './vestuario.mjs';
+const inputs=process.argv.slice(2);if(inputs.length!==2){console.log('Uso: node teste_misto.mjs catalogo_azul.json atualizacao_v52.json');process.exit(0)}
+const m=new Map();for(const f of inputs)for(const i of JSON.parse(readFileSync(f)))m.set(i.id,i);const all=[...m.values(),...natal],cat=indexCatalog(all),owned=new Set(all.map(i=>i.id));const slots=[...new Set(natal.map(i=>i.slot))];let n=0;function run(pos,eq,pose){if(pos===slots.length){renderPlan({...newState(),pose,equipped:eq},cat,owned,{allowTest:true});n++;return;}const slot=slots[pos];run(pos+1,eq,pose);for(const i of all.filter(i=>i.slot===slot)){run(pos+1,{...eq,[slot]:i.id},pose);}}
+for(const pose of cfg.requiredPoses)run(0,{},pose);console.log(n+' planos mistos aprovados (lógica, não inspeção visual).');

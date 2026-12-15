@@ -1,0 +1,1 @@
+68 PNGs de equipagem RGBA 1128x1394 conferidos. 2048 planos locais e 8192 trocas de pose. Combinações mistas com Guardião Azul: ver teste_misto.mjs. Card: sintaxe JS conferida; teste real no navegador/game ainda necessário. Não inclui variantes de dança.
