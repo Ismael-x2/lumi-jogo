@@ -230,6 +230,8 @@ html body[data-page=natal] :is(.tab-handle,.troca){display:none} /* a tela do ev
 .pf-est-it h3{margin:0;font-size:19px}.pf-est-it h3 b{color:var(--mute);font-size:15px}.pf-est-it small{display:block;color:var(--mute);font-size:13px;margin:2px 0 10px}
 .pf-est-st{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 0;min-height:46px}.pf-est-st>*{width:clamp(34px,10vw,46px);height:clamp(34px,10vw,46px);margin:0 -3px;object-fit:contain;filter:drop-shadow(0 2px 3px #0004)}
 .pf-est-st .vazio{display:flex;width:auto;height:auto;opacity:.25;filter:grayscale(1)}.pf-est-st .vazio>*{width:clamp(34px,10vw,46px);height:clamp(34px,10vw,46px);margin:0 -3px;object-fit:contain}.pf-est-vazia{color:var(--mute);text-align:center}
+.pf-tit-ant{display:block;width:100%;max-width:640px;margin:0 auto;padding:20px 16px;border:0;border-radius:18px;background:var(--card);color:var(--ink);font:700 clamp(17px,4.8vw,20px) system-ui,sans-serif;cursor:pointer}
+.pf-tit-ant:focus-visible{outline:3px solid var(--acc);outline-offset:3px}.pf-tit-ant-lista{display:grid;gap:12px}.pf-tit-ant-lista[hidden]{display:none}
 .pf-aut-it{position:relative;padding:22px 16px 18px;border-radius:24px}
 .pf-aut-it.on{border:3px solid #5cc15c;background:color-mix(in srgb,#5cc15c 12%,var(--card));box-shadow:none}
 .pf-aut-it.on::after{content:'';position:absolute;top:20px;right:22px;width:30px;height:22px;background:#5cc15c;clip-path:polygon(0 55%,14% 40%,38% 64%,86% 0,100% 15%,38% 94%)}
@@ -1370,11 +1372,14 @@ const estrelasDe=a=>a.estrelas?[...a.estrelas].map(c=>`<img class="est-${c}${'ra
 const auraDe=a=>a.aura?`<div class="pf-aura" style="--aura:${a.aura}" aria-hidden="true">${window.__arm?__arm.heroi():''}</div>`:'';
 const pontosMeus=()=>{const A=window.LUMI_AUT;return A&&Number.isFinite(A.pontos)?A.pontos+(A.pontas||0):(typeof PREVIA_PONTOS==='number'?PREVIA_PONTOS:0)};
 function pfEstAbrir(){const pts=pontosMeus();let on=0;AUTORIDADES.forEach((a,i)=>{if(pts>=a.pontos)on=i});
- $('pfEstLista').innerHTML=AUTORIDADES.map((a,i)=>{const feito=i<=on,prox=i===on+1;
+ const card=(a,i)=>{const feito=i<=on,prox=i===on+1;
   const pct=prox?Math.max(0,Math.min(100,Math.floor(100*(pts-AUTORIDADES[on].pontos)/Math.max(1,a.pontos-AUTORIDADES[on].pontos)))):0;
   const lista=a.beneficios.length?`<ul class="pf-benef${feito?'':' mais'}">${a.beneficios.map((b,k)=>`<li><span>${esc(b)}</span>${(a.novo||[]).includes(k)?'<em class="pf-new">New</em>':''}</li>`).join('')}</ul>`:'';
-  return `<section class="pf-est-it pf-aut-it${i===on?' on':''}"${i===on?' aria-current="true"':''}>${auraDe(a)}<h3>${esc(a.nome)}</h3>${i===on&&i>0?`<span class="pf-tit-n">${i} título(s) de ${TITULOS_TOTAL}</span>`:''}<div class="pf-est-st" aria-label="${esc(a.nome)}: ${a.pontos} pontos">${estrelasDe(a)}</div>${prox?`<div class="pf-prog" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso até ${esc(a.nome)}"><i style="width:${pct}%"></i><b>${pct}%</b></div>`:''}${lista}${prox?'<button type="button" class="pf-aumentar">Aumentar</button>':''}${a.beneficios.length?'<button type="button" class="pf-benef-mais" data-t="'+i+'" data-feito="'+(feito?1:0)+'">Mais sobre benefícios <span aria-hidden="true">›</span></button>':''}</section>`}).join('');
- $('pfEstDlg').showModal();const atual=$('pfEstLista').querySelector('.on');if(atual&&on>1)atual.scrollIntoView({block:'center'})}
+  return `<section class="pf-est-it pf-aut-it${i===on?' on':''}"${i===on?' aria-current="true"':''}>${auraDe(a)}<h3>${esc(a.nome)}</h3>${i===on&&i>0?`<span class="pf-tit-n">${i} título(s) de ${TITULOS_TOTAL}</span>`:''}<div class="pf-est-st" aria-label="${esc(a.nome)}: ${a.pontos} pontos">${estrelasDe(a)}</div>${prox?`<div class="pf-prog" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso até ${esc(a.nome)}"><i style="width:${pct}%"></i><b>${pct}%</b></div>`:''}${lista}${prox?'<button type="button" class="pf-aumentar">Aumentar</button>':''}${a.beneficios.length?'<button type="button" class="pf-benef-mais" data-t="'+i+'" data-feito="'+(feito?1:0)+'">Mais sobre benefícios <span aria-hidden="true">›</span></button>':''}</section>`};
+ // os títulos que você já passou ficam guardados em "Títulos anteriores"; aparecem o atual, o próximo (com a barra) e os de cima
+ $('pfEstLista').innerHTML=(on>0?`<button type="button" class="pf-tit-ant" id="pfTitAnt" aria-expanded="false" aria-controls="pfTitAntLista">Títulos anteriores</button><div class="pf-tit-ant-lista" id="pfTitAntLista" hidden>${AUTORIDADES.slice(0,on).map(card).join('')}</div>`:'')+AUTORIDADES.slice(on).map((a,k)=>card(a,k+on)).join('');
+
+ $('pfEstDlg').showModal()}
 // "Mais sobre benefícios": folha de baixo com cada benefício do título e a explicação (quando houver)
 function pfBshAbrir(i,feito){const a=AUTORIDADES[i];if(!a)return;
  $('pfBshLista').innerHTML=a.beneficios.map((b,k)=>{const d=(a.detalhes||[])[k];return `<li class="${feito?'ok':'mais'}"><div><h3>${esc(b)}</h3>${d?`<p>${esc(d).replace(/\*([^*]+)\*/g,'<b class="pf-bsh-dest">$1</b>').replace(/\{moeda\}/g,'<img class="pf-bsh-moeda" src="assets/fonte/premio_moeda.png" alt="u.c" width="26" height="26">')}</p>`:''}</div></li>`}).join('');
@@ -1383,7 +1388,9 @@ function pfBshFechar(){const s=$('pfBsh');if(s.hidden)return false;s.hidden=true
 $('pfBsh').addEventListener('click',e=>{if(e.target.closest('[data-fecha]'))pfBshFechar()});
 $('pfEstDlg').addEventListener('cancel',e=>{if(pfBshFechar())e.preventDefault()});
 $('pfEstDlg').addEventListener('close',()=>{$('pfBsh').hidden=true});
-$('pfEstLista').addEventListener('click',e=>{const mb=e.target.closest('.pf-benef-mais');if(mb)pfBshAbrir(+mb.dataset.t,mb.dataset.feito==='1');if(e.target.closest('.pf-aumentar')){$('pfEstDlg').close();const b=$('drAut');if(b)b.click()}}); // Aumentar: abre o painel de Autoridade (compra, códigos, recompensas)
+$('pfEstLista').addEventListener('click',e=>{const ta=e.target.closest('#pfTitAnt');
+ if(ta){const l=$('pfTitAntLista'),abrir=l.hidden;l.hidden=!abrir;ta.setAttribute('aria-expanded',String(abrir));ta.textContent=abrir?'Ocultar títulos anteriores':'Títulos anteriores';return}
+ const mb=e.target.closest('.pf-benef-mais');if(mb)pfBshAbrir(+mb.dataset.t,mb.dataset.feito==='1');if(e.target.closest('.pf-aumentar')){$('pfEstDlg').close();const b=$('drAut');if(b)b.click()}}); // Aumentar: abre o painel de Autoridade (compra, códigos, recompensas)
 $('pfAutRow').onclick=pfEstAbrir;$('pfAutRow').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pfEstAbrir()}};
 $('pfEstX').onclick=()=>$('pfEstDlg').close();
 // ícones do topo como no jogo: envelope abre o chat do planeta; os quadrados voltam ao planeta
