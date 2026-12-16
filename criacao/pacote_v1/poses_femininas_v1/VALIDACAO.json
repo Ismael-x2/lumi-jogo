@@ -1,0 +1,64 @@
+{
+  "neutralOriginalIdentical": true,
+  "headAndLowerLegsShared": true,
+  "topAlpha128": 163,
+  "bottomAlpha128Inclusive": 1390,
+  "files": {
+    "neutra": {
+      "canvas": [
+        1128,
+        1394
+      ],
+      "mode": "RGBA",
+      "visibleBoundsAlpha128": [
+        331,
+        163,
+        741,
+        1391
+      ],
+      "sha256": "d40f4ad391d89e15e716e5d20c606b73b28faf127647b54cdee257917d156c25"
+    },
+    "duas_maos_bolso": {
+      "canvas": [
+        1128,
+        1394
+      ],
+      "mode": "RGBA",
+      "visibleBoundsAlpha128": [
+        329,
+        163,
+        743,
+        1391
+      ],
+      "sha256": "6178327bf170399f48edd7d45f9f377c9ae56501a89c65d41db96d133d44f532"
+    },
+    "uma_mao_bolso": {
+      "canvas": [
+        1128,
+        1394
+      ],
+      "mode": "RGBA",
+      "visibleBoundsAlpha128": [
+        330,
+        163,
+        730,
+        1391
+      ],
+      "sha256": "6f4046cd7da8d50236bdf36d68dada2657ff561c10d0a6810becb100b7bbda55"
+    },
+    "maos_atras": {
+      "canvas": [
+        1128,
+        1394
+      ],
+      "mode": "RGBA",
+      "visibleBoundsAlpha128": [
+        373,
+        163,
+        698,
+        1391
+      ],
+      "sha256": "1499dca0a31078240420df1a422511b8c813cf9d3d090102a01db3beb0426dfe"
+    }
+  }
+}

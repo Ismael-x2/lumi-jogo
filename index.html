@@ -201,6 +201,20 @@ html body[data-page=natal] :is(.tab-handle,.troca){display:none} /* a tela do ev
 .pf-est{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;box-sizing:border-box;padding:calc(14px + env(safe-area-inset-top)) max(4vw,14px) calc(28px + env(safe-area-inset-bottom));border:0;border-radius:0;background:var(--bg);color:var(--ink);overflow:auto}
 .pf-est-top{display:flex;align-items:center;gap:12px;max-width:640px;margin:0 auto 16px}.pf-est .pf-ic{position:static;flex:none;-webkit-tap-highlight-color:transparent}.pf-est .pf-ic:focus,.pf-est .pf-ic:focus-visible{outline:0}.pf-est-top h2{margin:0;font:700 clamp(24px,7vw,32px)/1.1 Rubik,system-ui,sans-serif}.pf-est-top p{margin:2px 0 0;color:var(--mute);font-size:14px}
 .pf-est-lista{display:grid;gap:12px;max-width:640px;margin:0 auto}
+.pf-est-tt{flex:1;min-width:0}.pf-est-tt h2#pfEstTit{font-size:clamp(20px,5.8vw,28px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-est-top .pf-est-mail,.pf-est-top .pf-est-troca{color:var(--acc);background:none;backdrop-filter:none;width:40px}.pf-est-top .pf-est-mail svg,.pf-est-top .pf-est-troca svg{width:30px;height:30px}
+.pf-calc{display:flex;align-items:center;gap:12px;width:100%;max-width:640px;margin:0 auto 16px;padding:14px 16px;border:0;border-radius:18px;background:var(--card);color:var(--mute);font:500 clamp(15px,4.2vw,18px)/1.2 system-ui,sans-serif;text-align:right;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pf-calc:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.pf-calc-ic{display:flex;align-items:center;flex:none}.pf-calc-ic img{display:block;object-fit:contain;filter:drop-shadow(0 2px 3px #0006)}.pf-calc-ic img+img{margin-left:-14px}
+.pf-calc-ov{position:fixed;inset:0;z-index:50;background:#050508f2;overflow:auto;padding:calc(70px + env(safe-area-inset-top)) 12px calc(30px + env(safe-area-inset-bottom));animation:pfCalcIn .2s ease-out}
+.pf-calc-ov[hidden]{display:none}@keyframes pfCalcIn{from{opacity:0}}@media (prefers-reduced-motion:reduce){.pf-calc-ov{animation:none}}
+.pf-calc-x{position:fixed;top:calc(16px + env(safe-area-inset-top));right:calc(16px + env(safe-area-inset-right));width:48px;height:48px;border:0;background:none;color:#fff;cursor:pointer;display:grid;place-items:center}
+.pf-calc-x svg{width:30px;height:30px;stroke:currentColor;stroke-width:2.6;fill:none;stroke-linecap:round}
+.pf-calc-lista{display:grid;gap:clamp(14px,4vw,26px);max-width:560px;margin:0 auto}
+.pf-calc-ln{display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,18px)}
+.pf-calc-ln .q{display:flex}.pf-calc-ln img{width:clamp(30px,8.6vw,44px);height:clamp(30px,8.6vw,44px);object-fit:contain;filter:drop-shadow(0 2px 3px #0008)}
+.pf-calc-ln .q img+img{margin-left:-2px}.pf-calc-ln .seta{width:clamp(34px,9vw,46px);height:auto;flex:none}
+.pf-calc-tx{flex:1;min-width:0}.pf-calc-i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:color-mix(in srgb,var(--mute) 70%,transparent);color:var(--card);font:700 italic 17px/1 Georgia,serif}
 .pf-est-it{padding:14px 12px;border-radius:18px;background:var(--card);border:1.5px solid transparent;text-align:center;-webkit-tap-highlight-color:transparent}
 .pf-est-it.on{border-color:var(--c,var(--acc));box-shadow:0 4px 16px color-mix(in srgb,var(--c,#a98bff) 25%,transparent)}
 .pf-est-it h3{margin:0;font-size:19px}.pf-est-it h3 b{color:var(--mute);font-size:15px}.pf-est-it small{display:block;color:var(--mute);font-size:13px;margin:2px 0 10px}
@@ -537,7 +551,7 @@ body:has(#pg-mundo:not([hidden])) #toast{display:none}
   <div class="pf-row"><button type="button" class="btn" id="pfDlgBan">Trocar banner</button><button type="button" class="btn" id="pfDlgSemBan">Remover banner</button></div>
   <div class="pf-row"><button type="button" class="btn" id="pfDlgFoto">Trocar foto</button><button type="button" class="btn" id="pfDlgSemFoto">Usar personagem</button></div>
   <div class="pf-row"><button value="cancel" class="btn" formnovalidate>Cancelar</button><button value="ok" class="btn save" id="pfSalvar">Salvar</button></div></form></dialog>
- <dialog class="pf-est" id="pfEstDlg" aria-labelledby="pfEstTit"><div class="pf-est-top"><button class="pf-ic" id="pfEstX" aria-label="Voltar ao perfil"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div><h2 id="pfEstTit">Autoridades</h2><p id="pfEstSub"></p></div></div><div class="pf-aut-prox" id="pfEstProx" hidden></div><div class="pf-est-lista" id="pfEstLista"></div></dialog>
+ <dialog class="pf-est" id="pfEstDlg" aria-labelledby="pfEstTit"><div class="pf-est-top"><button class="pf-ic" id="pfEstX" aria-label="Voltar ao perfil"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="pf-est-tt"><h2 id="pfEstTit">Auras, estrelas, títulos</h2><p id="pfEstSub"></p></div><button class="pf-ic pf-est-mail" id="pfEstMail" aria-label="Mensagens do planeta"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="currentColor"/><path d="M4 7l8 6 8-6" fill="none" stroke="var(--bg)" stroke-width="2"/></svg></button><button class="pf-ic pf-est-troca" id="pfEstTroca" aria-label="Voltar ao planeta"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="13" height="13" rx="2" fill="currentColor" opacity=".85"/><path d="M10 3h11v11" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button></div><button type="button" class="pf-calc" id="pfCalc" aria-haspopup="dialog"><span class="pf-calc-ic" aria-hidden="true"><img src="assets/gemas/128/sapphire.png" alt="" width="44" height="44"><img src="assets/gemas/128/ruby.png" alt="" width="44" height="44"><img src="assets/autoridade/metais/128/estrela_ouro.png" alt="" width="36" height="36"></span><span class="pf-calc-tx">Como se calcula a Autoridade?</span><span class="pf-calc-i" aria-hidden="true">i</span></button><div class="pf-aut-prox" id="pfEstProx" hidden></div><div class="pf-est-lista" id="pfEstLista"></div><div class="pf-calc-ov" id="pfCalcOv" hidden role="dialog" aria-modal="true" aria-label="Como se calcula a Autoridade"><button class="pf-calc-x" id="pfCalcX" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div class="pf-calc-lista" id="pfCalcLista"></div></div></dialog>
  <dialog class="pf-dlg" id="pfRecDlg" aria-labelledby="pfRecTit"><form method="dialog"><h2 id="pfRecTit">Recarregar u.c</h2>
   <div id="recPac" class="rec-pac"></div>
   <div id="recPix" class="rec-pix" hidden><img id="recQr" alt="QR Code do Pix" width="220" height="220"><p class="rec-val" id="recVal"></p>
@@ -965,6 +979,7 @@ function nameOf(set){
  return k?k.name:'Visual personalizado';
 }
 function renderReel(){
+ if(corpoFeminino()){cur=0;$('reel').innerHTML=`<section class="slide act" data-i="0">${figFem('Seu personagem')}</section>`;$('dots').innerHTML='';$('up').disabled=$('down').disabled=true;return}
  const L=SLIDES();
  $('reel').innerHTML=L.map((k,i)=>{
   let set,nm,fig;
@@ -977,6 +992,7 @@ function renderReel(){
 }
 function refreshCurrent(){
  const sl=$('reel').children[cur];if(!sl)return renderReel();
+ if(corpoFeminino()){sl.innerHTML=figFem('Seu personagem');return}
  const nm=nameOf(worn);sl.innerHTML=`${figure(worn,nm)}`;
 }
 function goTo(i,smooth=true){const r=$('reel');r.scrollTo({left:i*r.clientWidth,behavior:smooth?'smooth':'instant'})}
@@ -996,7 +1012,11 @@ function onSnap(){
  refreshCurrent();renderTabs();renderGrid();updateSaveBtn();$('undo').disabled=!hist.length;$('clear').disabled=!worn.size;
 }
 function renderTabs(){$('tabs').innerHTML=CATS.map(c=>`<button class="tab" role="tab" aria-selected="${c.id===cat}" data-cat="${esc(c.id)}">${esc(c.name)}</button>`).join('')}
-function renderBPoses(){const el=$('bposes');if(!el)return;const livre=!worn.size;
+function renderBPoses(){const el=$('bposes');if(!el)return;
+ if(corpoFeminino()&&PRE()&&PRE().baseFeminina){const B=PRE().baseFeminina,P=PRE(),pre=savedPreset(),atual=pre?'neutra':(femPose(SAVED.poseFem)||'neutra'),[W,H]=B.atlasSize;
+  const NOMES={neutra:'Neutra',duas_maos_bolso:'Mãos no bolso',uma_mao_bolso:'Uma mão no bolso',maos_atras:'Mãos atrás'};
+  el.innerHTML=Object.keys(B.poses).map(p=>{const a=B.poses[p],c='bfp'+(++V4CLIP);return `<button class="bpose" role="radio" aria-checked="${p===atual}" data-fpose="${p}"${pre&&p!=='neutra'?' aria-disabled="true"':''}><svg viewBox="300 380 540 520" aria-hidden="true"><clipPath id="${c}"><rect x="${a.dx}" y="${a.dy}" width="${a.w}" height="${a.h}"/></clipPath><image href="criacao/base_feminina.png?v=${P.versao}" x="${a.dx-a.sx}" y="${a.dy-a.sy}" width="${W}" height="${H}" clip-path="url(#${c})"/></svg><span>${NOMES[p]||p}</span></button>`}).join('');return}
+ const livre=!worn.size;
  el.innerHTML=BPOSES.map(b=>`<button class="bpose" role="radio" aria-checked="${b.id===BPOSE}" data-bpose="${b.id}"${livre?'':' aria-disabled="true"'}><svg viewBox="300 380 540 520" aria-hidden="true">${bposeCamadas(b.id,true).map(f=>`<image href="${f}" x="0" y="0" width="1128" height="1394"/>`).join('')}</svg><span>${b.nome}</span></button>`).join('')} // sem aviso fixo embaixo: ele empurrava a tela ao vestir/tirar; o aviso aparece no toque da pose bloqueada
 let V4ABERTO=null; // skin com o menu de roupas aberto
 function renderV4(){const el=$('v3skins');if(!el)return;const L=L4(),its=v4Itens();if(!L||!its.length){el.innerHTML='';el.hidden=true;return}
@@ -1072,7 +1092,11 @@ function falar(txt){const T=txt||FALA_TXT,st=$('reel').parentElement,sl=$('reel'
  let n=0;b.textContent='';b.classList.add('digitando');
  falaT=setInterval(()=>{b.textContent=T.slice(0,++n);if(n>=T.length){clearInterval(falaT);fim()}},60)}
 function calar(){const b=$('fala');if(b){clearInterval(falaT);clearTimeout(falaF);b.hidden=true}}
-$('bposes').addEventListener('click',e=>{const b=e.target.closest('[data-bpose]');if(!b)return;
+$('bposes').addEventListener('click',e=>{
+ const fb=e.target.closest('[data-fpose]');
+ if(fb){if(savedPreset()){if(fb.dataset.fpose!=='neutra')toast('Este visual inicial ainda não tem outras poses. Ele continua equipado na pose neutra.');return}
+  SAVED.poseFem=fb.dataset.fpose;try{localStorage.setItem('armario-aparencia-salva',JSON.stringify(SAVED))}catch(er){}refreshCurrent();renderBPoses();return}
+ const b=e.target.closest('[data-bpose]');if(!b)return;
  if(worn.size){toast('Tire as roupas para usar as poses do corpo novo: elas ainda não têm versão para essas poses.');return}
  const L=L4();if(L&&!v4Vazio(V4S)){try{L.V.change(v4Estado(BPOSE),{type:'pose',pose:v3Pose(b.dataset.bpose)},L.cat,v4Posse(),v4Opts())}catch(er){toast(er.message.includes('Bolsos')?'Essas peças não combinam nessa pose de bolso.':'Essa pose não serve para as peças vestidas.');return}} // não troca a pose se a combinação não for válida
  BPOSE=b.dataset.bpose;refreshCurrent();renderBPoses();save()});
@@ -1083,7 +1107,7 @@ function v4Sangria(){const el=$('v3skins'),mn=el&&el.querySelector('.v4menu');if
 addEventListener('resize',v4Sangria);
 // cabeça: cabelo e chapéu/gorro não vão juntos; o que saiu fica guardado e volta quando o outro é tirado
 const V4CAB=['cabelo','chapeu'];let V4GUARDA=null;
-$('v3skins').addEventListener('click',e=>{const sk=e.target.closest('[data-v4skin]');if(sk){const id=sk.dataset.v4skin;V4ABERTO=V4ABERTO===id?null:id;fixaRolagem(renderV4);const f=V4ABERTO?$('v3skins').querySelector('.v4menu-x'):[...$('v3skins').querySelectorAll('[data-v4skin]')].find(x=>x.dataset.v4skin===id);if(f)f.focus({preventScroll:true});return}
+$('v3skins').addEventListener('click',e=>{if(corpoFeminino()&&e.target.closest('[data-v4item],.v4ac,button:not([data-v4skin])')){toast(AVISO_FEM);return}const sk=e.target.closest('[data-v4skin]');if(sk){const id=sk.dataset.v4skin;V4ABERTO=V4ABERTO===id?null:id;fixaRolagem(renderV4);const f=V4ABERTO?$('v3skins').querySelector('.v4menu-x'):[...$('v3skins').querySelectorAll('[data-v4skin]')].find(x=>x.dataset.v4skin===id);if(f)f.focus({preventScroll:true});return}
  const b=e.target.closest('[data-v4set],[data-v4item]');if(!b)return;const L=L4();if(!L)return;
  let base=v4Estado(BPOSE),acao;
  if(b.dataset.v4set){acao={type:'set',id:base.setId===b.dataset.v4set?null:b.dataset.v4set};V4GUARDA=null}
@@ -1097,6 +1121,7 @@ $('v3skins').addEventListener('click',e=>{const sk=e.target.closest('[data-v4ski
  V4S=v4Vazio(n)?null:{setId:n.setId,equipped:n.equipped};fixaRolagem(()=>{render();const k=b.dataset.v4item,nb=k&&[...$('v3skins').querySelectorAll('[data-v4item]')].find(x=>x.dataset.v4item===k);if(nb)nb.focus({preventScroll:true})});save();
  if(acao.type==='equip'){const it=L.cat[acao.id];falar(fraseDe(it&&it.name,it&&it.slot))}else if(acao.type==='set'&&acao.id)falar('humm.. gostei dessa skin')});
 $('grid').addEventListener('click',e=>{
+ if(corpoFeminino()&&e.target.closest('button,[data-pose],.vopt')){toast(AVISO_FEM);return}
  const ps=e.target.closest('[data-pose]');
  if(ps){const it=BY[ps.dataset.item],o=it.poseOptions.find(o=>o.id===ps.dataset.pose),n=new Set(worn);
   if(!n.has(it.id))equip(n,it.id);
@@ -1290,7 +1315,26 @@ function pfEstAbrir(){const E=PF_EST,L=E.linhas;let topo=-1;L.forEach((l,i)=>{if
  $('pfEstLista').innerHTML=L.length?L.map((l,i)=>{const pt=i===0?E.pontas:0;return `<section class="pf-est-it${i===topo?' on':''}"${l.cor?` style="--c:${esc(l.cor)}"`:''}><h3>${esc(l.nome)}${l.qtd&&!l.faixa?` <b>×${l.qtd}</b>`:''}</h3><small>${l.faixa?esc(l.faixa):''}${l.metal?esc(l.metal)+(l.valor?' · ':''):''}${l.valor?'Vale '+Number(l.valor).toLocaleString('pt-BR')+' ponto'+(l.valor==1?'':'s'):''}${pt?` · ${pt}/5 pontos para a próxima`:''}</small><div class="pf-est-st">${l.qtd?Array(Math.min(l.qtd,15)).fill(l.img).join(''):pt?'':`<span class="vazio">${l.img}</span>`}${pt?lumiEstrelaParcial(pt,46):''}</div></section>`}).join(''):'<p class="pf-est-vazia">Ainda sem autoridades para mostrar.</p>';
  $('pfEstDlg').showModal()}
 $('pfAutRow').onclick=pfEstAbrir;$('pfAutRow').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pfEstAbrir()}};
-$('pfEstX').onclick=()=>$('pfEstDlg').close();$('pfEstDlg').addEventListener('close',()=>$('pfAutRow').blur());
+$('pfEstX').onclick=()=>$('pfEstDlg').close();
+// ícones do topo como no jogo: envelope abre o chat do planeta; os quadrados voltam ao planeta
+$('pfEstTroca').onclick=()=>{$('pfEstDlg').close();go('mundo')};
+$('pfEstMail').onclick=()=>{$('pfEstDlg').close();go('mundo');setTimeout(()=>{const s=$('mSala');if(s&&s.classList.contains('min'))$('mSalaMsg').click()},60)};
+// "Como se calcula a Autoridade?": o texto ainda vai ser enviado pelo dono do jogo
+// "Como se calcula a Autoridade?": as trocas reais do jogo (N pedras iguais → 1 pedra seguinte), tiradas dos níveis do servidor
+const CALC_PADRAO=[{id:'bronze',nome:'Bronze',ordem:1,combinar_qtd:3},{id:'prata',nome:'Prata',ordem:2,combinar_qtd:3},{id:'ouro',nome:'Ouro',ordem:3,combinar_qtd:4},{id:'ouro_grande',nome:'Ouro grande',ordem:4,combinar_qtd:5},{id:'rubi',nome:'Rubi',ordem:5,combinar_qtd:null}];
+const SETA='<svg class="seta" viewBox="0 0 48 40" aria-hidden="true"><path d="M4 14h22V5l18 15-18 15v-9H4z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>';
+function pfCalcLinhas(){const L=(window.LUMI_NIVEIS&&LUMI_NIVEIS.length?LUMI_NIVEIS.filter(n=>n.ativo!==false):CALC_PADRAO).slice().sort((a,b)=>a.ordem-b.ordem),out=[];
+ const ic=(n,k)=>gmIcone(n,44).replace('alt=""',`alt="${k===0?esc(n.nome):''}"`);
+ // 5 pontos de bronze = 1 estrela de Bronze
+ if(L[0])out.push(`<div class="pf-calc-ln" role="img" aria-label="5 pontos viram 1 ${esc(L[0].nome)}"><span class="q">${[1,2,3,4,5].map(()=>lumiEstrelaParcial(1,44,true)).join('')}</span>${SETA}${ic(L[0],1)}</div>`);
+ L.forEach((n,i)=>{const p=L[i+1];if(!p||!n.combinar_qtd)return;
+  out.push(`<div class="pf-calc-ln" role="img" aria-label="${n.combinar_qtd} ${esc(n.nome)} viram 1 ${esc(p.nome)}"><span class="q">${Array.from({length:n.combinar_qtd},()=>ic(n,1)).join('')}</span>${SETA}${ic(p,1)}</div>`)});
+ return out.join('')}
+function pfCalcAbrir(on){const o=$('pfCalcOv');if(on){$('pfCalcLista').innerHTML=pfCalcLinhas();o.hidden=false;$('pfCalcX').focus()}else if(!o.hidden){o.hidden=true;$('pfCalc').focus()}}
+$('pfCalc').onclick=()=>pfCalcAbrir(true);$('pfCalcX').onclick=()=>pfCalcAbrir(false);
+$('pfCalcOv').addEventListener('click',e=>{if(e.target===e.currentTarget)pfCalcAbrir(false)});
+$('pfEstDlg').addEventListener('cancel',e=>{if(!$('pfCalcOv').hidden){e.preventDefault();pfCalcAbrir(false)}}); // Voltar/Esc fecha só a explicação
+$('pfEstDlg').addEventListener('close',()=>{$('pfCalcOv').hidden=true});$('pfEstDlg').addEventListener('close',()=>$('pfAutRow').blur());
 function pfNivel(n){const el=$('pfNiv');if(!n){el.hidden=true;return}el.hidden=false;el.innerHTML=gmIcone(n,24)+'<span>'+esc(n.nome)+'</span>';el.title='Nível '+n.nome+(n.raridade?' · '+n.raridade:'')}
 function pfModo(alheio){for(const id of ['pfEdit','pfBanBtn','pfMenu'])$(id).hidden=alheio;for(const b of document.querySelectorAll('.pf-mais,.pf-icr [data-go=roupas]'))b.hidden=alheio;$('pfBal').disabled=alheio;$('pfCompart').hidden=alheio;$('pfVoltar').hidden=!alheio}
 const COL_COR={comum:'#9aa3b2',rara:'#3f8cff','épica':'#a35cff','lendária':'#f5a623','mítica':'#ff3d6e'};let PF_COL=[];
@@ -1350,6 +1394,7 @@ $('vreel').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefa
  if('onscrollend' in window)r.addEventListener('scrollend',snap);r.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(snap,160)})}
 // Experimentar: sessão temporária sobre o avatar atual; não altera o equipamento nem a aparência salva
 $('vtry').onclick=()=>{if(trying){trying=null;renderVault();return}
+ if(corpoFeminino()){toast(AVISO_FEM);return}
  const col=COLS[vi],n=new Set(worn);for(const id of col.setIds||col.itemIds){const it=BY[id];if(!it)continue;const g=it.variantGroup&&VG[it.variantGroup];equip(n,g?selOf(g):id)}
  trying={set:normalize(n),poses:col.poses};renderVault()};
 // visuais iniciais da criação (criacao/presets.js): PNG inteiro na pose neutra, recortado de um atlas sem perda.
@@ -1360,18 +1405,25 @@ function presetSrc(id){const P=PRE();return `criacao/presets_${P.itens[id].a}.pn
 function presetDesc(id){const a=PRE().itens[id];return {src:presetSrc(id),box:[a.sx,a.sy,a.w,a.h,a.dx,a.dy]}}
 function presetSvg(id,label){const P=PRE(),a=P.itens[id],[W,H]=P.atlasSize[a.a],c='pre'+(++V4CLIP);
  return `<svg viewBox="0 0 1128 1394" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(label)}"><ellipse cx="531" cy="1384" rx="250" ry="18" fill="var(--floor)" opacity=".55"/><clipPath id="${c}"><rect x="${a.dx}" y="${a.dy}" width="${a.w}" height="${a.h}"/></clipPath><image href="${presetSrc(id)}" x="${a.dx-a.sx}" y="${a.dy-a.sy}" width="${W}" height="${H}" clip-path="url(#${c})"/></svg>`}
+// base feminina (poses_femininas_v1): 4 sprites inteiros no mesmo canvas/âncora; troca o sprite todo, sem a neutra por baixo
+function femPose(id){const B=PRE()&&PRE().baseFeminina;if(!B)return null;const p=B.aliases[id]||id;return Object.prototype.hasOwnProperty.call(B.poses,p)?p:null}
+function baseFemSvg(pose,label){const P=PRE(),B=P.baseFeminina,p=femPose(pose)||'neutra',a=B.poses[p],[W,H]=B.atlasSize,c='bf'+(++V4CLIP),src=`criacao/base_feminina.png?v=${P.versao}`;
+ return `<svg viewBox="0 0 1128 1394" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(label)}"><ellipse cx="531" cy="1384" rx="250" ry="18" fill="var(--floor)" opacity=".55"/><clipPath id="${c}"><rect x="${a.dx}" y="${a.dy}" width="${a.w}" height="${a.h}"/></clipPath><image href="${src}" x="${a.dx-a.sx}" y="${a.dy-a.sy}" width="${W}" height="${H}" clip-path="url(#${c})"/></svg>`}
 const savedPreset=()=>SAVED&&presetOk(SAVED.preset)?SAVED.preset:null;
 const corpoFeminino=()=>!!(SAVED&&SAVED.baseId==='base_feminina_v1');
+// corpo feminino: o visual inicial equipado (inteiro, só neutra) ou, sem visual, a base feminina na pose salva. Nunca roupa masculina.
+const figFem=label=>savedPreset()?presetSvg(savedPreset(),label):PRE()&&PRE().baseFeminina?baseFemSvg(SAVED.poseFem,label):'';
+const AVISO_FEM='As roupas do Armário ainda não servem no corpo feminino. Seu visual continua.';
 // tela Planetas: desenha o personagem com a aparência salva (sem visual salvo, o personagem base)
 window.__arm={
  // peças do corpo novo que o seu personagem salvo está usando (para a dança da balada); [] = corpo base
- danca(){const sv=SAVED;if(!sv)return [];if(savedPreset())return null; // visual inicial inteiro: sem quadros de dança, fica parado
+ danca(){const sv=SAVED;if(!sv)return [];if(savedPreset()||corpoFeminino())return null; // visual inicial inteiro: sem quadros de dança, fica parado
   if((sv.worn||[]).some(id=>BY[id]))return null; // roupa antiga sem dança: fica parado
   const s=sv.v4||(sv.v3Skin?{setId:sv.v3Skin,equipped:{}}:null),L=L4();if(v4Vazio(s))return [];
   if(!L||!v4Itens().length)return [];
   try{L.V.checkState(v4Estado(sv.basePose||BPOSE_NEUTRA,s),L.cat,v4Posse(),v4Opts())}catch(e){return []}
   return s.setId?[s.setId]:Object.values(s.equipped)},
- abrirLoja(skinId){const j=Math.max(0,COLS.findIndex(c=>c.id===skinId));go('roupas');openVault();vgo(j,false);requestAnimationFrame(()=>scrollTo(0,0))},heroi(){if(savedPreset())return presetSvg(savedPreset(),'Seu personagem');const sv=SAVED&&Array.isArray(SAVED.worn)?SAVED:null;
+ abrirLoja(skinId){const j=Math.max(0,COLS.findIndex(c=>c.id===skinId));go('roupas');openVault();vgo(j,false);requestAnimationFrame(()=>scrollTo(0,0))},heroi(){if(savedPreset())return presetSvg(savedPreset(),'Seu personagem');if(corpoFeminino())return figFem('Seu personagem');const sv=SAVED&&Array.isArray(SAVED.worn)?SAVED:null;
  const set=sv?normalize(new Set(sv.worn.filter(id=>BY[id]))):new Set();
  const kb=BPOSE,ks=V4S;BPOSE=sv&&BPOSES.some(b=>b.id===sv.basePose)?sv.basePose:BPOSE_NEUTRA;V4S=sv?(sv.v4||(sv.v3Skin?{setId:sv.v3Skin,equipped:{}}:null)):null;try{return withPoses(sv?sv.poses:{},()=>figure(set,'Seu personagem'))}finally{BPOSE=kb;V4S=ks}},
  // visuais do carrossel da criação: só skins completas, na pose do personagem base (neutra); sem skin liberada, o corpo base na mesma pose (Guardião só no ambiente de teste)

@@ -22,8 +22,22 @@
     "feminino": {
       "id": "base_feminina_v1",
       "poses": {
-        "neutra": "bases/feminino/neutra.png"
-      }
+        "neutra": "bases/feminino/neutra.png",
+        "duas_maos_bolso": "bases/feminino/duas_maos_bolso.png",
+        "uma_mao_bolso": "bases/feminino/uma_mao_bolso.png",
+        "maos_atras": "bases/feminino/maos_atras.png"
+      },
+      "aliases": {
+        "neutral": "neutra",
+        "both_hands_pocket": "duas_maos_bolso",
+        "one_hand_pocket": "uma_mao_bolso",
+        "hands_back": "maos_atras"
+      },
+      "mode": "full_base_sprite",
+      "starterPresetsPoseSupport": [
+        "neutra"
+      ],
+      "danceIncluded": false
     }
   },
   "presets": [
