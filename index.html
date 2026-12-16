@@ -528,7 +528,7 @@ body:has(#pg-mundo:not([hidden])) #toast{display:none}
 <button class="tab-handle" id="handle" aria-label="Abrir menu" aria-controls="drawer" aria-expanded="false"></button>
 <div class="shade" id="shade"></div>
 <button class="music" id="music" aria-pressed="false" aria-label="Música"><svg class="on" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg></button>
-<button class="troca" id="troca" aria-label="Voltar ao planeta"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="13" height="13" rx="2" fill="currentColor" opacity=".85"/><path d="M10 3h11v11" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+<button class="troca" id="troca" data-troca aria-label="Voltar ao planeta"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="13" height="13" rx="2" fill="currentColor" opacity=".85"/><path d="M10 3h11v11" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
 <nav class="drawer" id="drawer" aria-label="Menu principal" aria-hidden="true">
  <button class="dr-perfil" id="drPerfil" data-go="perfil" aria-label="Abrir perfil do personagem. Seu dinheiro: 0 u.c"><span class="dr-foto" id="drFoto" aria-hidden="true"></span><span><strong id="drNome">Jogador</strong><span class="dr-saldo" id="drSaldo" aria-label="Seu dinheiro: 0 u.c"><b id="drSaldoVal">0</b><span>u.c</span><img src="assets/fonte/premio_moeda.png" alt="" draggable="false"></span><small>Ver perfil</small></span></button>
  <form id="drBusca" class="dr-busca" role="search"><input id="drBuscaIn" placeholder="Buscar @jogador" autocomplete="off" autocapitalize="none" aria-label="Buscar perfil por @usuário"></form>
@@ -572,7 +572,7 @@ body:has(#pg-mundo:not([hidden])) #toast{display:none}
   <div class="pf-aut-prox" id="pfAutProx" hidden></div>
  </section>
  <div class="pf-rel" id="pfRel"><span>Solteiro</span></div>
- <div class="wrap pf-body"><div class="perfil-fig" id="pfFig"></div><h3 class="pf-col-tit">Coleção</h3><div class="pf-col" id="pfCol"></div></div>
+ <div class="wrap pf-body"><div class="perfil-fig" id="pfFig" hidden style="display:none"></div><h3 class="pf-col-tit">Coleção</h3><div class="pf-col" id="pfCol"></div></div>
  <dialog class="pf-dlg" id="pfDlg"><form method="dialog" id="pfForm"><h2>Editar perfil</h2>
   <label>Nome<input id="pfInNome" maxlength="24" required></label>
   <label>Usuário<input id="pfInUser" maxlength="24" pattern="[A-Za-z0-9_.]+" placeholder="konai"></label>
@@ -580,7 +580,7 @@ body:has(#pg-mundo:not([hidden])) #toast{display:none}
   <div class="pf-row"><button type="button" class="btn" id="pfDlgBan">Trocar banner</button><button type="button" class="btn" id="pfDlgSemBan">Remover banner</button></div>
   <div class="pf-row"><button type="button" class="btn" id="pfDlgFoto">Trocar foto</button><button type="button" class="btn" id="pfDlgSemFoto">Usar personagem</button></div>
   <div class="pf-row"><button value="cancel" class="btn" formnovalidate>Cancelar</button><button value="ok" class="btn save" id="pfSalvar">Salvar</button></div></form></dialog>
- <dialog class="pf-est" id="pfEstDlg" aria-labelledby="pfEstTit"><div class="pf-est-top"><button class="pf-ic" id="pfEstX" aria-label="Voltar ao perfil"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="pf-est-tt"><h2 id="pfEstTit">Auras, estrelas, títulos</h2></div><button class="pf-ic pf-est-mail" id="pfEstMail" aria-label="Mensagens do planeta"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="currentColor"/><path d="M4 7l8 6 8-6" fill="none" stroke="var(--bg)" stroke-width="2"/></svg></button><button class="pf-ic pf-est-troca" id="pfEstTroca" aria-label="Voltar ao planeta"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="13" height="13" rx="2" fill="currentColor" opacity=".85"/><path d="M10 3h11v11" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button></div><button type="button" class="pf-calc" id="pfCalc" aria-haspopup="dialog"><span class="pf-calc-ic" aria-hidden="true"><img src="assets/gemas/128/sapphire.png" alt="" width="44" height="44"><img src="assets/gemas/128/ruby.png" alt="" width="44" height="44"><img src="assets/autoridade/metais/128/estrela_ouro.png" alt="" width="36" height="36"></span><span class="pf-calc-tx">Como se calcula a Autoridade?</span><span class="pf-calc-i" aria-hidden="true">i</span></button><div class="pf-est-lista" id="pfEstLista"></div><div class="pf-bsh" id="pfBsh" hidden><div class="pf-bsh-fundo" data-fecha></div><section class="pf-bsh-folha" role="dialog" aria-modal="true" aria-labelledby="pfBshTit"><i class="pf-bsh-alca" aria-hidden="true"></i><div class="pf-bsh-top"><h2 id="pfBshTit">Benefícios</h2><button class="pf-bsh-x" data-fecha aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><ul class="pf-bsh-lista" id="pfBshLista"></ul></section></div><div class="pf-calc-ov" id="pfCalcOv" hidden role="dialog" aria-modal="true" aria-label="Como se calcula a Autoridade"><button class="pf-calc-x" id="pfCalcX" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div class="pf-calc-lista" id="pfCalcLista"></div></div></dialog>
+ <dialog class="pf-est" id="pfEstDlg" aria-labelledby="pfEstTit"><div class="pf-est-top"><button class="pf-ic" id="pfEstX" aria-label="Voltar ao perfil"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="pf-est-tt"><h2 id="pfEstTit">Auras, estrelas, títulos</h2></div><button class="pf-ic pf-est-mail" id="pfEstMail" aria-label="Mensagens do planeta"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="currentColor"/><path d="M4 7l8 6 8-6" fill="none" stroke="var(--bg)" stroke-width="2"/></svg></button><button class="pf-ic pf-est-troca" id="pfEstTroca" data-troca aria-label="Voltar ao planeta"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="13" height="13" rx="2" fill="currentColor" opacity=".85"/><path d="M10 3h11v11" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button></div><button type="button" class="pf-calc" id="pfCalc" aria-haspopup="dialog"><span class="pf-calc-ic" aria-hidden="true"><img src="assets/gemas/128/sapphire.png" alt="" width="44" height="44"><img src="assets/gemas/128/ruby.png" alt="" width="44" height="44"><img src="assets/autoridade/metais/128/estrela_ouro.png" alt="" width="36" height="36"></span><span class="pf-calc-tx">Como se calcula a Autoridade?</span><span class="pf-calc-i" aria-hidden="true">i</span></button><div class="pf-est-lista" id="pfEstLista"></div><div class="pf-bsh" id="pfBsh" hidden><div class="pf-bsh-fundo" data-fecha></div><section class="pf-bsh-folha" role="dialog" aria-modal="true" aria-labelledby="pfBshTit"><i class="pf-bsh-alca" aria-hidden="true"></i><div class="pf-bsh-top"><h2 id="pfBshTit">Benefícios</h2><button class="pf-bsh-x" data-fecha aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><ul class="pf-bsh-lista" id="pfBshLista"></ul></section></div><div class="pf-calc-ov" id="pfCalcOv" hidden role="dialog" aria-modal="true" aria-label="Como se calcula a Autoridade"><button class="pf-calc-x" id="pfCalcX" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div class="pf-calc-lista" id="pfCalcLista"></div></div></dialog>
  <dialog class="pf-dlg" id="pfRecDlg" aria-labelledby="pfRecTit"><form method="dialog"><h2 id="pfRecTit">Recarregar u.c</h2>
   <div id="recPac" class="rec-pac"></div>
   <div id="recPix" class="rec-pix" hidden><img id="recQr" alt="QR Code do Pix" width="220" height="220"><p class="rec-val" id="recVal"></p>
@@ -712,7 +712,7 @@ body:has(#pg-mundo:not([hidden])) #toast{display:none}
    <button class="mnome" id="mNomeBtn" aria-haspopup="dialog" aria-label="Trocar de planeta"><span id="mName">Lumi</span><span class="msala-on" id="mOn" title="Jogadores neste planeta">1</span><svg class="msala-dd" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 7 6-7z" fill="currentColor"/></svg><small id="mSub" hidden>Planeta natal</small></button>
    <span class="msala-sp"></span>
    <button class="msala-ic" id="mSalaMsg" aria-label="Abrir ou fechar o chat" aria-expanded="true"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2" fill="currentColor"/><path d="M3 6l9 7 9-7" fill="none" stroke="#33343f" stroke-width="2"/></svg></button>
-   <button class="msala-ic" id="mSalaMin" aria-label="Ir para a última tela"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="13" height="13" rx="2" fill="currentColor" opacity=".85"/><path d="M10 3h11v11" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+   <button class="msala-ic" id="mSalaMin" data-troca aria-label="Ir para a última tela"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="13" height="13" rx="2" fill="currentColor" opacity=".85"/><path d="M10 3h11v11" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
   </div>
   <div class="msala-log" id="mSalaLog" role="log" aria-live="polite"></div>
   <div class="msala-dig"><form id="mSalaDig" autocomplete="off"><button type="button" class="msala-emob" id="mSalaEmoBtn" aria-label="Emojis" aria-expanded="false" aria-controls="mSalaEmo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="1.3" fill="currentColor"/><circle cx="15" cy="10" r="1.3" fill="currentColor"/><path d="M8 14.5c1 1.5 2.4 2.2 4 2.2s3-.7 4-2.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><input id="mSalaIn" maxlength="120" placeholder="Digite a sua mensagem" enterkeyhint="send" aria-label="Mensagem"><button type="submit" class="msala-env" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l18-8L3 4v6l12 2-12 2z" fill="currentColor"/></svg></button></form></div>
@@ -1233,7 +1233,7 @@ addEventListener('pointerdown',firstTouch,true);addEventListener('keydown',first
 document.addEventListener('visibilitychange',()=>{if(!actx)return;if(document.hidden){mApply();setTimeout(()=>document.hidden&&actx.suspend(),650)}else{actx.resume();mApply()}});
 mApply();
 // ---------- navegação: Menu, Roupas (Armário), Loteria, VAULT
-let page='mundo',ULTIMA='';
+let page='mundo',ULTIMA='',TROCA_SUB=null,TROCA_ANDANDO=false;
 // Natal & Ano Novo: a tela monta ao entrar e limpa (timer, cliques) ao sair; dados só do servidor
 let natalFim=null,natalVez=0;
 function natalTela(on){if(!on){if(natalFim){natalFim();natalFim=null}natalVez++;return}if(natalFim)return;const vez=++natalVez;
@@ -1241,7 +1241,7 @@ function natalTela(on){if(!on){if(natalFim){natalFim();natalFim=null}natalVez++;
   natalFim=m.mountNatal($('pg-natal'),{getState:()=>N?N.estado():Promise.reject(new Error('Servidor indisponível.')),claim:t=>N?N.pegar(t):Promise.reject(new Error('Servidor indisponível.')),onBack:()=>go('mundo')})})
  .catch(()=>{$('pg-natal').textContent='Não foi possível abrir o evento.'})}
 function go(p,push=true){
- menu(false);let alvo=null;if(typeof p==='string'&&p.startsWith('perfil/')){alvo=decodeURIComponent(p.slice(7)).replace(/^@/,'').toLowerCase()||null;p='perfil'}
+ menu(false);if(!TROCA_ANDANDO)TROCA_SUB=null;let alvo=null;if(typeof p==='string'&&p.startsWith('perfil/')){alvo=decodeURIComponent(p.slice(7)).replace(/^@/,'').toLowerCase()||null;p='perfil'}
  if(p==='vault'){page='vault';ULTIMA='vault';openVault();markNav();return}
  trying=null;$('vault').hidden=true;page=['menu','loteria','roupas','perfil','natal'].includes(p)?p:'mundo';natalTela(page==='natal');
  if(page==='perfil')perfil(alvo);
@@ -1254,9 +1254,15 @@ function go(p,push=true){
  markNav();scrollTo(0,0);
 }
 document.body.dataset.page='mundo';
-// dois quadradinhos: alterna entre o planeta e a última tela aberta, sem teletransporte nem nascer de novo
-window.LUMI_TROCA=()=>{if(page!=='mundo')go('mundo');else if(ULTIMA)go(ULTIMA)};
-$('troca').onclick=()=>LUMI_TROCA();
+// dois quadradinhos (todo botão com data-troca, em qualquer tela): fora do planeta, voltam ao planeta onde o personagem está;
+// no planeta, voltam à última tela aberta, reabrindo a janela que estava aberta nela (ex.: "Auras, estrelas, títulos").
+// Sem teletransporte nem nascer de novo.
+const TROCA_REABRIR={pfEstDlg:()=>pfEstAbrir()};
+window.LUMI_TROCA=()=>{TROCA_ANDANDO=true;try{
+ if(page!=='mundo'){const d=[...document.querySelectorAll('dialog[open]')].map(x=>x.id).filter(Boolean);for(const id of d)$(id).close();go('mundo');TROCA_SUB=d}
+ else if(ULTIMA){const d=TROCA_SUB||[];TROCA_SUB=null;go(ULTIMA);for(const id of d){const f=TROCA_REABRIR[id],el=$(id);if(f)f();else if(el&&!el.open)el.showModal()}}
+}finally{TROCA_ANDANDO=false}};
+document.addEventListener('click',e=>{if(e.target.closest('[data-troca]')){e.preventDefault();LUMI_TROCA()}});
 function markNav(){document.body.dataset.page=page;for(const b of $('drawer').querySelectorAll('[data-go]'))b.dataset.go===page?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}
 addEventListener('hashchange',()=>go(location.hash.slice(1),false));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
@@ -1312,7 +1318,7 @@ let pfInv=null,pfPontas=0;
 function pfAutoridade(titulo,ordem,prox,inv,pontas){pfInv=inv||null;pfPontas=pontas||0;const box=$('pfAut'),L=window.LUMI_NIVEIS||[];box.hidden=false;
  $('pfAutTit').textContent=titulo&&titulo!=='Jogador'?titulo:'Novato';const total=L.length,feitos=L.filter(n=>n.ordem<=(ordem||0));
  const atual=feitos[feitos.length-1];$('pfAutChips').innerHTML=(atual?`<span>${esc(atual.nome)}</span>`:'<span>Novato</span>')+(total?`<span>${feitos.length} de ${total} pedras</span>`:'');
- const pinv=pfInv||null;const temAlgo=(pinv&&Object.values(pinv).some(q=>q>0))||(pfPontas%5)>0;$('pfAutRow').innerHTML=(temAlgo?'':NOVATO_IMG)+(pinv?((pfPontas%5)?lumiEstrelaParcial(pfPontas%5,46):'')+L.flatMap(n=>Array(Math.min(5,pinv[n.id]||0)).fill(gmIcone({id:n.id,nome:n.nome,gema:n.gema_arquivo,cor:n.cor},46).replace('<img','<img title="'+esc(n.nome)+'"'))).join(''):feitos.map(n=>gmIcone({id:n.id,nome:n.nome,gema:n.gema_arquivo,cor:n.cor},46)).join(''));
+ const pinv=pfInv||null;const temAlgo=(pinv&&Object.values(pinv).some(q=>q>0))||(pfPontas%5)>0;$('pfAutRow').innerHTML=(temAlgo?'':NOVATO_IMG)+(pinv?[...L].reverse().flatMap(n=>Array(Math.min(5,pinv[n.id]||0)).fill(gmIcone({id:n.id,nome:n.nome,gema:n.gema_arquivo,cor:n.cor},46).replace('<img','<img title="'+esc(n.nome)+'"'))).join('')+((pfPontas%5)?lumiEstrelaParcial(pfPontas%5,46):''):[...feitos].reverse().map(n=>gmIcone({id:n.id,nome:n.nome,gema:n.gema_arquivo,cor:n.cor},46)).join(''));
  PF_EST={linhas:L.map(n=>({nome:n.nome,cor:n.cor,valor:n.valor,img:gmIcone({id:n.id,nome:n.nome,gema:n.gema_arquivo,cor:n.cor},46),qtd:pinv?(pinv[n.id]||0):(n.ordem<=(ordem||0)?1:0)})),pontas:pinv?pfPontas%5:0};
  const px=$('pfAutProx');if(prox&&prox.id){const n=L.find(x=>x.id===prox.id);px.hidden=false;px.innerHTML=`Para ganhar ${n?gmIcone({nome:n.nome,gema:n.gema_arquivo,cor:n.cor},32):''} ${esc(prox.nome)} você precisa de <span style="color:#f2b136">${prox.faltam_pontos} pontos</span>`}else px.hidden=true}
 // prévia na página de edição (sem servidor): autoridade máxima do Dono com as pedras do pacote gemas_game
@@ -1331,7 +1337,8 @@ function pfAutPrevia(){const p=PREVIA_PONTOS;let resto=p;const qtd=PREVIA_PEDRAS
  const pt=resto,topo=qtd.map((q,i)=>q?i:-1).filter(i=>i>=0).pop(),src=x=>LUMI_METAL[x.f]||`assets/gemas/128/${x.f}.png`;
  $('pfAut').hidden=false;const tt=PREVIA_TIT.find(x=>p>=x.de&&p<=x.ate);$('pfAutTit').textContent=tt?tt.nome:p>=500?'Pai':'Novato';$('pfAutChips').hidden=false;
  $('pfAutChips').innerHTML=`<span>${p} ponto${p===1?'':'s'} de autoridade</span>`;
- $('pfAutRow').innerHTML=tt?estI(tt,46):(p?'':NOVATO_IMG)+(pt?lumiEstrelaParcial(pt,46):'')+PREVIA_PEDRAS.map((x,i)=>Array(Math.min(qtd[i],12)).fill(`<img src="${src(x)}" alt="" title="${x.nm}" width="46" height="46">`).join('')).join('');
+ {let r=tt?p-tt.de:p;const q=PREVIA_PEDRAS.map(()=>0);for(let i=PREVIA_PEDRAS.length-1;i>=0;i--){q[i]=Math.floor(r/PREVIA_PEDRAS[i].valor);r-=q[i]*PREVIA_PEDRAS[i].valor}
+ $('pfAutRow').innerHTML=(tt?estI(tt,46):p?'':NOVATO_IMG)+PREVIA_PEDRAS.map((x,i)=>Array(Math.min(q[i],12)).fill(`<img src="${src(x)}" alt="" title="${x.nm}" width="46" height="46">`).join('')).reverse().join('')+(r?lumiEstrelaParcial(r,46):'');}
  {const atual=p>=375?2:p>=250?1:0;PF_EST={linhas:[{nome:'Novato',faixa:'De 1 a 249 pontos',img:`<img src="${LUMI_METAL.bronze}" alt="" width="46" height="46">`},...PREVIA_TIT.map(t=>({nome:t.nome,faixa:t.faixa,img:estI(t,46)}))].map((l,i)=>({...l,qtd:i===atual?1:0})),pontas:0}}
  let t=$('pfTeste');if(!t){t=document.createElement('div');t.id='pfTeste';t.className='pf-teste';t.innerHTML='<span>Testar pontos:</span><button type="button" data-d="-1" aria-label="Menos 1 ponto">−</button><b id="pfTesteN"></b><button type="button" data-d="1" aria-label="Mais 1 ponto">+</button><button type="button" data-d="5" aria-label="Mais 5 pontos" style="width:auto;padding:0 10px;border-radius:18px;font-size:14px">+5</button><button type="button" data-d="125" aria-label="Mais 125 pontos" style="width:auto;padding:0 10px;border-radius:18px;font-size:14px">+125</button><button type="button" data-d="500" aria-label="Mais 500 pontos" style="width:auto;padding:0 10px;border-radius:18px;font-size:14px">+500</button>';$('pfAutRow').after(t);t.onclick=e=>{const b=e.target.closest('button');if(!b)return;PREVIA_PONTOS=Math.min(PREVIA_MAX,Math.max(0,PREVIA_PONTOS+ +b.dataset.d));pfAutPrevia()}}
  $('pfTesteN').textContent=p;for(const b of t.querySelectorAll('button'))b.disabled=+b.dataset.d>0?p>=PREVIA_MAX:p<=0;
@@ -1394,7 +1401,7 @@ $('pfEstLista').addEventListener('click',e=>{const ta=e.target.closest('#pfTitAn
 $('pfAutRow').onclick=pfEstAbrir;$('pfAutRow').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pfEstAbrir()}};
 $('pfEstX').onclick=()=>$('pfEstDlg').close();
 // ícones do topo como no jogo: envelope abre o chat do planeta; os quadrados voltam ao planeta
-$('pfEstTroca').onclick=()=>{$('pfEstDlg').close();go('mundo')};
+// os quadrados (data-troca) seguem a regra única do LUMI_TROCA
 $('pfEstMail').onclick=()=>{$('pfEstDlg').close();go('mundo');setTimeout(()=>{const s=$('mSala');if(s&&s.classList.contains('min'))$('mSalaMsg').click()},60)};
 // "Como se calcula a Autoridade?": o texto ainda vai ser enviado pelo dono do jogo
 // "Como se calcula a Autoridade?": as trocas reais do jogo (N pedras iguais → 1 pedra seguinte), tiradas dos níveis do servidor
@@ -1425,11 +1432,11 @@ async function perfil(alvo){
   const ids=(Array.isArray(d.visual)?d.visual:[]).filter(id=>BY[id]);
   $('pfNome').textContent=d.nome;$('pfUser').textContent='@'+d.usuario;$('pfVer').toggleAttribute('hidden',!d.verificado);
   $('pfRecado').textContent=d.recado||'';$('pfBal').hidden=!d.recado;
-  banMostrar(d.banner&&window.LUMI_MIDIA?banRemoto(LUMI_MIDIA.url(d.banner),d.banner_video):null);$('pfFig').innerHTML=d.visual_v4&&__arm.figuraV4?__arm.figuraV4(d.visual_v4,d.nome):__arm.figura(ids,d.nome);if(window.LumiCard)LumiCard.mostrar($('pfFig'),d.visual_v4||null);$('pfFoto').innerHTML=d.foto&&window.LUMI_MIDIA?`<img src="${esc(LUMI_MIDIA.url(d.foto))}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`:__arm.figura(ids,d.nome).replace('viewBox="0 0 1128 1394"','viewBox="299 90 500 500"').replace('preserveAspectRatio="xMidYMid meet"','preserveAspectRatio="xMidYMid slice"');
+  banMostrar(d.banner&&window.LUMI_MIDIA?banRemoto(LUMI_MIDIA.url(d.banner),d.banner_video):null);$('pfFig').innerHTML=d.visual_v4&&__arm.figuraV4?__arm.figuraV4(d.visual_v4,d.nome):__arm.figura(ids,d.nome);$('pfFoto').innerHTML=d.foto&&window.LUMI_MIDIA?`<img src="${esc(LUMI_MIDIA.url(d.foto))}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`:__arm.figura(ids,d.nome).replace('viewBox="0 0 1128 1394"','viewBox="299 90 500 500"').replace('preserveAspectRatio="xMidYMid meet"','preserveAspectRatio="xMidYMid slice"');
   pfNivel(null);pfAutoridade(d.cargo,d.nivel&&d.nivel.ordem,null,d.inventario||{},d.pontas||0);$('pfPecas').textContent=ids.length;$('pfPlaneta').textContent=d.cargo;$('pfPlanetaLbl').textContent='Cargo';$('pfVisual').textContent=pfVisual(ids);pfColecao(d.colecao,true);return}
  PF_VISTO=null;pfModo(false);$('pfPlanetaLbl').textContent='Planeta';
  const sv=SAVED&&Array.isArray(SAVED.worn)?SAVED.worn.filter(id=>BY[id]):[];
- $('pfFig').innerHTML=window.__arm?__arm.heroi():'';if(window.LumiCard)LumiCard.mostrar($('pfFig'),'eu');$('pfFoto').innerHTML=fotoConta();
+ $('pfFig').innerHTML=window.__arm?__arm.heroi():'';$('pfFoto').innerHTML=fotoConta();
  $('pfNome').textContent=PF.nome;$('pfUser').textContent=PF.user?'@'+PF.user:'Sem @usuário';$('pfRecado').textContent=PF.recado;$('pfBal').hidden=!PF.recado;
  $('pfVer').toggleAttribute('hidden',!(window.LUMI_EU&&LUMI_EU.cargo&&LUMI_EU.cargo.dono));pfNivel(null);{const A=window.LUMI_AUT,L=window.LUMI_NIVEIS||[];if(!A&&!/netlify\.app$/.test(location.hostname))pfAutPrevia();else pfAutoridade(A&&A.titulo,A&&(L.find(n=>n.id===A.nivelId)||{}).ordem,A&&A.proximo,A&&A.inventario,A&&A.pontas)}
  $('pfPlaneta').textContent=($('mName')?.textContent||'—').trim();$('pfPecas').textContent=sv.length;
@@ -1576,7 +1583,6 @@ try{window.LumiVestuarioV4={cfg,V,cat:V.indexCatalog(catalogo),atlas,atlasSize,v
 <script src="balada.js"></script>
 <script src="multiplayer.js"></script>
 <script src="entrada.js"></script>
-<script src="perfil_card.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <script src="prisao.js"></script>
 

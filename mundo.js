@@ -679,7 +679,7 @@
     inp.setRangeText(c, i, f, 'end'); digitando(true); // a lista fica aberta para escolher mais de um
   };
   // dois quadradinhos: vai para a última tela aberta (perfil, armário...) sem sair do planeta; o botão igual lá traz de volta
-  $('mSalaMin').onclick = () => { if (window.LUMI_TROCA) LUMI_TROCA(); };
+  // (o clique é tratado pela regra única dos quadradinhos: data-troca → LUMI_TROCA)
   // balão "digitando" ao lado do personagem enquanto há texto sendo escrito (some logo que você para de teclar)
   let digT = 0;
   function digitando(on) { clearTimeout(digT); $('mDig').classList.toggle('on', on && !deitado); if (on) digT = setTimeout(() => $('mDig').classList.remove('on'), 900); }
