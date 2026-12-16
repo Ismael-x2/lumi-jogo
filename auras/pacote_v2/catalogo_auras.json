@@ -1,0 +1,239 @@
+{
+  "version": "2.0",
+  "game": "Lumi",
+  "canvas": {
+    "width": 1128,
+    "height": 1394
+  },
+  "anchor": {
+    "x": 536,
+    "y": 1392
+  },
+  "renderOrder": [
+    "aura_back",
+    "character"
+  ],
+  "items": [
+    {
+      "id": "aura_titulo_pai_001",
+      "titulo": "Pai",
+      "paleta": "Amarelo-limão, dourado e rosa",
+      "aura_back": "auras/aura_titulo_pai_001/aura_back.png",
+      "aura_front": null,
+      "animated": false,
+      "layer": "behind_character",
+      "anchor": {
+        "x": 536,
+        "y": 1392
+      },
+      "canvas": {
+        "width": 1128,
+        "height": 1394
+      }
+    },
+    {
+      "id": "aura_titulo_anjo_do_galaxy_001",
+      "titulo": "Anjo do Galaxy",
+      "paleta": "Verde-lima vivo",
+      "aura_back": "auras/aura_titulo_anjo_do_galaxy_001/aura_back.png",
+      "aura_front": null,
+      "animated": false,
+      "layer": "behind_character",
+      "anchor": {
+        "x": 536,
+        "y": 1392
+      },
+      "canvas": {
+        "width": 1128,
+        "height": 1394
+      }
+    },
+    {
+      "id": "aura_titulo_deus_do_galaxy_001",
+      "titulo": "Deus do Galaxy",
+      "paleta": "Roxo, lilás e rosa",
+      "aura_back": "auras/aura_titulo_deus_do_galaxy_001/aura_back.png",
+      "aura_front": null,
+      "animated": false,
+      "layer": "behind_character",
+      "anchor": {
+        "x": 536,
+        "y": 1392
+      },
+      "canvas": {
+        "width": 1128,
+        "height": 1394
+      }
+    },
+    {
+      "id": "aura_titulo_todo_poderoso_001",
+      "titulo": "Todo Poderoso",
+      "paleta": "Laranja e âmbar",
+      "aura_back": "auras/aura_titulo_todo_poderoso_001/aura_back.png",
+      "aura_front": null,
+      "animated": false,
+      "layer": "behind_character",
+      "anchor": {
+        "x": 536,
+        "y": 1392
+      },
+      "canvas": {
+        "width": 1128,
+        "height": 1394
+      }
+    },
+    {
+      "id": "aura_titulo_mister_universo_001",
+      "titulo": "Mister Universo",
+      "paleta": "Vermelho intenso e rosa claro",
+      "aura_back": "auras/aura_titulo_mister_universo_001/aura_back.png",
+      "aura_front": null,
+      "animated": false,
+      "layer": "behind_character",
+      "anchor": {
+        "x": 536,
+        "y": 1392
+      },
+      "canvas": {
+        "width": 1128,
+        "height": 1394
+      }
+    },
+    {
+      "id": "aura_titulo_lenda_do_galaxy_001",
+      "titulo": "Lenda do Galaxy",
+      "paleta": "Azul royal e azul-claro",
+      "aura_back": "auras/aura_titulo_lenda_do_galaxy_001/aura_back.png",
+      "aura_front": null,
+      "animated": false,
+      "layer": "behind_character",
+      "anchor": {
+        "x": 536,
+        "y": 1392
+      },
+      "canvas": {
+        "width": 1128,
+        "height": 1394
+      }
+    },
+    {
+      "id": "aura_titulo_premie_do_galaxy_001",
+      "titulo": "Premie do Galaxy",
+      "paleta": "Preto, prata e branco",
+      "aura_back": "auras/aura_titulo_premie_do_galaxy_001/aura_back.png",
+      "aura_front": null,
+      "animated": false,
+      "layer": "behind_character",
+      "anchor": {
+        "x": 536,
+        "y": 1392
+      },
+      "canvas": {
+        "width": 1128,
+        "height": 1394
+      }
+    },
+    {
+      "id": "aura_titulo_guardiao_001",
+      "titulo": "Guardião",
+      "paleta": "Branco e cinza perolado",
+      "aura_back": "auras/aura_titulo_guardiao_001/aura_back.png",
+      "aura_front": null,
+      "animated": false,
+      "layer": "behind_character",
+      "anchor": {
+        "x": 536,
+        "y": 1392
+      },
+      "canvas": {
+        "width": 1128,
+        "height": 1394
+      }
+    },
+    {
+      "id": "aura_titulo_imperador_001",
+      "titulo": "Imperador",
+      "paleta": "Azul-violeta escuro e brilho elétrico",
+      "aura_back": "auras/aura_titulo_imperador_001/aura_back.png",
+      "aura_front": null,
+      "animated": false,
+      "layer": "behind_character",
+      "anchor": {
+        "x": 536,
+        "y": 1392
+      },
+      "canvas": {
+        "width": 1128,
+        "height": 1394
+      }
+    },
+    {
+      "id": "aura_titulo_soberano_001",
+      "titulo": "Soberano",
+      "paleta": "Azul-ciano e turquesa",
+      "aura_back": "auras/aura_titulo_soberano_001/aura_back.png",
+      "aura_front": null,
+      "animated": false,
+      "layer": "behind_character",
+      "anchor": {
+        "x": 536,
+        "y": 1392
+      },
+      "canvas": {
+        "width": 1128,
+        "height": 1394
+      }
+    },
+    {
+      "id": "aura_titulo_protetor_001",
+      "titulo": "Protetor",
+      "paleta": "Vermelho, laranja e brasas",
+      "aura_back": "auras/aura_titulo_protetor_001/aura_back.png",
+      "aura_front": null,
+      "animated": false,
+      "layer": "behind_character",
+      "anchor": {
+        "x": 536,
+        "y": 1392
+      },
+      "canvas": {
+        "width": 1128,
+        "height": 1394
+      }
+    },
+    {
+      "id": "aura_titulo_imortal_001",
+      "titulo": "Imortal",
+      "paleta": "Verde-água e menta",
+      "aura_back": "auras/aura_titulo_imortal_001/aura_back.png",
+      "aura_front": null,
+      "animated": false,
+      "layer": "behind_character",
+      "anchor": {
+        "x": 536,
+        "y": 1392
+      },
+      "canvas": {
+        "width": 1128,
+        "height": 1394
+      }
+    },
+    {
+      "id": "aura_titulo_glorioso_001",
+      "titulo": "Glorioso",
+      "paleta": "Roxo externo e laranja-dourado central",
+      "aura_back": "auras/aura_titulo_glorioso_001/aura_back.png",
+      "aura_front": null,
+      "animated": false,
+      "layer": "behind_character",
+      "anchor": {
+        "x": 536,
+        "y": 1392
+      },
+      "canvas": {
+        "width": 1128,
+        "height": 1394
+      }
+    }
+  ]
+}

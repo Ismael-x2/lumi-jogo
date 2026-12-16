@@ -1,0 +1,1 @@
+13 arquivos RGBA válidos, todos 1128 × 1394. Máscara alpha idêntica em todos (SHA256 7b487ea1cc351df3c3a7007d6cb75767d46450ad57fe9a759482f3d548236160). Centro preenchido. Bordas externas transparentes. Âncora (536,1392) declarada. Montagem visual local com base masculina; integração real não testada. Arte matriz azul regraduada para todas as paletas.
