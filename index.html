@@ -393,6 +393,8 @@ body[data-page=roupas] .tabs{top:calc(52px + env(safe-area-inset-top))}
 .mstage{position:absolute;left:calc(50% + var(--mx,0px));bottom:calc(var(--gy,16%) - var(--my,0px));transform:translateX(-50%);width:44vmin;aspect-ratio:1128/1394;pointer-events:none}
 .mhero{position:absolute;inset:0;opacity:0;will-change:transform,opacity,filter}
 .mhero svg{width:100%;height:100%;display:block;overflow:visible}
+.mhero{container-type:size}
+.mhero[data-aura]::before{content:'';position:absolute;left:50%;top:50%;z-index:-1;pointer-events:none;--cw:min(100cqw,calc(100cqh * 1128 / 1394));width:var(--cw);aspect-ratio:1128/1394;transform:translate(-50%,-50%);background:var(--aura-img) no-repeat;background-size:calc(var(--cw) * var(--aura-bs)) auto;background-position:calc(var(--cw) * var(--aura-bx)) calc(var(--cw) * var(--aura-by));clip-path:var(--aura-clip)}
 .mshadow{position:absolute;left:50%;bottom:-1.5%;width:52%;height:5%;transform:translateX(-50%) scale(.15);border-radius:50%;background:radial-gradient(#000c,#0000 70%);opacity:0}
 .mportal{position:absolute;left:calc(50% + var(--mx,0px));top:7%;width:30vmin;aspect-ratio:3/1;transform:translateX(-50%) scale(0);border-radius:50%;
  background:radial-gradient(closest-side,#fff 0 18%,var(--pc,#a98bff) 40%,#0000 72%);box-shadow:0 0 60px 20px var(--pc,#a98bff);opacity:0}
@@ -1382,6 +1384,19 @@ function auraSvg(id){const A=window.LUMI_AURAS,m=A&&A.itens[id];if(!m)return '';
  return `<svg class="pf-aura-img" viewBox="0 0 1128 1394" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><clipPath id="${c}"><rect x="${m.dx}" y="${m.dy}" width="${m.w}" height="${m.h}"/></clipPath><image href="auras/auras_${m.a}.png?v=${A.versao}" x="${m.dx-m.sx}" y="${m.dy-m.sy}" width="${W}" height="${H}" clip-path="url(#${c})"/></svg>`}
 const auraDe=a=>{if(!a.aura)return '';const img=a.auraId?auraSvg(a.auraId):'';return `<div class="pf-aura${img?' com-arte':''}" style="--aura:${a.aura}" aria-hidden="true">${img}${window.__arm?__arm.heroi():''}</div>`};
 const pontosMeus=()=>{const A=window.LUMI_AUT;return A&&Number.isFinite(A.pontos)?A.pontos+(A.pontas||0):(typeof PREVIA_PONTOS==='number'?PREVIA_PONTOS:0)};
+// Aura no personagem do planeta: a aura do título é fixa e automática (do Pai para cima); abaixo do Pai, nenhuma.
+// Auras compradas (quando existirem) virão do visual equipado e vencem a do título; ao desequipar, volta a do título.
+// Desenho: ::before do .mhero com o recorte exato do atlas, no mesmo canvas 1128x1394 e âncora do corpo; sobrevive à troca de quadros (dança).
+function auraTituloDe(pts){let a=null;for(const t of AUTORIDADES)if(pts>=t.pontos)a=t;return a&&a.auraId||null}
+window.LUMI_AURA={doTitulo:auraTituloDe,minha:()=>auraTituloDe(pontosMeus()),
+ aplicar(el,id){if(!el)return;const A=window.LUMI_AURAS,m=id&&A&&A.itens[id];
+  if(!m){el.removeAttribute('data-aura');return}
+  const [W]=A.atlasSize[m.a],s=el.style,pc=v=>(v*100).toFixed(4)+'%';
+  s.setProperty('--aura-img',`url("auras/auras_${m.a}.png?v=${A.versao}")`);s.setProperty('--aura-bs',(W/1128).toFixed(6));
+  s.setProperty('--aura-bx',((m.dx-m.sx)/1128).toFixed(6));s.setProperty('--aura-by',((m.dy-m.sy)/1128).toFixed(6));
+  s.setProperty('--aura-clip',`inset(${pc(m.dy/1394)} ${pc((1128-m.dx-m.w)/1128)} ${pc((1394-m.dy-m.h)/1394)} ${pc(m.dx/1128)})`);
+  el.dataset.aura=id}};
+window.addEventListener('lumi:autoridade',()=>LUMI_AURA.aplicar($('mHero'),LUMI_AURA.minha()));
 function pfEstAbrir(){const pts=pontosMeus();let on=0;AUTORIDADES.forEach((a,i)=>{if(pts>=a.pontos)on=i});
  const card=(a,i)=>{const feito=i<=on,prox=i===on+1;
   const pct=prox?Math.max(0,Math.min(100,Math.floor(100*(pts-AUTORIDADES[on].pontos)/Math.max(1,a.pontos-AUTORIDADES[on].pontos)))):0;

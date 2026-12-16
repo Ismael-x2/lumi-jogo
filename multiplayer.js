@@ -172,6 +172,8 @@
   }
   function figura(id, r) {
     const p = perfis.get(id); if (!p || !window.__arm) return;
+    const au = (p.visual && p.visual.aura) || p.aura || null; // aura comprada equipada (futuro) ou a fixa do título, do servidor
+    if (r.aura !== au && window.LUMI_AURA) { LUMI_AURA.aplicar(r.hero, au); r.aura = au; }
     const ids = p.visual && Array.isArray(p.visual.itens) ? p.visual.itens : [];
     const q = window.LUMI_DANCA && LUMI_DANCA.quadroDe ? LUMI_DANCA.quadroDe(ids) : null;
     if (q) { if (r.figKey !== 'danca' || r.quadro !== q.idx) { r.hero.innerHTML = q.svg; r.figKey = 'danca'; r.quadro = q.idx; } return; }

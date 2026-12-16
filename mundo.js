@@ -212,6 +212,7 @@
   // ---------- personagem com o visual salvo
   function heroi() {
     $('mHero').innerHTML = window.__arm ? window.__arm.heroi() : '';
+    if (window.LUMI_AURA) LUMI_AURA.aplicar($('mHero'), LUMI_AURA.minha()); // aura fixa do título
   }
 
   // ---------- efeitos
