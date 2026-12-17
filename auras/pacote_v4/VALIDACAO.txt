@@ -1,0 +1,85 @@
+LUMI — VALIDAÇÃO V4.0
+Coordenadas inclusivas. Alfa visível = alfa >= 26 (~10%). Também informamos alfa > 0.
+Matriz: recorte da arte aprovada, espelhado, redimensionado e colorizado. PNGs exportados em 1128 × 1394; não são renderizações nativas nessa resolução.
+
+aura_titulo_pai_001 | bbox alfa>0: (np.int64(20), np.int64(90), np.int64(1052), np.int64(1391)) | alfa máximo: 224 | SHA256 alfa: 0f7cbb70094f143827c9d71809a11adc2af33b527811cc1967b18fba61180801
+  y=200: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(364), np.int64(708), np.int64(345), 345); alfa>=26=(np.int64(366), np.int64(706), np.int64(341), 341)
+  y=700: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(59), np.int64(1013), np.int64(955), 955); alfa>=26=(np.int64(60), np.int64(1012), np.int64(953), 953)
+  y=1200: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(90), np.int64(982), np.int64(893), 863); alfa>=26=(np.int64(92), np.int64(980), np.int64(889), 855)
+  y=1350: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(33), np.int64(1039), np.int64(1007), 1007); alfa>=26=(np.int64(36), np.int64(1036), np.int64(1001), 1001)
+  y=1391: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(58), np.int64(1014), np.int64(957), 957); alfa>=26=(np.int64(60), np.int64(1012), np.int64(953), 953)
+aura_titulo_anjo_do_galaxy_001 | bbox alfa>0: (np.int64(20), np.int64(90), np.int64(1052), np.int64(1391)) | alfa máximo: 224 | SHA256 alfa: 0f7cbb70094f143827c9d71809a11adc2af33b527811cc1967b18fba61180801
+  y=200: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(364), np.int64(708), np.int64(345), 345); alfa>=26=(np.int64(366), np.int64(706), np.int64(341), 341)
+  y=700: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(59), np.int64(1013), np.int64(955), 955); alfa>=26=(np.int64(60), np.int64(1012), np.int64(953), 953)
+  y=1200: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(90), np.int64(982), np.int64(893), 863); alfa>=26=(np.int64(92), np.int64(980), np.int64(889), 855)
+  y=1350: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(33), np.int64(1039), np.int64(1007), 1007); alfa>=26=(np.int64(36), np.int64(1036), np.int64(1001), 1001)
+  y=1391: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(58), np.int64(1014), np.int64(957), 957); alfa>=26=(np.int64(60), np.int64(1012), np.int64(953), 953)
+aura_titulo_deus_do_galaxy_001 | bbox alfa>0: (np.int64(20), np.int64(90), np.int64(1052), np.int64(1391)) | alfa máximo: 224 | SHA256 alfa: 0f7cbb70094f143827c9d71809a11adc2af33b527811cc1967b18fba61180801
+  y=200: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(364), np.int64(708), np.int64(345), 345); alfa>=26=(np.int64(366), np.int64(706), np.int64(341), 341)
+  y=700: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(59), np.int64(1013), np.int64(955), 955); alfa>=26=(np.int64(60), np.int64(1012), np.int64(953), 953)
+  y=1200: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(90), np.int64(982), np.int64(893), 863); alfa>=26=(np.int64(92), np.int64(980), np.int64(889), 855)
+  y=1350: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(33), np.int64(1039), np.int64(1007), 1007); alfa>=26=(np.int64(36), np.int64(1036), np.int64(1001), 1001)
+  y=1391: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(58), np.int64(1014), np.int64(957), 957); alfa>=26=(np.int64(60), np.int64(1012), np.int64(953), 953)
+aura_titulo_todo_poderoso_001 | bbox alfa>0: (np.int64(20), np.int64(90), np.int64(1052), np.int64(1391)) | alfa máximo: 224 | SHA256 alfa: 0f7cbb70094f143827c9d71809a11adc2af33b527811cc1967b18fba61180801
+  y=200: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(364), np.int64(708), np.int64(345), 345); alfa>=26=(np.int64(366), np.int64(706), np.int64(341), 341)
+  y=700: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(59), np.int64(1013), np.int64(955), 955); alfa>=26=(np.int64(60), np.int64(1012), np.int64(953), 953)
+  y=1200: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(90), np.int64(982), np.int64(893), 863); alfa>=26=(np.int64(92), np.int64(980), np.int64(889), 855)
+  y=1350: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(33), np.int64(1039), np.int64(1007), 1007); alfa>=26=(np.int64(36), np.int64(1036), np.int64(1001), 1001)
+  y=1391: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(58), np.int64(1014), np.int64(957), 957); alfa>=26=(np.int64(60), np.int64(1012), np.int64(953), 953)
+aura_titulo_mister_universo_001 | bbox alfa>0: (np.int64(20), np.int64(90), np.int64(1052), np.int64(1391)) | alfa máximo: 224 | SHA256 alfa: 0f7cbb70094f143827c9d71809a11adc2af33b527811cc1967b18fba61180801
+  y=200: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(364), np.int64(708), np.int64(345), 345); alfa>=26=(np.int64(366), np.int64(706), np.int64(341), 341)
+  y=700: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(59), np.int64(1013), np.int64(955), 955); alfa>=26=(np.int64(60), np.int64(1012), np.int64(953), 953)
+  y=1200: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(90), np.int64(982), np.int64(893), 863); alfa>=26=(np.int64(92), np.int64(980), np.int64(889), 855)
+  y=1350: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(33), np.int64(1039), np.int64(1007), 1007); alfa>=26=(np.int64(36), np.int64(1036), np.int64(1001), 1001)
+  y=1391: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(58), np.int64(1014), np.int64(957), 957); alfa>=26=(np.int64(60), np.int64(1012), np.int64(953), 953)
+aura_titulo_lenda_do_galaxy_001 | bbox alfa>0: (np.int64(20), np.int64(90), np.int64(1052), np.int64(1391)) | alfa máximo: 224 | SHA256 alfa: 0f7cbb70094f143827c9d71809a11adc2af33b527811cc1967b18fba61180801
+  y=200: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(364), np.int64(708), np.int64(345), 345); alfa>=26=(np.int64(366), np.int64(706), np.int64(341), 341)
+  y=700: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(59), np.int64(1013), np.int64(955), 955); alfa>=26=(np.int64(60), np.int64(1012), np.int64(953), 953)
+  y=1200: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(90), np.int64(982), np.int64(893), 863); alfa>=26=(np.int64(92), np.int64(980), np.int64(889), 855)
+  y=1350: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(33), np.int64(1039), np.int64(1007), 1007); alfa>=26=(np.int64(36), np.int64(1036), np.int64(1001), 1001)
+  y=1391: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(58), np.int64(1014), np.int64(957), 957); alfa>=26=(np.int64(60), np.int64(1012), np.int64(953), 953)
+aura_titulo_premie_do_galaxy_001 | bbox alfa>0: (np.int64(20), np.int64(90), np.int64(1052), np.int64(1391)) | alfa máximo: 224 | SHA256 alfa: 0f7cbb70094f143827c9d71809a11adc2af33b527811cc1967b18fba61180801
+  y=200: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(364), np.int64(708), np.int64(345), 345); alfa>=26=(np.int64(366), np.int64(706), np.int64(341), 341)
+  y=700: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(59), np.int64(1013), np.int64(955), 955); alfa>=26=(np.int64(60), np.int64(1012), np.int64(953), 953)
+  y=1200: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(90), np.int64(982), np.int64(893), 863); alfa>=26=(np.int64(92), np.int64(980), np.int64(889), 855)
+  y=1350: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(33), np.int64(1039), np.int64(1007), 1007); alfa>=26=(np.int64(36), np.int64(1036), np.int64(1001), 1001)
+  y=1391: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(58), np.int64(1014), np.int64(957), 957); alfa>=26=(np.int64(60), np.int64(1012), np.int64(953), 953)
+aura_titulo_guardiao_001 | bbox alfa>0: (np.int64(20), np.int64(90), np.int64(1052), np.int64(1391)) | alfa máximo: 224 | SHA256 alfa: 0f7cbb70094f143827c9d71809a11adc2af33b527811cc1967b18fba61180801
+  y=200: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(364), np.int64(708), np.int64(345), 345); alfa>=26=(np.int64(366), np.int64(706), np.int64(341), 341)
+  y=700: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(59), np.int64(1013), np.int64(955), 955); alfa>=26=(np.int64(60), np.int64(1012), np.int64(953), 953)
+  y=1200: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(90), np.int64(982), np.int64(893), 863); alfa>=26=(np.int64(92), np.int64(980), np.int64(889), 855)
+  y=1350: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(33), np.int64(1039), np.int64(1007), 1007); alfa>=26=(np.int64(36), np.int64(1036), np.int64(1001), 1001)
+  y=1391: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(58), np.int64(1014), np.int64(957), 957); alfa>=26=(np.int64(60), np.int64(1012), np.int64(953), 953)
+aura_titulo_imperador_001 | bbox alfa>0: (np.int64(20), np.int64(90), np.int64(1052), np.int64(1391)) | alfa máximo: 224 | SHA256 alfa: 0f7cbb70094f143827c9d71809a11adc2af33b527811cc1967b18fba61180801
+  y=200: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(364), np.int64(708), np.int64(345), 345); alfa>=26=(np.int64(366), np.int64(706), np.int64(341), 341)
+  y=700: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(59), np.int64(1013), np.int64(955), 955); alfa>=26=(np.int64(60), np.int64(1012), np.int64(953), 953)
+  y=1200: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(90), np.int64(982), np.int64(893), 863); alfa>=26=(np.int64(92), np.int64(980), np.int64(889), 855)
+  y=1350: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(33), np.int64(1039), np.int64(1007), 1007); alfa>=26=(np.int64(36), np.int64(1036), np.int64(1001), 1001)
+  y=1391: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(58), np.int64(1014), np.int64(957), 957); alfa>=26=(np.int64(60), np.int64(1012), np.int64(953), 953)
+aura_titulo_soberano_001 | bbox alfa>0: (np.int64(20), np.int64(90), np.int64(1052), np.int64(1391)) | alfa máximo: 224 | SHA256 alfa: 0f7cbb70094f143827c9d71809a11adc2af33b527811cc1967b18fba61180801
+  y=200: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(364), np.int64(708), np.int64(345), 345); alfa>=26=(np.int64(366), np.int64(706), np.int64(341), 341)
+  y=700: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(59), np.int64(1013), np.int64(955), 955); alfa>=26=(np.int64(60), np.int64(1012), np.int64(953), 953)
+  y=1200: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(90), np.int64(982), np.int64(893), 863); alfa>=26=(np.int64(92), np.int64(980), np.int64(889), 855)
+  y=1350: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(33), np.int64(1039), np.int64(1007), 1007); alfa>=26=(np.int64(36), np.int64(1036), np.int64(1001), 1001)
+  y=1391: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(58), np.int64(1014), np.int64(957), 957); alfa>=26=(np.int64(60), np.int64(1012), np.int64(953), 953)
+aura_titulo_protetor_001 | bbox alfa>0: (np.int64(20), np.int64(90), np.int64(1052), np.int64(1391)) | alfa máximo: 224 | SHA256 alfa: 0f7cbb70094f143827c9d71809a11adc2af33b527811cc1967b18fba61180801
+  y=200: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(364), np.int64(708), np.int64(345), 345); alfa>=26=(np.int64(366), np.int64(706), np.int64(341), 341)
+  y=700: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(59), np.int64(1013), np.int64(955), 955); alfa>=26=(np.int64(60), np.int64(1012), np.int64(953), 953)
+  y=1200: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(90), np.int64(982), np.int64(893), 863); alfa>=26=(np.int64(92), np.int64(980), np.int64(889), 855)
+  y=1350: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(33), np.int64(1039), np.int64(1007), 1007); alfa>=26=(np.int64(36), np.int64(1036), np.int64(1001), 1001)
+  y=1391: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(58), np.int64(1014), np.int64(957), 957); alfa>=26=(np.int64(60), np.int64(1012), np.int64(953), 953)
+aura_titulo_imortal_001 | bbox alfa>0: (np.int64(20), np.int64(90), np.int64(1052), np.int64(1391)) | alfa máximo: 224 | SHA256 alfa: 0f7cbb70094f143827c9d71809a11adc2af33b527811cc1967b18fba61180801
+  y=200: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(364), np.int64(708), np.int64(345), 345); alfa>=26=(np.int64(366), np.int64(706), np.int64(341), 341)
+  y=700: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(59), np.int64(1013), np.int64(955), 955); alfa>=26=(np.int64(60), np.int64(1012), np.int64(953), 953)
+  y=1200: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(90), np.int64(982), np.int64(893), 863); alfa>=26=(np.int64(92), np.int64(980), np.int64(889), 855)
+  y=1350: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(33), np.int64(1039), np.int64(1007), 1007); alfa>=26=(np.int64(36), np.int64(1036), np.int64(1001), 1001)
+  y=1391: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(58), np.int64(1014), np.int64(957), 957); alfa>=26=(np.int64(60), np.int64(1012), np.int64(953), 953)
+aura_titulo_glorioso_001 | bbox alfa>0: (np.int64(20), np.int64(90), np.int64(1052), np.int64(1391)) | alfa máximo: 224 | SHA256 alfa: 0f7cbb70094f143827c9d71809a11adc2af33b527811cc1967b18fba61180801
+  y=200: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(364), np.int64(708), np.int64(345), 345); alfa>=26=(np.int64(366), np.int64(706), np.int64(341), 341)
+  y=700: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(59), np.int64(1013), np.int64(955), 955); alfa>=26=(np.int64(60), np.int64(1012), np.int64(953), 953)
+  y=1200: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(90), np.int64(982), np.int64(893), 863); alfa>=26=(np.int64(92), np.int64(980), np.int64(889), 855)
+  y=1350: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(33), np.int64(1039), np.int64(1007), 1007); alfa>=26=(np.int64(36), np.int64(1036), np.int64(1001), 1001)
+  y=1391: alfa>0 [x inicial, x final, extensão, nº pixels]=(np.int64(58), np.int64(1014), np.int64(957), 957); alfa>=26=(np.int64(60), np.int64(1012), np.int64(953), 953)
+
+PASSOU: 13 arquivos RGBA; dimensões corretas; mesma máscara alfa; eixo x=536; corte horizontal em y=1392 (exclusivo); largura mínima nas linhas 1350 e 1391.
+Teste em motor do jogo não realizado.

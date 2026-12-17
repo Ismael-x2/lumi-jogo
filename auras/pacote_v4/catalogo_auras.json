@@ -1,0 +1,135 @@
+{
+  "version": "4.0",
+  "game": "Lumi",
+  "canvas": {
+    "width": 1128,
+    "height": 1394
+  },
+  "anchor": {
+    "x": 536,
+    "y": 1392
+  },
+  "renderOrder": [
+    "aura_back",
+    "character"
+  ],
+  "items": [
+    {
+      "id": "aura_titulo_pai_001",
+      "titulo": "Pai",
+      "paleta": "amarelo-limão e dourado",
+      "aura_back": "auras/aura_titulo_pai_001/aura_back.png",
+      "aura_front": null,
+      "animated": false,
+      "layer": "behind_character"
+    },
+    {
+      "id": "aura_titulo_anjo_do_galaxy_001",
+      "titulo": "Anjo do Lumi",
+      "paleta": "verde-lima",
+      "aura_back": "auras/aura_titulo_anjo_do_galaxy_001/aura_back.png",
+      "aura_front": null,
+      "animated": false,
+      "layer": "behind_character"
+    },
+    {
+      "id": "aura_titulo_deus_do_galaxy_001",
+      "titulo": "Deus do Lumi",
+      "paleta": "roxo e lilás",
+      "aura_back": "auras/aura_titulo_deus_do_galaxy_001/aura_back.png",
+      "aura_front": null,
+      "animated": false,
+      "layer": "behind_character"
+    },
+    {
+      "id": "aura_titulo_todo_poderoso_001",
+      "titulo": "Todo-poderoso",
+      "paleta": "laranja e âmbar",
+      "aura_back": "auras/aura_titulo_todo_poderoso_001/aura_back.png",
+      "aura_front": null,
+      "animated": false,
+      "layer": "behind_character"
+    },
+    {
+      "id": "aura_titulo_mister_universo_001",
+      "titulo": "Mister Universo",
+      "paleta": "vermelho e rosa",
+      "aura_back": "auras/aura_titulo_mister_universo_001/aura_back.png",
+      "aura_front": null,
+      "animated": false,
+      "layer": "behind_character"
+    },
+    {
+      "id": "aura_titulo_lenda_do_galaxy_001",
+      "titulo": "Lenda do Lumi",
+      "paleta": "azul royal e azul-claro",
+      "aura_back": "auras/aura_titulo_lenda_do_galaxy_001/aura_back.png",
+      "aura_front": null,
+      "animated": false,
+      "layer": "behind_character"
+    },
+    {
+      "id": "aura_titulo_premie_do_galaxy_001",
+      "titulo": "Premiê do Lumi",
+      "paleta": "preto e prata",
+      "aura_back": "auras/aura_titulo_premie_do_galaxy_001/aura_back.png",
+      "aura_front": null,
+      "animated": false,
+      "layer": "behind_character"
+    },
+    {
+      "id": "aura_titulo_guardiao_001",
+      "titulo": "Guardião",
+      "paleta": "branco perolado",
+      "aura_back": "auras/aura_titulo_guardiao_001/aura_back.png",
+      "aura_front": null,
+      "animated": false,
+      "layer": "behind_character"
+    },
+    {
+      "id": "aura_titulo_imperador_001",
+      "titulo": "Imperador",
+      "paleta": "azul-violeta",
+      "aura_back": "auras/aura_titulo_imperador_001/aura_back.png",
+      "aura_front": null,
+      "animated": false,
+      "layer": "behind_character"
+    },
+    {
+      "id": "aura_titulo_soberano_001",
+      "titulo": "Soberano",
+      "paleta": "azul-ciano e turquesa",
+      "aura_back": "auras/aura_titulo_soberano_001/aura_back.png",
+      "aura_front": null,
+      "animated": false,
+      "layer": "behind_character"
+    },
+    {
+      "id": "aura_titulo_protetor_001",
+      "titulo": "Protetor",
+      "paleta": "vermelho e laranja",
+      "aura_back": "auras/aura_titulo_protetor_001/aura_back.png",
+      "aura_front": null,
+      "animated": false,
+      "layer": "behind_character"
+    },
+    {
+      "id": "aura_titulo_imortal_001",
+      "titulo": "Imortal",
+      "paleta": "verde-água e menta",
+      "aura_back": "auras/aura_titulo_imortal_001/aura_back.png",
+      "aura_front": null,
+      "animated": false,
+      "layer": "behind_character"
+    },
+    {
+      "id": "aura_titulo_glorioso_001",
+      "titulo": "Glorioso",
+      "paleta": "roxo por fora e dourado no centro",
+      "aura_back": "auras/aura_titulo_glorioso_001/aura_back.png",
+      "aura_front": null,
+      "animated": false,
+      "layer": "behind_character"
+    }
+  ]
+}
