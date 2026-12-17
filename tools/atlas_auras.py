@@ -25,6 +25,6 @@ for a0 in range(0,len(its),POR):
         vis=a1.point(lambda v:255 if v else 0);d=ImageChops.difference(im.convert('RGB'),r.convert('RGB'))
         assert ImageChops.multiply(d,Image.merge('RGB',[vis]*3)).getbbox() is None,it['id']
 v=hashlib.sha256(b''.join(open(os.path.join(OUT,f'auras_{i}.png'),'rb').read() for i in range(len(tam)))).hexdigest()[:10]
-js='// Auras dos títulos (pacote lumi_13_auras_hd_v2): aura_back atrás do personagem, canvas 1128x1394, âncora (536,1392).\n// Gerado por tools/atlas_auras.py: recorte exato pela alfa, sem perda; IDs exatamente como no catálogo.\nwindow.LUMI_AURAS='+json.dumps({'versao':v,'canvas':[1128,1394],'ancora':[536,1392],'atlasSize':tam,'itens':mapa},separators=(',',':'))+';\n'
+js='// Auras dos títulos (pacote lumi_13_auras_simples_v3): aura_back atrás do personagem, canvas 1128x1394, âncora (536,1392).\n// Gerado por tools/atlas_auras.py: recorte exato pela alfa, sem perda; IDs exatamente como no catálogo.\nwindow.LUMI_AURAS='+json.dumps({'versao':v,'canvas':[1128,1394],'ancora':[536,1392],'atlasSize':tam,'itens':mapa},separators=(',',':'))+';\n'
 open(os.path.join(OUT,'auras.js'),'w').write(js)
 print('ok',tam,v,len(mapa))

@@ -1,0 +1,1 @@
+13 PNGs RGBA 1128 x 1394. Máscara alfa idêntica; bordas transparentes; âncora 536,1392. Área visível (142, 29, 940, 1372). Matriz derivada da cartela aprovada, ampliada por interpolação e ajustada horizontalmente. Sem animação. Prévia com bases reais; integração no motor não testada.
